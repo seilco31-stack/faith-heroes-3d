@@ -5713,13 +5713,15 @@ var SND=(function(){
   try{ voOn=localStorage.getItem('bible-voice')!=='off'; }catch(_){}
   function key(t){ var x=0x811c9dc5, i, c; for(i=0;i<t.length;i++){ c=t.charCodeAt(i); x^=c; x=Math.imul(x,0x01000193)>>>0; } return CHAR_ID+':'+('0000000'+x.toString(16)).slice(-8); }
   function get(u){ return fetch(u).then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }); }
+  /* 시험판은 파일 수를 줄이려고 소리를 인물별 묶음(audio/pack_*.json, base64)으로 올린다 */
+  var PK={}; function packed(k,n){ PK[k]=PK[k]||fetch('audio/pack_'+k+'.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); return PK[k].then(function(o){ var b=atob(o[n]), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u.buffer; }); }
   function out(k){ var c=AU.ctx; if(!c) return null; if(!bus[k]){ bus[k]=c.createGain(); bus[k].gain.value=k==='vo'?1:k==='amb'?.32:.75; bus[k].connect(AU.master); } return bus[k]; }
   function duck(on){ var c=AU.ctx; if(!c||!AU.mus) return; var t=c.currentTime, k=on?.18:.7; function g(n,v){ if(n) n.gain.setTargetAtTime(v,t,k); } g(AU.mus,on?.16:.55); g(AU.sfx,on?.5:.8); g(AU.amb,on?.3:.6); g(bus.fx,on?.42:.75); g(bus.amb,on?.16:.32); }
   /* 'v/해시' 는 목소리, 'f/이름' 은 효과음 */
   function load(id){
     var v=id[0]==='v', n=id.slice(2), m=v?man.voice[n]:man.sfx[n]; if(!m||st[id]||!AU.ctx) return; st[id]=1;
     var p='audio/'+(v?'voice/'+n.replace(':','_'):'sfx/'+n)+'.mp3', ver=v?m[1]:m;
-    get(p+'?v='+ver).catch(function(){ return get(p); }).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; order.push(id); if(order.length>70){ var o=order.shift(); delete buf[o]; delete st[o]; } },function(){ st[id]=3; });
+    (man.pack?packed(v?CHAR_ID:'sfx',v?n.split(':')[1]:n):get(p+'?v='+ver).catch(function(){ return get(p); })).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; order.push(id); if(order.length>70){ var o=order.shift(); delete buf[o]; delete st[o]; } },function(){ st[id]=3; });
   }
   function start(id,k,o){ o=o||{}; var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); g.connect(out(k)); s.start(t);
     if(o.len){ if(o.len>d){ s.loop=true; s.loopStart=Math.min(.12,d*.1); s.loopEnd=d-.12; } g.gain.setValueAtTime(g.gain.value,t+Math.max(.05,o.len-.7)); g.gain.linearRampToValueAtTime(.0001,t+o.len); s.stop(t+o.len+.05); }
@@ -5793,7 +5795,7 @@ var SND=(function(){
     if((tA-=dt)<=0){ tA=9+Math.random()*12; if(!room) amb(nk>.6?'crickets':'birds',nk>.6?.5:.55); } if((tB-=dt)<=0){ var n=LAND[where]; tB=n==='waves'||n==='river'?6.2:11+Math.random()*9; if(n) amb(n,n==='growl'?.6:.8,n==='waves'||n==='river'?7:0); else if(!room) amb('windsoft',.5); } };
 
   /* ---------- 새 소리가 올라오면 켜 둔 채로도 바꾼다 ---------- */
-  function pull(){ return fetch('audio/audio.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ if(t===sig) return; var m=JSON.parse(t), o=man; if(!m.voice||!m.sfx) return; sig=t; man=m;
+  function pull(){ return fetch('audio/audio.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ if(t===sig) return; var m=JSON.parse(t), o=man; if(!m.voice||!m.sfx) return; sig=t; man=m; PK={};
     Object.keys(st).forEach(function(id){ var v=id[0]==='v', n=id.slice(2), a=v?(o.voice[n]||[])[1]:o.sfx[n], b=v?(m.voice[n]||[])[1]:m.sfx[n]; if(a!==b){ delete buf[id]; delete st[id]; var i=order.indexOf(id); if(i>=0) order.splice(i,1); } }); }).catch(function(){}); }
   pull(); setInterval(function(){ if(!document.hidden) pull(); },180000);
   var _ai=auInit; auInit=function(){ var n=!AU.ctx; _ai(); if(n&&AU.ctx){ var L=AU.ctx.createDynamicsCompressor(); L.threshold.value=-8; L.knee.value=6; L.ratio.value=10; L.attack.value=.004; L.release.value=.18; AU.master.disconnect(); AU.master.connect(L); L.connect(AU.ctx.destination); ['coins','stonehit','eat','pour','cloth','lamb','birds','lion','growl','knock','donkey'].forEach(function(k){ load('f/'+k); }); } };

@@ -16,3 +16,11 @@ shutil.rmtree('rel/audio',ignore_errors=True); shutil.copytree('game/audio','rel
 open('rel/audio/CREDITS.txt','w').write("""Voices: recorded for the 2D game (Typecast voices), cut line by line by tools/audio/sync.py
 Sound effects: made for the 2D game from CC0 recordings (github.com/Robj1925/free-sfx-library, and the CC0 clips of github.com/karolpiczak/ESC-50)
 """)
+# 시험판(아티팩트)용 묶음: relp/ = index.html + audio/audio.json + 인물별 pack_*.json
+import json,base64,glob
+shutil.rmtree('relp',ignore_errors=True); os.makedirs('relp/audio'); shutil.copy('rel/index.html','relp/'); shutil.copy('rel/audio/CREDITS.txt','relp/audio/')
+P={}
+for f in glob.glob('rel/audio/*/*.mp3'):
+    n=os.path.basename(f)[:-4]; k,n=('sfx',n) if '/sfx/' in f else n.split('_'); P.setdefault(k,{})[n]=base64.b64encode(open(f,'rb').read()).decode()
+for k,v in P.items(): json.dump(v,open(f'relp/audio/pack_{k}.json','w'),separators=(',',':'))
+m=json.load(open('rel/audio/audio.json')); m['pack']=1; json.dump(m,open('relp/audio/audio.json','w'),separators=(',',':'))
