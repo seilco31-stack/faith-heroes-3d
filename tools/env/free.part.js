@@ -45,7 +45,7 @@ var FR=null;
     new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ var bx=new THREE.Box3().setFromObject(gl.scene); MODELS.donkey={scene:gl.scene,clips:gl.animations,h:Math.max(.01,bx.max.y-bx.min.y),minY:bx.min.y};
       [[-8.4,24.6,1.9],[18.6,-12.2,-1.2]].forEach(function(q){ var d=makeDonkey(q[0],q[1],q[2]); attachModel(d,'donkey',1.62,donkeyClip); dress(d); }); }); })();
   FR.donkeys=DK;
-  function mount(d){ if(water||FR.carry){ showHint('손에 든 것을 먼저 내려놓으세요',2); return; } FR.act=null; FR.ride=d; P.x=d.x; P.z=d.z; P.face=d.face; sfx('step'); showHint('나귀를 탔습니다. Shift(달리기)로 힘껏 달려 보세요'.replace('Shift(달리기)',isTouch?'달리기':'Shift'),3); }
+  function mount(d){ if(water||FR.carry){ showHint('손에 든 것을 먼저 내려놓으세요',2); return; } FR.act=null; FR.ride=d; P.x=d.x; P.z=d.z; P.face=d.face; sfx('step'); SND.fx('donkey',{g:.5}); showHint('나귀를 탔습니다. Shift(달리기)로 힘껏 달려 보세요'.replace('Shift(달리기)',isTouch?'달리기':'Shift'),3); }
   function dismount(q){ var d=FR.ride; if(!d) return; FR.ride=null; d.x=P.x; d.z=P.z; d.face=P.face; P.x+=Math.cos(P.face)*.9; P.z-=Math.sin(P.face)*.9; d.hx=d.x; d.hz=d.z; if(!q) sfx('step'); }
   function whistle(){ var d=DK.slice().sort(function(a,b){ return dist(a,P)-dist(b,P); })[0]; if(!d||!out()) return; sfx('talk'); if(dist(d,P)>34){ var a=P.face+Math.PI+R(-.6,.6); d.x=P.x+S(a)*26; d.z=P.z+Math.cos(a)*26; } d.come=14; showHint('휘파람을 불었습니다. 나귀가 옵니다',2.5); }
   var _spm=speedMul; speedMul=function(){ if(FR.ride) return 1.75; var k=_spm(); return FR.carry?k*.8:k; };
@@ -71,7 +71,7 @@ var FR=null;
   /* --- 문 두드리기와 심부름 --- */
   var HOUSE=[['아모스',{tunic:0x7a5a3e,beard:true,hair:0x2a1c12}],['여디다 할머니',{tunic:0x8a8478,cover:0xcfc6b4,hair:0xd9d2c6}],['므낫세',{tunic:0x6f7f55,beard:true,hair:0x3a2a1a}],['아히노암 아주머니',{tunic:0x8b6f8f,cover:0xe6dcc6}],['엘리후 어르신',{tunic:0xa6694a,beard:true,hair:0xb9b2a6}],['디르사 누이',{tunic:0x5f7f8a,cover:0xd9b98a}],['게라',{tunic:0x9a7a4a,beard:true,hair:0x1c1410}],['하닷사 아주머니',{tunic:0xa05a4a,cover:0xe9e0cf}]];
   function host(i){ var h=HOUSE[i%HOUSE.length]; return person(h[0]+(i>=HOUSE.length?'네 이웃':''),h[1]); }
-  function knock(d){ sfx('hit',.5); FR.act=null; var h=host(d.i), key='d'+d.i, today=FR.knock[key]===day; setTimeout(function(){
+  function knock(d){ if(!SND.fx('knock')) sfx('hit',.5); FR.act=null; var h=host(d.i), key='d'+d.i, today=FR.knock[key]===day; setTimeout(function(){
       if(FR.job&&FR.job.to===d.i){ var pay=FR.job.pay; FR.job=null; openDialog(h,['오, 이걸 네가 가져왔구나! 기다리고 있었단다.','먼 길 수고했다. 작지만 받아 두렴.'],[['고맙게 받는다',function(){ virtue(1,3); FR.help++; earn(pay,'심부름을 마쳤습니다'); }],['삯은 사양한다',function(){ virtue(4,5); FR.help++; think('대가 없이 섬길 때 마음이 더 가볍다.',4); save(); }]]); return; }
       if(hour<5.2||hour>=21){ openDialog(h,['…누구요? 이 밤중에!'],[['죄송합니다, 급한 줄 알고…',function(){ virtue(0,-1); }],['잘못 두드렸습니다',null]]); return; }
       if(rep<25){ openDialog(h,['(문틈으로 내다보더니 문을 닫는다.) …돌아가거라. 소문을 다 들었다.']); return; }

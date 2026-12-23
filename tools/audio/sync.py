@@ -1,0 +1,70 @@
+"""2D 게임(믿음의 영웅들)의 성우 녹음과 효과음을 3D 게임으로 가져온다.
+쓰는 법: python3 sync.py <2D 폴더 또는 주소> <3D 게임 폴더>      예) python3 tools/audio/sync.py https://seilco31-stack.github.io/-/ .
+ - lines.json 의 줄마다 2D 의 녹음 묶음(voice/*.mp3)에서 그 줄만 잘라 audio/voice/ 에 넣는다.
+ - sfx.json 의 효과음을 audio/sfx/ 에 넣는다.  결과표는 audio/audio.json, 지난 상태는 audio/state.json.
+ - 바뀐 것만 다시 만든다. 2D 에서 대사 글자가 바뀌어 짝이 없어지면 예전 소리를 그대로 두고 알려 준다."""
+import json,re,sys,os,hashlib,subprocess,tempfile,urllib.request
+HERE=os.path.dirname(os.path.abspath(__file__)); SRC,OUT=sys.argv[1],os.path.join(sys.argv[2],'audio')
+WEB=SRC.startswith('https://'); TMPD=tempfile.TemporaryDirectory(); TMP=TMPD.name
+def fetch(p):
+    if not WEB: return open(os.path.join(SRC,p),'rb').read()
+    return urllib.request.urlopen(SRC.rstrip('/')+'/'+p,timeout=120).read()
+def fnv(s):
+    x=0x811c9dc5; b=s.encode('utf-16-le')
+    for i in range(0,len(b),2): x^=b[i]|b[i+1]<<8; x=x*0x01000193&0xffffffff
+    return '%08x'%x
+sha=lambda b:hashlib.sha256(b).hexdigest()[:16]
+def load(p,d):
+    try: return json.load(open(p))
+    except (OSError,ValueError): return d
+html=fetch('index.html').decode(); V=json.JSONDecoder().raw_decode(html,html.index('const VMAN=')+11)[0]
+L=json.load(open(HERE+'/lines.json')); FX=json.load(open(HERE+'/sfx.json'))
+old=load(OUT+'/audio.json',{'voice':{},'sfx':{}}); st=load(OUT+'/state.json',{'voice':{},'sfx':{}})
+os.makedirs(OUT+'/voice',exist_ok=True); os.makedirs(OUT+'/sfx',exist_ok=True)
+packs={}
+def pack(i):
+    if i not in packs:
+        b=fetch('voice/%s.mp3'%V['packs'][i]); f='%s/%d.mp3'%(TMP,i); open(f,'wb').write(b); packs[i]=(f,sha(b))
+    return packs[i]
+def ff(*a): return subprocess.run(['ffmpeg','-hide_banner','-nostdin','-y',*a],capture_output=True,text=True,check=True).stderr
+def sents(t): return [x.strip() for x in re.findall(r'.+?(?:[.!?…]+["\']?(?=\s|$)|$)\s*',t)]
+def cut(f,a,d,e):
+    """줄 안의 문장 a~b: 글자 수로 어림한 자리에서 가장 가까운 쉼(무음)을 경계로 삼는다."""
+    p0,p1,n=e['part']
+    if (p0,p1)==(0,n): return a,d
+    err=ff('-ss',str(a),'-t',str(d),'-i',f,'-af','silencedetect=n=-38dB:d=0.16','-f','null','-')
+    S=[(float(x),float(y)) for x,y in re.findall(r'silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)',err)]
+    s=sents(e['text2']); tot=sum(map(len,s)); edge=[(0,0)]; acc=0
+    for x in s[:-1]:
+        acc+=len(x); want=acc/tot*d; c=[q for q in S if q[0]>edge[-1][1] and .3<q[0] and q[1]<d-.2]
+        if not c: raise ValueError('쉼 없음')
+        b=max(c,key=lambda q:min(q[1]-q[0],1.0)*2-abs((q[0]+q[1])/2-want)/d*6); edge.append(b)
+        if abs((b[0]+b[1])/2-want)>d*.16: raise ValueError('경계가 멀다 %.1f/%.1f'%(b[0],want))
+    edge.append((d,d)); s0=max(0,edge[p0][1]-.08); s1=min(d,edge[p1][0]+.12); return a+s0,s1-s0
+man={'voice':{},'sfx':{}}; new={'voice':{},'sfx':{}}; changed=[]; warn=[]
+for e in L:
+    k=e['hero']+':'+fnv(e['text']); m=V['lines'].get(fnv(e['who2']+'\u0001'+e['text2'])); f=k.replace(':','_')+'.mp3'; path=OUT+'/voice/'+f
+    if not m:
+        warn.append('2D 녹음에 없음: '+e['text'][:30])
+        if k in old['voice']: man['voice'][k]=old['voice'][k]; new['voice'][k]=st['voice'].get(k)
+        continue
+    pf,ph=pack(m[0]); sig=sha(json.dumps([ph,m[1:],e['part'],3]).encode())
+    if st['voice'].get(k)==sig and os.path.exists(path): man['voice'][k]=old['voice'][k]; new['voice'][k]=sig; continue
+    try: a,d=cut(pf,m[1],m[2],e)
+    except ValueError as x: warn.append('%s: %s'%(x,e['text'][:30])); continue
+    ff('-ss','%.3f'%a,'-t','%.3f'%(d+.05),'-i',pf,'-af','afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse','-ac','1','-ar','24000','-b:a','56k','-map_metadata','-1',path)
+    man['voice'][k]=[round(d,2),sha(open(path,'rb').read())[:6]]; new['voice'][k]=sig; changed.append(f)
+for n in FX:
+    path=OUT+'/sfx/'+n+'.mp3'
+    try: b=fetch('sfx/'+n+'.mp3')
+    except OSError: warn.append('효과음 없음: '+n); b=open(path,'rb').read() if os.path.exists(path) else None
+    if b is None: continue
+    h=sha(b)
+    if st['sfx'].get(n)!=h or not os.path.exists(path): open(path,'wb').write(b); changed.append(n)
+    man['sfx'][n]=h[:6]; new['sfx'][n]=h
+for d in ('voice','sfx'):
+    keep={k.replace(':','_')+'.mp3' for k in man[d]}
+    for f in os.listdir(OUT+'/'+d):
+        if f not in keep: os.remove(OUT+'/'+d+'/'+f); changed.append('-'+f)
+json.dump(man,open(OUT+'/audio.json','w'),separators=(',',':'),sort_keys=True); json.dump(new,open(OUT+'/state.json','w'),indent=0,sort_keys=True)
+print('목소리 %d, 효과음 %d, 바뀐 파일 %d'%(len(man['voice']),len(man['sfx']),len(changed))); print('\n'.join('! '+w for w in warn))

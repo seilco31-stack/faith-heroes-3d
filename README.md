@@ -8,6 +8,8 @@
 | 폴더 | 내용 |
 |---|---|
 | `index.html`, `models/` | 완성된 게임 |
+| `audio/` | 성우 목소리(`voice/`)와 효과음(`sfx/`), 목록표 `audio.json` |
+| `tools/audio/` | 2D 게임의 소리를 가져오는 도구(`sync.py`)와 대사 짝 목록(`lines.json`) |
 | `tools/game.index.html` | 개발용 원본 |
 | `tools/env/` | 땅, 주민, 동물, 이야기 장면 코드(`*.part.js`)와 `build.py` |
 | `tools/*.py` | 인물 모델 제작 스크립트 |
@@ -15,3 +17,8 @@
 | `shots/` | 화면 사진 |
 
 3D 재료 출처는 `models/CREDITS.txt`에 있습니다.
+
+## 소리 갱신
+
+목소리와 효과음은 2D 게임 저장소(`seilco31-stack/-`)의 녹음을 씁니다. `.github/workflows/sync-audio.yml`이 세 시간마다 2D 저장소를 보고, 바뀐 소리만 `audio/`에 저장합니다. Actions 탭에서 바로 실행할 수도 있습니다.
+3D 대사는 2D 대본과 글자가 똑같을 때만 목소리가 납니다. 3D 대사를 새로 맞춘 뒤에는 `tools/audio/match.py`로 `lines.json`을 다시 만드세요.

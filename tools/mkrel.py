@@ -12,3 +12,7 @@ Ground, stone, wood, cloth, sky, olive tree, rocks, plants, food, pottery, furni
 David, Joseph, Moses, Joshua, Elijah, Daniel and townspeople: built from MakeHuman / MPFB data (CC0 1.0, makehumancommunity.org) as packed by humanforge (MIT code: github.com/abdulrehman043/humanforge); tunic base from humanforge (MIT, (c) 2026 humanforge contributors); belts, sandals, bag, curls, beards, head covers, cloaks made for this game
 Lion, camel, goat, hen, birds, and the buildings, terrain and water of every land: made for this game
 ''')
+shutil.rmtree('rel/audio',ignore_errors=True); shutil.copytree('game/audio','rel/audio')
+open('rel/audio/CREDITS.txt','w').write("""Voices: recorded for the 2D game (Typecast voices), cut line by line by tools/audio/sync.py
+Sound effects: made for the 2D game from CC0 recordings (github.com/Robj1925/free-sfx-library, and the CC0 clips of github.com/karolpiczak/ESC-50)
+""")

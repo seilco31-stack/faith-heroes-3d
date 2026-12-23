@@ -42,12 +42,12 @@ var CINE=(function(){
     f.g.position.set(a.x,groundY(a.x,a.z)+a.y,a.z); f.g.rotation.y=a.face;
   }
   function play(name,s,done){
-    var c=new Ctx(s?sArea(s):where); c.s=s; c.done=done; c.t=0; c.i=-1; c.all=0; c.bag={}; var d=SC[name](c); c.shots=d.shots; c.end=d.end; cur=c; pitF=false; fov0=fov0||camera.fov;
+    var c=new Ctx(s?sArea(s):where); c.s=s; c.name=name; c.done=done; c.t=0; c.i=-1; c.all=0; c.bag={}; var d=SC[name](c); c.shots=d.shots; c.end=d.end; cur=c; pitF=false; fov0=fov0||camera.fov;
     uiOpen=true; document.body.classList.add('cine'); setTimeout(function(){ if(cur===c) box.classList.add('in'); },30); P.speed=0; next(c);
   }
   function title(t){ var d=$('cineTitle'); d.textContent=''; d.style.opacity=0; if(!t) return; var s=document.createElement('small'); s.textContent=t[0]; d.appendChild(s); d.appendChild(document.createTextNode(t[1])); }
-  function next(c){ c.i++; c.t=0; var h=c.shots[c.i]; if(!h){ finish(c); return; } sub(h.sub); title(h.title); box.classList.toggle('dream',!!h.dream); if(h.black) $('cineBlack').style.opacity=1; if(h.on) h.on(c); }
-  function finish(c){ if(c.fin) return; c.fin=true; sub(null); title(null); if(c.end) c.end(c); var s=c.s; c.hold=!!(s&&(s.go||s.fade)); if(!c.hold) stop(); c.done(); pitF=!cur&&inPit(); if(pitF) P.b=P.bv=-PITD; }
+  function next(c){ c.i++; c.t=0; var h=c.shots[c.i]; if(!h){ finish(c); return; } sub(h.sub); title(h.title); box.classList.toggle('dream',!!h.dream); if(typeof SND!=='undefined'&&SND) SND.shot(c,h); if(h.black) $('cineBlack').style.opacity=1; if(h.on) h.on(c); }
+  function finish(c){ if(c.fin) return; c.fin=true; if(typeof SND!=='undefined'&&SND) SND.end(); sub(null); title(null); if(c.end) c.end(c); var s=c.s; c.hold=!!(s&&(s.go||s.fade)); if(!c.hold) stop(); c.done(); pitF=!cur&&inPit(); if(pitF) P.b=P.bv=-PITD; }
   function skip(){ var c=cur; if(!c||c.fin||c.all<.5) return; finish(c); }
   function stop(){ var c=cur; if(!c) return; cur=null; c.L.forEach(function(a){ var f=a.f; f.cine=0; f.act=a.s[3]||null; if(f===player){ P.y=0; P.speed=0; return; } if(c.X.indexOf(f.g)>=0) return; if(!a.keep){ if(a.r){ a.r.x=a.s[0]; a.r.z=a.s[1]; a.r.face=a.r.home=a.s[2]; } f.g.position.set(a.s[0],groundY(a.s[0],a.s[1]),a.s[1]); f.g.rotation.y=a.s[2]; if(f.real){ f.real.x=a.s[0]; f.real.z=a.s[1]; } } });
     c.X.forEach(function(o){ scene.remove(o); if(makeFigure.all){ for(var i=makeFigure.all.length-1;i>=0;i--) if(makeFigure.all[i].g===o) makeFigure.all.splice(i,1); } }); c.undo.forEach(function(f){ f(); });
@@ -117,7 +117,7 @@ var CINE=(function(){
 
   /* ---------- 이야기 엔진과 잇기 ---------- */
   var _cq=completeQuest; completeQuest=function(id){ if(qs[id]==='active'&&SC['d_'+id]&&!cur){ play('d_'+id,null,function(){ _cq(id); }); return; } _cq(id); };
-  var self={play:play,step:function(){ return IS_DAVID?null:step(); },bare:function(){ return !!(cur&&cur.bare); },skip:skip,stop:stop,pre:pre,cam:cam,guide:guide,route:drawRoute,S:SC,fxd:null,on:function(){ return !!cur; },shot:function(){ return cur?cur.i:-1; }, pit:function(){ return pitF; }, free:function(){ return !cur&&!pitF; }, at:function(){ var h=cur&&cur.shots[cur.i]; return h?cur.i+Math.min(.999,cur.t/h.t):99; },pitY:function(x,z){ if(!pitF) return null; var p=pitC(); return Math.hypot(x-p[0],z-p[1])<1.8?-PITD:null; },PITD:PITD,ease:ease,
+  var self={play:play,step:function(){ return IS_DAVID?null:step(); },bare:function(){ return !!(cur&&cur.bare); },skip:skip,stop:stop,pre:pre,cam:cam,guide:guide,route:drawRoute,S:SC,fxd:null,on:function(){ return !!cur; },ctx:function(){ return cur; },shot:function(){ return cur?cur.i:-1; }, pit:function(){ return pitF; }, free:function(){ return !cur&&!pitF; }, at:function(){ var h=cur&&cur.shots[cur.i]; return h?cur.i+Math.min(.999,cur.t/h.t):99; },pitY:function(x,z){ if(!pitF) return null; var p=pitC(); return Math.hypot(x-p[0],z-p[1])<1.8?-PITD:null; },PITD:PITD,ease:ease,
     auto:function(){ if(cur||uiOpen||!started||inCombat) return; if(IS_DAVID){ if(!seen.cine0&&SC.i_david&&where==='village'&&!Object.keys(qs).some(function(k){ return qs[k]==='done'; })){ markSeen('cine0'); play('i_david',null,function(){}); return; } if(CINE.dv) CINE.dv(); return; } if(camp.lock||camp.done) return; var s=step(), k='i_'+CHAR_ID+camp.ch; if(!s||!here(s)) return;
       if(camp.st===0&&SC[k]&&!camp.f._i){ camp.f._i=1; play(k,null,function(){ save(); }); return; } if(s.pre&&SC[s.pre]&&!camp.f['p_'+s.pre]){ camp.f['p_'+s.pre]=1; play(s.pre,null,function(){ save(); }); return; } if(s&&s.auto&&here(s)) finishStep(); }};
   var _fs=finishStep; finishStep=function(){ var s=step(); if(!s||camp.lock) return; if(s.cut&&SC[s.cut]&&!cur){ closeDialog(); camp.lock=true; play(s.cut,s,function(){ camp.lock=false; _fs(); }); return; } _fs(); };

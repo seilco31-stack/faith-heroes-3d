@@ -1,0 +1,98 @@
+/* ===== 소리: 성우 목소리와 실제 효과음 =====
+   audio/audio.json = {voice:{'인물:글자해시':[초, 판]}, sfx:{이름: 판}}. 2D 게임의 녹음을 tools/audio/sync.py 가 잘라 넣는다.
+   대사 글자가 녹음과 똑같을 때만 목소리가 난다. 파일을 못 받으면 예전 합성음과 자막만으로 그대로 돌아간다. */
+var SND=(function(){
+  var man={voice:{},sfx:{}}, buf={}, st={}, order=[], cur=null, bus={}, live=[], voOn=true, sig='', log=[];
+  try{ voOn=localStorage.getItem('bible-voice')!=='off'; }catch(_){}
+  function key(t){ var x=0x811c9dc5, i, c; for(i=0;i<t.length;i++){ c=t.charCodeAt(i); x^=c; x=Math.imul(x,0x01000193)>>>0; } return CHAR_ID+':'+('0000000'+x.toString(16)).slice(-8); }
+  function get(u){ return fetch(u).then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }); }
+  function out(k){ var c=AU.ctx; if(!c) return null; if(!bus[k]){ bus[k]=c.createGain(); bus[k].gain.value=k==='vo'?1:k==='amb'?.32:.75; bus[k].connect(AU.master); } return bus[k]; }
+  function duck(on){ var c=AU.ctx; if(!c||!AU.mus) return; var t=c.currentTime, k=on?.18:.7; function g(n,v){ if(n) n.gain.setTargetAtTime(v,t,k); } g(AU.mus,on?.16:.55); g(AU.sfx,on?.5:.8); g(AU.amb,on?.3:.6); g(bus.fx,on?.42:.75); g(bus.amb,on?.16:.32); }
+  /* 'v/해시' 는 목소리, 'f/이름' 은 효과음 */
+  function load(id){
+    var v=id[0]==='v', n=id.slice(2), m=v?man.voice[n]:man.sfx[n]; if(!m||st[id]||!AU.ctx) return; st[id]=1;
+    var p='audio/'+(v?'voice/'+n.replace(':','_'):'sfx/'+n)+'.mp3', ver=v?m[1]:m;
+    get(p+'?v='+ver).catch(function(){ return get(p); }).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; order.push(id); if(order.length>70){ var o=order.shift(); delete buf[o]; delete st[o]; } },function(){ st[id]=3; });
+  }
+  function start(id,k,o){ o=o||{}; var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); g.connect(out(k)); s.start(t);
+    if(o.len){ if(o.len>d){ s.loop=true; s.loopStart=Math.min(.12,d*.1); s.loopEnd=d-.12; } g.gain.setValueAtTime(g.gain.value,t+Math.max(.05,o.len-.7)); g.gain.linearRampToValueAtTime(.0001,t+o.len); s.stop(t+o.len+.05); }
+    var e={s:s,g:g,id:id}; live.push(e); s.onended=function(){ var i=live.indexOf(e); if(i>=0) live.splice(i,1); }; log.push(id); if(log.length>400) log.shift(); return e; }
+  function fade(e,sec){ if(!e||e.off) return; e.off=1; var t=AU.ctx.currentTime; try{ e.g.gain.cancelScheduledValues(t); e.g.gain.setTargetAtTime(0,t,sec/3); e.s.stop(t+sec*1.6); }catch(_){} }
+
+  /* ---------- 목소리 ---------- */
+  function dur(t){ var m=t&&man.voice[key(t)]; return m?m[0]:0; }
+  function pre(L){ if(voOn) L.forEach(function(t){ if(dur(t)) load('v/'+key(t)); }); }
+  function hush(sec){ if(!cur) return; clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; duck(false); }
+  function say(t,begin){ hush(); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
+    (function go(){ if(cur!==me) return; if(buf[id]){ duck(true); me.e=start(id,'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; duck(false); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>40) cur=null; else me.w=setTimeout(go,80); })(); return true; }
+
+  /* ---------- 효과음 ---------- */
+  function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
+  var MAP={hit:['stonehit',.8],coin:['coins',.7],eat:['eat',.9],water:['pour',.8],roar:['lion',.95],growl:['growl',.8],swing:['cloth',.35]}, synth=sfx;
+  sfx=function(n,v){ if(CINE.on()){ if(shotCue&&(n==='roar'||n==='hit'||n==='water'||n==='coin')) return; if(n==='roar'&&fx('quake',{g:.8})) return; }
+    var m=MAP[n]; if(n==='roar'&&camp.ch!=null&&!IS_DAVID&&!enemies.length) m=['quake',.8]; if(m&&fx(m[0],{g:m[1]*(v==null?1:v),rate:.95+Math.random()*.1})) return; synth(n,v); };
+
+  /* 장면마다 나는 소리: '장면번호 이름 시작(초) 크기 길이(초)' 를 ; 로 이어 적는다. 길이가 소리보다 길면 이어서 되풀이한다 */
+  var CUE={
+    pit:'0 steps 0 .6 3;0 wind 0 .3 14;1 cloth .3 .7;3 slide .4 .6;4 bodyfall .9 .9;5 windsoft 0 .5 6',
+    sold:'0 windsoft 0 .5 5;1 camels .5 .6;2 rope .2 .8;3 coins .3 .9;4 camels .8 .5;4 steps .2 .5 7;5 wind 0 .4 5',
+    bush:'0 fire 0 .5 7;1 bigfire 0 .6 4;2 fire 0 .4 4',
+    sea:'0 wind 0 .6 6;1 gale 0 .8 7;1 quake .2 .6;1 waves .6 .8 6;2 waves 0 .6 8;2 wind 0 .4 8',
+    close:'0 wind 0 .5 4;1 waves 0 .9 7;1 plunge .8 .9;1 quake .3 .6;2 waves 0 .35 6',
+    river:'0 river 0 .6 9;1 river 0 .7 3;1 waves .8 .8 6;1 quake .4 .5;2 steps .3 .6 4',
+    fall:'0 shofar 0 .7;1 cheer 0 .9;1 shout .4 .8;2 collapse .2 1;2 quake 0 .8 6;2 stones 2 .7;3 collapse 0 .4;3 cheer .8 .5',
+    fire:'0 windsoft 0 .5 9;1 thunder 0 .8;1 bigfire .4 1 6;1 ignite .2 .9;2 bigfire 0 .4 6;2 murmur .3 .5',
+    calm:'0 growl 0 .5;1 holy 0 .5 7;1 growl 1.5 .25',
+    i_joseph0:'0 sheep .8 .4;0 birds 0 .4 6;1 windsoft 0 .3 5', coat:'0 cloth .8 .8;2 grain .3 .5;2 harp .4 .35;3 harp 0 .45;4 windsoft 0 .3 5',
+    i_joseph1:'0 camels .6 .5;0 murmur 0 .3 8;1 birds 0 .3 5', trust:'0 chain .4 .5;1 grain .4 .6;1 steps 1 .4 5',
+    flee:'1 run 0 .9;1 cloth 0 .8;3 march .3 .4 5;3 gate 2.6 .5', vine:'1 harp .2 .4;1 pour 4.5 .5', forgot:'0 gateopen 0 .7;1 pour .8 .5;2 gate .1 .6;2 windsoft .6 .4 6',
+    i_joseph2:'0 murmur .5 .35 6', cows:'1 river 0 .4 6;1 cow 1 .6;2 river 0 .4 8;2 cow .6 .5;2 cow 3 .4', ruler:'0 chain 1.8 .3;1 harp .2 .4;2 cheer .2 .7 6;2 chariot 0 .3 6',
+    famine:'0 grain .2 .7;0 grain 2.4 .6;1 wind 0 .6 10;1 murmur 1 .3 8', reveal:'0 cloth .5 .5;0 murmur 0 .25 5;2 murmur .1 .4', embrace:'1 chariot 0 .35 4;1 harp 1 .4;2 windsoft 0 .3 6',
+    i_moses0:'0 wind 0 .5 9;1 sheep .8 .5;1 windsoft 0 .4 9', holy:'0 bigfire 0 .4 7;0 leather .5 .6;1 fire 0 .4 8', staffsnake:'0 wood .5 .7;1 snake 0 1;1 snake 2 .7;2 snake .4 .5;3 holy 0 .3 5',
+    i_moses1:'0 wind 0 .4 7;0 donkey 1.5 .3;1 windsoft 0 .4 9', aaron:'0 steps 0 .5 3;0 windsoft 0 .4 8', journey:'0 steps 0 .5 6;0 wind 0 .4 7',
+    snakes:'0 wood .5 .7;0 snake 1.1 .8;1 snake .4 .8;1 snake 3 .6;2 snake .2 1', plagues:'0 murmur 0 .25 7;1 river 0 .8 5;1 splash .3 .8;2 frogs 0 .9 5;3 hail 0 .9 6;3 thunder .3 .9;4 locust 0 .9 6;4 gale 0 .5 6;5 wind 0 .5 7;6 windsoft 0 .5 7',
+    exodus:'1 march 0 .5 8;1 sheep 1 .4;1 donkey 3 .35;2 steps 0 .4 5;2 bigfire .5 .35 6', i_moses2:'0 waves 0 .6 6;1 chariot 0 .9 6;1 hoof .2 .8 6;2 shout .1 .6;2 waves 0 .4 5',
+    i_joshua0:'0 windsoft 0 .5 7;0 fire .5 .3 6;1 murmur 0 .35 5', commission:'0 holy 0 .25 6;1 cheer .5 .4', rahab:'1 leaves .5 .8;2 knock 0 1;2 steps .8 .6 3;4 rope .6 .8;4 crickets 0 .4 9',
+    prepare:'0 murmur 0 .3 8;1 cloth .3 .7;1 donkey 1.6 .4;1 rope 1 .5', i_joshua1:'0 river 0 .8 6;1 river 0 .6 5;1 march .3 .4 4', stones:'0 steps 0 .5 7;0 river 0 .3 7;1 stone .4 .9;2 river 0 .3 9',
+    i_joshua2:'0 wind 0 .5 6;0 gate .6 .6;1 sword 1.4 .7', captain:'0 holy 0 .3 6;1 holy 0 .2 6', sixdays:'0 march .4 .4 7;1 shofar .2 .7;1 march 0 .5 9', rescue:'0 stones .2 .5;0 wind 0 .3 7;2 cheer 5.5 .5',
+    i_elijah0:'0 murmur 0 .3 8;1 steps .3 .5 4', drought:'0 windsoft 0 .3 9;1 march .3 .5 3;2 wind 0 .5 9', ravens:'0 river 0 .6 6;1 wings .3 .9;1 crow .8 .7;1 crow 4 .5;1 river 0 .4 8', dry:'0 wind 0 .6 6;1 wind 0 .4 10',
+    widow:'0 wood .4 .3;0 windsoft 0 .3 8;1 holy 0 .25 7', flour:'0 grain .3 .9;1 fire 0 .4 7;1 kidlaugh 2.5 .4', i_elijah1:'0 wind 0 .5 6;1 murmur 0 .5 7',
+    howlong:'0 windsoft 0 .3 10;1 wind 0 .5 4', baal:'0 shout 0 .7;0 tamb .4 .6 5;1 murmur 0 .3 9;2 wind 0 .5 8', water:'0 pour .8 .9;0 splash 2.4 .6;1 pour 0 .8;1 splash 1.2 .6',
+    i_elijah2:'0 windsoft 0 .4 6;1 windsoft 0 .4 5', seven:'0 windsoft 0 .4 5;1 wind 0 .4 7;1 run 1 .4', cloud:'0 wind 0 .5 6;1 gale 0 .6 7;1 thunderfar 2.6 .8', storm:'0 rain 0 .9 9;0 thunder .4 1;0 chariot .6 .5 6;1 rain 0 .7 7;1 hoof 0 .5 6;1 thunderfar 2 .8',
+    i_daniel0:'0 march 0 .5 7;0 wind 0 .4 7;1 chain .5 .5;1 steps .3 .4 10', resolve:'0 pour .8 .5;2 murmur .1 .2 4', tendays:'0 eat .5 .5;0 drink 2.6 .4;0 birds 0 .4 6', wise:'0 murmur .3 .3 7',
+    i_daniel1:'0 murmur 0 .3 6;1 birds 0 .3 6', plot:'0 murmur 0 .4 7;2 scroll .2 .8;2 seal 1.8 1', pray1:'0 windsoft 0 .5 6', pray2:'0 birds 0 .5 7', caught:'1 door 0 .9;1 steps .2 .7 3;2 chain .6 .5',
+    i_daniel2:'0 march 0 .4 8;1 steps 0 .7;2 collapse .4 .4;2 stone 1.6 1;2 seal 6.5 1;3 lion .3 .7;3 growl 2.2 .6', night:'0 growl .6 .25;0 birds 2 .4 5;1 steps 0 .5 3', lifted:'0 rope .3 .7;0 cheer 3.5 .4;2 cheer 8 .4',
+    i_david:'0 sheep .7 .6;0 birds 0 .4 7;1 harp .3 .5;1 windsoft 0 .3 6', d_lion:'0 lamb .4 .7;0 lamb 2.6 .5;0 windsoft 0 .4 5', anoint:'1 pour .8 .5;2 holy 0 .5 8', d_saul:'0 harp 0 .7;1 harp 0 .35',
+    taunt:'0 wind 0 .5 8;0 march .2 .3 7;1 clash .1 .5;2 murmur 0 .5 5', armour:'0 leather .4 .8;0 chain 1.2 .5;1 sword .5 .4;1 chain 2.5 .5', faceoff:'0 wind 0 .5 5;0 chain .4 .5;1 wind 0 .4 9',
+    d_goliath:'0 gale .6 .35 2;1 stonehit .9 1;2 thud .6 1;2 collapse 1.6 .5;2 quake 1.8 .5;3 cheer 0 1 6;3 run .4 .6;4 cheer .2 .35 6' };
+  var shotCue=null, T={}; Object.keys(CUE).forEach(function(k){ T[k]=CUE[k].split(';').map(function(q){ q=q.split(' '); return {i:+q[0],n:q[1],at:+q[2],g:+q[3],len:+q[4]||0}; }); });
+  function scene(c){ sceneOff(); shotCue=null; (T[c.name]||[]).forEach(function(q){ load('f/'+q.n); }); pre(c.shots.map(function(h){ return h.sub&&h.sub[1]; }).filter(Boolean)); }
+  function sceneOff(){ live.forEach(function(e){ if(e.scene) fade(e,.9); }); }
+  function shot(c,h){ if(!c.i) scene(c); else live.forEach(function(e){ if(e.scene) fade(e,.7); }); hush();
+    var Q=(T[c.name]||[]).filter(function(q){ return q.i===c.i; }); shotCue=Q.length&&Q.some(function(q){ return man.sfx[q.n]; }); 
+    if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf['f/'+q.n]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st['f/'+q.n]!==3&&n++<25) setTimeout(go,100); })(); });
+    var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); say(t,function(b){ h.t=Math.max(h.t,c.t+b+.45); }); }
+  function end(){ shotCue=null; hush(.4); sceneOff(); }
+
+  /* ---------- 대화 ---------- */
+  var _rd=renderDlg, _od=openDialog, _cd=closeDialog; renderDlg=function(){ _rd(); if(dlg) say(String(dlg.pages[dlg.i])); };
+  openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25); };
+
+  /* ---------- 땅에서 늘 나는 소리 ---------- */
+  var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _amb=ambTick, _bl=bleat;
+  bleat=function(v){ if(CINE.on()) return; var h=Math.random(); if(!fx(h<.75?'lamb':'sheep',{g:.4*v,rate:.88+Math.random()*.2})) _bl(v); };
+  function amb(n,g,len){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[id]){ load(id); return; } start(id,'amb',{g:g,len:len,rate:.94+Math.random()*.12}); }
+  ambTick=function(dt){ if(!AU.ctx) return; var real=man.sfx.birds, b=AU.bird, c=AU.cric; if(real){ AU.bird=AU.cric=9; } _amb(dt); if(!real) return; AU.bird=b; AU.cric=c; if(CINE.on()||AU.muted) return; var A=AREAS[where], room=A&&A.room||where==='hall'||where==='home'||where==='house', nk=1-dayK();
+    if((tA-=dt)<=0){ tA=9+Math.random()*12; if(!room) amb(nk>.6?'crickets':'birds',nk>.6?.5:.55); } if((tB-=dt)<=0){ var n=LAND[where]; tB=n==='waves'||n==='river'?6.2:11+Math.random()*9; if(n) amb(n,n==='growl'?.6:.8,n==='waves'||n==='river'?7:0); else if(!room) amb('windsoft',.5); } };
+
+  /* ---------- 새 소리가 올라오면 켜 둔 채로도 바꾼다 ---------- */
+  function pull(){ return fetch('audio/audio.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ if(t===sig) return; var m=JSON.parse(t), o=man; if(!m.voice||!m.sfx) return; sig=t; man=m;
+    Object.keys(st).forEach(function(id){ var v=id[0]==='v', n=id.slice(2), a=v?(o.voice[n]||[])[1]:o.sfx[n], b=v?(m.voice[n]||[])[1]:m.sfx[n]; if(a!==b){ delete buf[id]; delete st[id]; var i=order.indexOf(id); if(i>=0) order.splice(i,1); } }); }).catch(function(){}); }
+  pull(); setInterval(function(){ if(!document.hidden) pull(); },180000);
+  var _ai=auInit; auInit=function(){ var n=!AU.ctx; _ai(); if(n&&AU.ctx){ var L=AU.ctx.createDynamicsCompressor(); L.threshold.value=-8; L.knee.value=6; L.ratio.value=10; L.attack.value=.004; L.release.value=.18; AU.master.disconnect(); AU.master.connect(L); L.connect(AU.ctx.destination); ['coins','stonehit','eat','pour','cloth','lamb','birds','lion','growl','knock','donkey'].forEach(function(k){ load('f/'+k); }); } };
+  $('sndBtn').addEventListener('click',function(){ if(AU.muted) hush(); });
+  var b=document.createElement('button'); b.id='voBtn'; b.className='btn mbtn'; function lab(){ b.textContent=voOn?'성우 목소리: 켜짐':'성우 목소리: 꺼짐'; } lab(); $('sndBtn').after(b);
+  b.addEventListener('click',function(){ voOn=!voOn; if(!voOn) hush(); lab(); try{ localStorage.setItem('bible-voice',voOn?'on':'off'); }catch(_){} });
+  return {shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
+})();
+if(DEVMODE&&window.__dev) window.__dev.SND=SND;

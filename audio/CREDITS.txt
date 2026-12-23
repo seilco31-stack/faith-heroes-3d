@@ -1,0 +1,2 @@
+Voices: recorded for the 2D game (Typecast voices), cut line by line by tools/audio/sync.py
+Sound effects: made for the 2D game from CC0 recordings (github.com/Robj1925/free-sfx-library, and the CC0 clips of github.com/karolpiczak/ESC-50)
