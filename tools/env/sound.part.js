@@ -24,9 +24,11 @@ var SND=(function(){
   /* ---------- 목소리 ---------- */
   function dur(t){ var m=t&&man.voice[key(t)]; return m?m[0]:0; }
   function pre(L){ if(voOn) L.forEach(function(t){ if(dur(t)) load('v/'+key(t)); }); }
-  function hush(sec){ if(!cur) return; clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; duck(false); }
+  /* 줄과 줄 사이에 음악이 커졌다 작아졌다 하지 않게, 장면이나 대화가 다 끝나야 음악을 되돌린다 */
+  function hush(sec,all){ if(cur){ clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; } rest(all); }
+  function rest(all){ if(all||!(CINE.on()||dlg)) duck(false); }
   function say(t,begin){ hush(); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
-    (function go(){ if(cur!==me) return; if(buf[id]){ duck(true); me.e=start(id,'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; duck(false); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>40) cur=null; else me.w=setTimeout(go,80); })(); return true; }
+    (function go(){ if(cur!==me) return; if(buf[id]){ duck(true); me.e=start(id,'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>40) cur=null; else me.w=setTimeout(go,80); })(); return true; }
 
   /* ---------- 효과음 ---------- */
   function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
@@ -74,11 +76,11 @@ var SND=(function(){
     var Q=(T[c.name]||[]).filter(function(q){ return q.i===c.i; }); shotCue=Q.length&&Q.some(function(q){ return man.sfx[q.n]; }); 
     if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf['f/'+q.n]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st['f/'+q.n]!==3&&n++<25) setTimeout(go,100); })(); });
     var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); say(t,function(b){ h.t=Math.max(h.t,c.t+b+.45); }); }
-  function end(){ shotCue=null; hush(.4); sceneOff(); }
+  function end(){ shotCue=null; hush(.4,1); sceneOff(); }
 
   /* ---------- 대화 ---------- */
   var _rd=renderDlg, _od=openDialog, _cd=closeDialog; renderDlg=function(){ _rd(); if(dlg) say(String(dlg.pages[dlg.i])); };
-  openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25); };
+  openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25,1); };
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
   var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _amb=ambTick, _bl=bleat;

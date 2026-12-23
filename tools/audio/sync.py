@@ -2,6 +2,7 @@
 쓰는 법: python3 sync.py <2D 폴더 또는 주소> <3D 게임 폴더>      예) python3 tools/audio/sync.py https://seilco31-stack.github.io/-/ .
  - lines.json 의 줄마다 2D 의 녹음 묶음(voice/*.mp3)에서 그 줄만 잘라 audio/voice/ 에 넣는다.
  - sfx.json 의 효과음을 audio/sfx/ 에 넣는다.  결과표는 audio/audio.json, 지난 상태는 audio/state.json.
+ - 줄에 adj(음높이 배율, 빠르기 배율, 잰 녹음 길이)가 있으면 그만큼 고르게 맞춘다. 2D 에서 다시 녹음해 길이가 달라지면 쓰지 않는다. adj 는 even.py 가 만든다.
  - 바뀐 것만 다시 만든다. 2D 에서 대사 글자가 바뀌어 짝이 없어지면 예전 소리를 그대로 두고 알려 준다."""
 import json,re,sys,os,hashlib,subprocess,tempfile,urllib.request
 HERE=os.path.dirname(os.path.abspath(__file__)); SRC,OUT=sys.argv[1],os.path.join(sys.argv[2],'audio')
@@ -29,10 +30,15 @@ def pack(i):
 def ff(*a): return subprocess.run(['ffmpeg','-hide_banner','-nostdin','-y',*a],capture_output=True,text=True,check=True).stderr
 def sents(t): return [x.strip() for x in re.findall(r'.+?(?:[.!?…]+["\']?(?=\s|$)|$)\s*',t)]
 def cut(f,a,d,e):
+    for lv,mn in ((-38,.16),(-32,.1),(-26,.06)):
+        try: return cut1(f,a,d,e,lv,mn)
+        except ValueError as x: err=x
+    raise err
+def cut1(f,a,d,e,lv,mn):
     """줄 안의 문장 a~b: 글자 수로 어림한 자리에서 가장 가까운 쉼(무음)을 경계로 삼는다."""
     p0,p1,n=e['part']
     if (p0,p1)==(0,n): return a,d
-    err=ff('-ss',str(a),'-t',str(d),'-i',f,'-af','silencedetect=n=-38dB:d=0.16','-f','null','-')
+    err=ff('-ss',str(a),'-t',str(d),'-i',f,'-af','silencedetect=n=%ddB:d=%.2f'%(lv,mn),'-f','null','-')
     S=[(float(x),float(y)) for x,y in re.findall(r'silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)',err)]
     s=sents(e['text2']); tot=sum(map(len,s)); edge=[(0,0)]; acc=0
     for x in s[:-1]:
@@ -48,12 +54,13 @@ for e in L:
         warn.append('2D 녹음에 없음: '+e['text'][:30])
         if k in old['voice']: man['voice'][k]=old['voice'][k]; new['voice'][k]=st['voice'].get(k)
         continue
-    pf,ph=pack(m[0]); sig=sha(json.dumps([ph,m[1:],e['part'],3]).encode())
+    pf,ph=pack(m[0]); A=e.get('adj'); A=A if A and abs(A[2]-m[2])<.002 else None; sig=sha(json.dumps([ph,m[1:],e['part'],3]+([A] if A else [])).encode())
     if st['voice'].get(k)==sig and os.path.exists(path): man['voice'][k]=old['voice'][k]; new['voice'][k]=sig; continue
     try: a,d=cut(pf,m[1],m[2],e)
     except ValueError as x: warn.append('%s: %s'%(x,e['text'][:30])); continue
-    ff('-ss','%.3f'%a,'-t','%.3f'%(d+.05),'-i',pf,'-af','afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse','-ac','1','-ar','24000','-b:a','56k','-map_metadata','-1',path)
-    man['voice'][k]=[round(d,2),sha(open(path,'rb').read())[:6]]; new['voice'][k]=sig; changed.append(f)
+    tune='rubberband=pitch=%.4f:tempo=%.4f:formant=preserved:pitchq=quality,'%(A[0],A[1]) if A else ''
+    ff('-ss','%.3f'%a,'-t','%.3f'%(d+.05),'-i',pf,'-af',tune+'afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse','-ac','1','-ar','24000','-b:a','56k','-map_metadata','-1',path)
+    d/=A[1] if A else 1; man['voice'][k]=[round(d,2),sha(open(path,'rb').read())[:6]]; new['voice'][k]=sig; changed.append(f)
 for n in FX:
     path=OUT+'/sfx/'+n+'.mp3'
     try: b=fetch('sfx/'+n+'.mp3')

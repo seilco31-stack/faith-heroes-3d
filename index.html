@@ -1259,7 +1259,7 @@ function talk(r){
     if(qs.water==='active') return openDialog(r,['양들이 기다린다. 우물에서 물을 길어 양 우리 물통으로 가거라.']);
     if(qs.lion==='none') return offer(r,['큰일이다, 다윗아. 남쪽 들판에 사자가 나타나 양을 노리고 있다는구나.','네가 양을 지켜야 한다. 든든히 먹고, 무기를 챙겨서 가거라.'],'lion');
     if(qs.lion==='active') return openDialog(r,['사자는 남쪽 들판에 있다. 두려워하지 말아라.']);
-    if(qs.samuel==='none') return offer(r,['장하다, 다윗아. 그런데 큰 소식이 있다. 사무엘 선지자께서 베들레헴에 오셨다.','여호와께 제사를 드리러 오셨는데, 너를 찾으신다는구나. 온 가족이 집에 모였다. 어서 집으로 들어가거라.'],'samuel');
+    if(qs.samuel==='none') return offer(r,['어서 사무엘께 가 보거라. 너를 기다리고 계신다.'],'samuel');
     if(qs.samuel==='active') return openDialog(r,['어서 사무엘께 가 보거라. 너를 기다리고 계신다.']);
     if(qs.saul==='none') return offer(r,['다윗아, 사울 왕의 신하가 마을에 왔다. 왕께서 마음이 괴로우실 때 수금을 타 드릴 사람을 찾는다는구나.','네 수금 소리를 들은 이가 너를 추천했다. 우물가에 있는 신하를 따라 왕께 다녀오너라.'],'saul');
     if(qs.saul==='active') return openDialog(r,['왕의 신하가 우물가에서 기다린다.']);
@@ -1268,7 +1268,7 @@ function talk(r){
     return openDialog(r,['네가 그 거인을…! 여호와께서 너와 함께하셨구나, 내 아들아.','(제1부 끝 — 다음 이야기는 준비 중입니다.)']);
   }
   if(r.id==='samuel'){
-    if(qs.samuel==='active') return openDialog(r,['이새의 일곱 아들이 내 앞을 지나갔으나, 여호와께서는 그들 가운데 누구도 택하지 않으셨다.','여호와께서 너를 택하셨다. 이리 와 무릎을 꿇어라.'],[['무릎을 꿇는다',doAnoint],['아직 마음의 준비가…',null]]);
+    if(qs.samuel==='active') return openDialog(r,['이새의 일곱 아들이 내 앞을 지나갔으나, 여호와께서는 그들 가운데 누구도 택하지 않으셨다.'],[['무릎을 꿇는다',doAnoint],['아직 마음의 준비가…',null]]);
     return openDialog(r,['여호와께서 너와 함께하시기를.']);
   }
   if(r.id==='debora'){
@@ -2175,13 +2175,13 @@ function storyTalk(r){
     if(qs.saul==='active'&&s&&s.stage===1){ s.talked=true; openDialog(r,['(왕은 어두운 얼굴로 왕좌 앞에 서 있다.)','…누구냐. 아, 베들레헴의 다윗이구나. 수금을 타 보아라.']); showHint('수금 버튼을 눌러 왕 앞에서 연주하세요',6); }
     else openDialog(r,[qs.saul==='done'?'네 수금 소리를 들으면 마음이 놓이는구나, 다윗.':'……']); return true; }
   if(r.id==='eliab'){
-    if(qs.goliath==='active'&&g&&g.stage<=1) openDialog(r,['다윗? 네가 왜 여기 내려왔느냐? 들에 있는 그 몇 마리 안 되는 양은 누구에게 맡겼느냐?','네 교만과 못된 마음을 내가 안다. 싸움 구경하러 온 것이지!','저 블레셋 거인 골리앗이 사십 일째 우리를 모욕하고 있다. 아무도 나서지 못한다.'],
+    if(qs.goliath==='active'&&g&&g.stage<=1) openDialog(r,['다윗? 네가 왜 여기 내려왔느냐? 들에 있는 그 몇 마리 안 되는 양은 누구에게 맡겼느냐?','네 교만과 못된 마음을 내가 안다. 싸움 구경하러 온 것이지!'],
       [['살아 계신 하나님의 군대를 모욕하다니요',function(){ g.stage=2; think('이대로 둘 수는 없다. 왕께 나아가자.',4.5); save(); }]]);
     else openDialog(r,[qs.goliath==='done'?'다윗… 내가 너를 잘못 보았구나.':'함부로 나서지 마라, 다윗.']); return true; }
   if(r.id==='saul2'){
     if(qs.goliath==='active'&&g&&g.stage===2) openDialog(r,['너는 아직 소년이다. 저자는 어려서부터 싸움에 익숙한 용사다.'],
       [['사자의 발톱에서 건지신 여호와께서 저를 건지실 것입니다',function(){
-        openDialog(r,['가거라. 여호와께서 너와 함께 계시기를 원한다.','내 갑옷과 칼을 가져가겠느냐?'],
+        openDialog(r,['가거라. 여호와께서 너와 함께 계시기를 원한다.'],
           [['익숙하지 않습니다. 물매를 들고 가겠습니다',function(){ g.stage=3; showHint('시내에서 매끄러운 돌 다섯 개를 주우세요',5); save(); }]]); }],['아직 준비가…',null]]);
     else openDialog(r,[qs.goliath==='done'?'소년아, 너는 누구의 아들이냐! (왕이 놀란 눈으로 바라본다)':(g&&g.stage>=3?'여호와께서 너와 함께하시기를.':'저 거인 앞에 나설 자가 없단 말이냐…')]); return true; }
   if(!r.id&&rep<25){ openDialog(r,['……(못 본 척 고개를 돌린다. 마을에 좋지 않은 소문이 돈 모양이다.)']); return true; }
@@ -2245,7 +2245,7 @@ function areaUpdate(dt){
   if(where==='valley'&&qs.goliath==='active'&&g&&g.stage===0){ g.stage=1; save(); }
   if(s&&s.played&&lyreT<=0&&!uiOpen){
     s.played=false;
-    openDialog(NPCID.saul,['…마음을 짓누르던 것이 물러가는구나.','다윗아, 네가 내 곁에 있으면 좋겠다. 필요할 때마다 와서 수금을 타 다오.'],[['그리하겠습니다, 왕이시여',function(){ completeQuest('saul'); }]]);
+    openDialog(NPCID.saul,['…마음이 한결 편하구나. 너는 내 곁에 머물러라.'],[['그리하겠습니다, 왕이시여',function(){ completeQuest('saul'); }]]);
   }
   NPCID.envoy.g.visible=(qs.saul==='active'&&!!s&&s.stage===0);
   purseMesh.visible=(purse===0);
@@ -2693,7 +2693,7 @@ function buildMoses(){
     {t:'talk',a:'court',npc:'pharaoh',o:'바로 앞에서 말씀 전하기',p:['너희는 누구냐. 무슨 일로 내 앞에 섰느냐.'],q:[['이스라엘의 하나님 여호와께서 말씀하십니다. "내 백성을 보내라."',1,3],['…아무것도 아닙니다',0]],wrong:'(두려움이 밀려온다. 그러나 주께서 함께하신다고 하셨다. 다시 말하자.)'},
     {cut:'snakes',t:'talk',a:'court',npc:'pharaoh',o:'바로의 대답 듣기',p:['여호와가 누구이기에 내가 그의 말을 듣고 이스라엘을 보내겠느냐? 나는 여호와를 알지 못하니, 이스라엘을 보내지 않겠다.','너희의 신이 정말 있다면 이적을 보여 보아라.'],y:'지팡이를 던진다',th:'지팡이가 뱀이 되어, 술사들의 지팡이를 삼켰다. 그래도 바로의 마음은 완고했다.'},
     {cut:'plagues',t:'act',a:'court',at:[0,1],l:'하나님께 부르짖기',o:'궁 한가운데서 기도하기',fade:1,ban:'열 가지 재앙',th:'강물이 피로 변하고, 개구리와 메뚜기와 흑암이 애굽을 덮었다. 재앙이 열 번 이어졌다.'},
-    {cut:'exodus',t:'talk',a:'court',npc:'pharaoh',o:'바로에게 다시 나아가기',p:['…그만! 너희와 이스라엘 자손은 내 백성 가운데서 떠나라. 가서 여호와를 섬겨라!'],y:'백성을 이끌고 나가겠습니다'}]},
+    {cut:'exodus',t:'talk',a:'court',npc:'pharaoh',o:'바로에게 다시 나아가기',p:['너는 나를 떠나가라. 다시는 내 얼굴을 보지 말라!'],y:'(말없이 바로 앞에서 물러난다)'}]},
    {n:'홍해',a:'redsea',rw:12,end:'"내가 여호와를 찬송하리니 그는 높고 영화로우심이요\n말과 그 탄 자를 바다에 던지셨음이로다."\n\n— 모세 이야기 끝 —',s:[
     {t:'talk',npc:'elder',o:'두려워하는 백성의 장로와 이야기하기',p:['모세여! 바로의 병거가 뒤쫓아 옵니다. 앞은 바다요, 뒤는 군대입니다!','애굽에 매장지가 없어서 우리를 이 광야로 데려왔습니까!'],y:'두려워하지 말고 가만히 서서 여호와의 구원을 보십시오'},
     {t:'act',at:[0,-3.4],l:'지팡이를 바다 위로 내밀기',o:'북쪽 바닷가에서 지팡이를 내밀기',cut:'sea',set:'sea',ban:'바다가 갈라졌다',snd:'roar',th:'큰 동풍이 밤새도록 불어, 바닷물이 좌우에 벽이 되었다.'},
@@ -2736,15 +2736,15 @@ function buildJoseph(){
     {t:'collect',kind:'sack',pts:[[-10,4],[11,5],[-7,13],[14,-3]],l:'곡식 자루 나르기',noun:'나른 자루',o:'마당의 곡식 자루 네 개 나르기'},
     {cut:'trust',t:'talk',npc:'potiphar',o:'보디발에게 돌아가기',p:['네가 하는 일마다 형통한 것을 보니, 네 하나님이 너와 함께하시는구나.'],y:'감사합니다, 주인님'},
     {cut:'flee',t:'voice',at:[0,-8],r:3.2,l:'집 안으로 들어가기',who:'유혹의 목소리',o:'집 안일을 보러 들어가기',p:['그러나 그 여자가 날마다 요셉에게 청하였으나 요셉은 듣지 않고 그와 함께 있지도 않았다.'],q:[['"제가 어찌 이 큰 악을 행하여 하나님께 죄를 짓겠습니까." (그 자리를 피해 달아난다)',1,5],['못 들은 척 그 자리에 머문다',0]],wrong:'(아니다. 유혹 앞에서는 머뭇거리지 말고 피해야 한다.)',go:['prison',0,2,Math.PI],th:'나는 달아났지만, 거짓 고발을 당해 왕의 죄수들이 갇힌 옥에 들어왔다.'},
-    {cut:'vine',t:'talk',a:'prison',npc:'cup',o:'근심하는 술 맡은 관원장과 이야기하기',p:['우리가 꿈을 꾸었는데 해석할 사람이 없소.','내 앞에 포도나무가 있고, 가지 셋에서 싹이 나 꽃이 피고 포도가 익었소. 나는 그 즙을 짜서 바로의 잔에 드렸소.'],q:[['세 가지는 사흘입니다. 사흘 안에 다시 왕의 잔을 받들게 됩니다',1],['세 가지는 세 해입니다. 삼 년 뒤에야 풀려납니다',0],['저도 모르겠습니다',0]],wrong:'(해석은 하나님께 있다. 다시 생각해 보자. 가지 "셋", 그리고 금세 익은 포도.)'},
+    {cut:'vine',t:'talk',a:'prison',npc:'cup',o:'근심하는 술 맡은 관원장과 이야기하기',p:['우리가 꿈을 꾸었는데 해석할 사람이 없소.','내 꿈에 포도나무가 내 앞에 있는데 가지가 셋이었소. 순이 나고 꽃이 피어 포도가 익었소. 내가 바로의 잔을 들고 그 포도를 짜서 그 잔을 바로의 손에 드렸소.'],q:[['세 가지는 사흘입니다. 사흘 안에 다시 왕의 잔을 받들게 됩니다',1],['세 가지는 세 해입니다. 삼 년 뒤에야 풀려납니다',0],['저도 모르겠습니다',0]],wrong:'(해석은 하나님께 있다. 다시 생각해 보자. 가지 "셋", 그리고 금세 익은 포도.)'},
     {cut:'forgot',t:'talk',a:'prison',npc:'cup',o:'관원장에게 부탁하기',p:['정말 그리되면 얼마나 좋겠소!'],y:'일이 잘되거든 저를 기억해 주십시오',th:'사흘 뒤 그는 복직되었다. 그러나 나를 잊었다.'}]},
    {n:'바로의 꿈',a:'court',rw:15,end:'"당신들은 나를 해하려 하였으나\n하나님은 그것을 선으로 바꾸셨나이다."\n\n— 요셉 이야기 끝 —',s:[
     {t:'talk',npc:'pharaoh',o:'바로 앞에 서기',p:['내가 꿈을 꾸었으나 그것을 해석할 사람이 없었다. 네가 꿈을 들으면 능히 해석한다 하더구나.'],q:[['제가 아닙니다. 하나님께서 바로에게 평안한 대답을 하실 것입니다',1,3],['그렇습니다. 저는 어떤 꿈이든 풉니다',1,-3]]},
     {pre:'cows',t:'talk',npc:'pharaoh',o:'바로의 꿈 풀기',p:['또 한 줄기에 무성하고 좋은 이삭 일곱이 나오고, 그 뒤에 동풍에 마른 가는 이삭 일곱이 나와 좋은 이삭을 삼켜 버렸다.'],q:[['일곱 해 큰 풍년이 든 뒤에 일곱 해 흉년이 옵니다',1],['일곱 나라가 애굽으로 쳐들어옵니다',0],['일곱 해 동안 강이 마릅니다',0]],wrong:'(다시 생각하자. 살진 소 일곱, 마른 소 일곱… 좋은 해와 나쁜 해.)'},
     {cut:'ruler',t:'talk',npc:'pharaoh',o:'바로의 결정 듣기',p:['이 사람처럼 하나님의 영이 감동된 사람을 우리가 어찌 얻을 수 있겠느냐?','하나님이 이 모든 것을 네게 보이셨으니 너와 같이 명철하고 지혜 있는 자가 없다. 네가 내 집을 다스리라. 내 백성이 다 네 명령에 복종하리라. 내가 너보다 높은 것은 오직 보좌뿐이다.'],y:'풍년 동안 곡식을 모아 두겠습니다',go:['estate',0,16,Math.PI]},
     {cut:'famine',t:'collect',a:'estate',kind:'barn',pts:[[-16,2],[16,2],[-18,14],[18,16],[0,24]],l:'곡식 저장하기',noun:'채운 곳간',o:'풍년의 곡식을 다섯 곳간에 저장하기',th:'일곱 해 풍년이 지나고 흉년이 시작되었다. 온 땅이 곡식을 사러 애굽으로 왔다.'},
-    {cut:'reveal',t:'talk',a:'estate',npc:'bros',o:'곡식을 사러 온 사람들 맞이하기',p:['애굽의 총리시여, 가나안에 기근이 심하여 곡식을 사러 왔습니다.','요셉은 형들을 알아보았으나, 형들은 요셉을 알아보지 못하였다.'],q:[['"나는 요셉입니다. 아버지께서 아직 살아 계십니까?"',1,5],['모른 척하고 빈손으로 돌려보낸다',0]],wrong:'(…아니다. 이 일을 위해 하나님께서 나를 먼저 보내셨다.)'},
-    {cut:'embrace',t:'talk',a:'estate',npc:'bros',o:'형들의 말 듣기',p:['요셉…! 우리가 네게 한 일을… 부디 용서해 다오.'],y:'두려워하지 마십시오. 하나님이 생명을 구원하시려고 나를 먼저 보내셨습니다'}]}
+    {cut:'reveal',t:'talk',a:'estate',npc:'bros',o:'곡식을 사러 온 사람들 맞이하기',p:['우리는 한 사람의 아들 열두 형제입니다. 막내는 지금 아버지와 함께 있고, 하나는 없어졌습니다.','요셉은 형들을 알아보았으나, 형들은 요셉을 알아보지 못하였다.'],q:[['"나는 요셉입니다. 아버지께서 아직 살아 계십니까?"',1,5],['모른 척하고 빈손으로 돌려보낸다',0]],wrong:'(…아니다. 이 일을 위해 하나님께서 나를 먼저 보내셨다.)'},
+    {cut:'embrace',t:'talk',a:'estate',npc:'bros',o:'형들의 말 듣기',p:['우리가 아우에게 한 일 때문에 이런 괴로움을 당하는 것이오.'],y:'두려워하지 마십시오. 하나님이 생명을 구원하시려고 나를 먼저 보내셨습니다'}]}
   ]};
 }
 
@@ -2847,7 +2847,7 @@ function buildElijah(){
    {n:'갈멜 산의 불',a:'carmel',rw:12,end:'모든 백성이 보고 엎드려 말했다.\n"여호와 그는 하나님이시로다! 여호와 그는 하나님이시로다!"',s:[
     {t:'talk',npc:'ahab2',o:'아합 왕과 이야기하기',p:['이스라엘을 괴롭게 하는 자여, 너냐?'],y:'내가 아니라 왕이 여호와의 명령을 버렸습니다. 온 이스라엘과 바알의 선지자들을 갈멜 산으로 모으십시오'},
     {cut:'howlong',t:'act',at:[0,10],l:'백성에게 외치기',o:'백성 앞에 서서 외치기',th:'"너희가 어느 때까지 둘 사이에서 머뭇머뭇하려느냐. 여호와가 만일 하나님이면 그를 따르라!" 백성은 한마디도 대답하지 않았다.'},
-    {cut:'baal',t:'talk',npc:'baalp',o:'서쪽 바알의 제단 지켜보기',p:['바알이여, 우리에게 응답하소서! 응답하소서!','바알의 선지자들이 아침부터 낮까지 바알의 이름을 부르며 제단 주위에서 뛰놀았다.'],y:'이제 모두 내게로 가까이 오시오'},
+    {cut:'baal',t:'talk',npc:'baalp',o:'서쪽 바알의 제단 지켜보기',p:['바알의 선지자들이 아침부터 낮까지 바알의 이름을 부르며 제단 주위에서 뛰놀았다.'],y:'이제 모두 내게로 가까이 오시오'},
     {t:'collect',kind:'stone',pts:[[-5,-12],[5,-12],[-7,-5],[7,-5],[-4,-2],[4,-2]],l:'돌 쌓기',noun:'쌓은 돌 (두 개씩)',o:'열두 지파의 수대로 열두 돌을 모아 무너진 제단 쌓기',set:'altar'},
     {cut:'water',t:'collect',kind:'jar',pts:[[10,2],[12,6],[-10,4],[-12,8]],l:'물통 가져다 붓기',noun:'부은 물',o:'번제물과 나무 위에 물 네 통 붓기',th:'물이 제단 둘레에 흐르고 도랑에도 가득 찼다.'},
     {t:'act',at:[0,-5.2],r:3,l:'제단 앞에서 기도하기',o:'제단 앞에서 기도하기',cut:'fire',set:'fire',ban:'여호와의 불이 내렸다',snd:'roar',th:'"여호와여 내게 응답하옵소서!" 불이 내려 번제물과 나무와 돌과 흙을 태우고 도랑의 물을 핥았다.'}]},
@@ -2892,7 +2892,7 @@ function buildDaniel(){
   var pr=function(cu,o,th,extra){ var s={cut:cu,t:'act',a:'dhouse',at:[0,-2.2],r:2.4,l:'예루살렘을 향해 무릎 꿇고 기도하기',o:o,fade:1,th:th}; if(extra) for(var k in extra) s[k]=extra[k]; return s; };
   CAMPS.daniel={ch:[
    {n:'뜻을 정하다',a:'babylon',rw:6,end:'하나님이 이 네 소년에게 학문을 주시고 모든 서적을 깨닫게 하셨다.\n다니엘은 또 모든 환상과 꿈을 깨달아 알았다.',s:[
-    {cut:'resolve',t:'talk',npc:'ash',o:'환관장 아스부나스와 이야기하기',p:['유다에서 온 소년들아. 왕께서 너희에게 왕의 음식과 포도주를 날마다 주라 하셨다. 삼 년 뒤에는 왕 앞에 서게 될 것이다.'],q:[['왕의 음식으로 저를 더럽히지 않겠습니다. 열흘 동안 채소와 물만 주어 시험해 보십시오',1,5],['감사히 먹겠습니다',0]],wrong:'(아니다. 나는 뜻을 정했다. 하나님 앞에서 나를 더럽히지 않겠다.)'},
+    {cut:'resolve',t:'talk',npc:'ash',o:'환관장 아스부나스와 이야기하기',p:['너희가 왕 앞에 설 유다의 소년들이로구나. 이제부터 바벨론 이름으로 부르겠다. 다니엘은 벨드사살, 하나냐는 사드락, 미사엘은 메삭, 아사랴는 아벳느고다.','삼 년 동안 갈대아의 학문과 언어를 배우고, 날마다 왕의 음식과 왕이 마시는 포도주를 먹어라.'],q:[['왕의 음식으로 저를 더럽히지 않겠습니다. 열흘 동안 채소와 물만 주어 시험해 보십시오',1,5],['감사히 먹겠습니다',0]],wrong:'(아니다. 나는 뜻을 정했다. 하나님 앞에서 나를 더럽히지 않겠다.)'},
     {t:'collect',kind:'basket',pts:[[10,-4],[-13,-6],[14,18],[-10,18]],l:'채소 바구니 가져오기',noun:'채소 바구니',o:'열흘 동안 먹을 채소 바구니 네 개 모으기'},
     {cut:'tendays',t:'act',at:[-1.4,9],l:'친구들과 함께 먹기',o:'세 친구에게 돌아가 함께 먹기',fade:1,th:'하나냐, 미사엘, 아사랴와 함께 열흘을 채소와 물로 지냈다.'},
     {cut:'wise',t:'talk',npc:'ash',o:'열흘 뒤, 환관장에게 얼굴 보이기',p:['이럴 수가! 왕의 음식을 먹은 다른 소년들보다 너희 얼굴이 더 아름답고 살도 더 올랐구나.'],y:'하나님께서 지혜와 은혜를 주셨습니다'}]},
@@ -2907,7 +2907,7 @@ function buildDaniel(){
     {t:'act',at:[0,2.4],r:2.6,l:'굴 안을 둘러보기',o:'굴 안을 둘러보기',th:'돌이 굴 어귀를 막았다. 어둠 속에서 사자들의 숨소리가 들린다.'},
     {t:'act',at:[0,-0.6],r:2.4,l:'무릎 꿇고 기도하기',o:'굴 한가운데로 나아가 기도하기',cut:'calm',set:'calm',ban:'사자들이 잠잠해졌다',th:'하나님이 천사를 보내어 사자들의 입을 봉하셨다.'},
     {cut:'night',t:'act',at:[0,-0.6],r:2.4,l:'밤을 지새우기',o:'사자들 곁에서 밤을 지새우기',fade:1,set:'dawn',th:'밤새 사자들은 내 곁에 엎드려 있었다. 이튿날 새벽, 누군가 급히 굴로 온다.'},
-    {cut:'lifted',t:'talk',npc:'darius2',o:'굴 어귀에서 부르는 왕에게 대답하기',p:['살아 계시는 하나님의 종 다니엘아! 네가 항상 섬기는 네 하나님이 사자들에게서 능히 너를 구원하셨느냐?'],y:'왕이여, 하나님이 천사를 보내어 사자들의 입을 봉하셨으므로 저를 해하지 못했습니다'}]}
+    {cut:'lifted',t:'talk',npc:'darius2',o:'굴 어귀에서 부르는 왕에게 대답하기',p:['살아 계신 하나님의 종 다니엘아! 네가 늘 섬기는 너의 하나님이 너를 사자에게서 구원하실 수 있었느냐?'],y:'왕이여, 하나님이 천사를 보내어 사자들의 입을 봉하셨으므로 저를 해하지 못했습니다'}]}
   ]};
 }
 
@@ -5179,12 +5179,12 @@ if(CINE) (function(){
   function coatOff(c){ if(c.bag.off) return; c.bag.off=1; equip.cloth='linen'; if(!has('linen')) addItem('linen',1); if(has('coat')) addItem('coat',-1); applyEquip(); sfx('step'); }
   S.pit=function(c){ var p=c.ps, B=c.bag; return {shots:[
     {t:3.4,cam:[4.4,2.0,-14.6,.1,1.1,-20],to:[3.0,1.6,-16.0,0,1.2,-20.2],sub:['형들','저기 꿈꾸는 자가 오는도다!'],on:function(){ brothers(c); c.put(p,0,-19.6,PI); c.put(B.ju,-.5,-21.6,0); c.act(B.ju,'point'); var b=B.b; c.go(b[0],[[-1.35,-20.1]],1.7); c.go(b[1],[[1.15,-21.0]],1.2); c.go(b[2],[[1.3,-19.2]],1.7); c.go(b[3],[[-.7,-18.2]],.6); },up:function(){ B.b.forEach(function(a){ if(!a.way.length) c.look(a,0,-19.6); }); }},
-    {t:3.2,fov:36,cam:[-.75,1.62,-21.9,.05,1.42,-19.6],to:[-.55,1.60,-21.6,.05,1.42,-19.6],sub:['요셉','형님들, 왜 이러세요!'],on:function(){ c.act(B.ju,null); c.put(B.ju,-3.2,-22.6,.7); c.act(p,'held'); var b=B.b; c.put(b[0],-.72,-19.72,PI/2+.1); c.act(b[0],'grab'); c.put(b[2],.72,-19.5,-PI/2+.1); c.act(b[2],'grab'); c.put(b[1],2.4,-22.2,0); c.put(b[3],.3,-18.2,PI); },up:function(q,k){ if(k>.5) coatOff(c); }},
+    {t:3.2,fov:36,cam:[-.75,1.62,-21.9,.05,1.42,-19.6],to:[-.55,1.60,-21.6,.05,1.42,-19.6],sub:['형들','자, 그를 죽여 구덩이에 던지고, 사나운 짐승이 잡아먹었다고 하자. 그의 꿈이 어찌 되나 보자.'],on:function(){ c.act(B.ju,null); c.put(B.ju,-3.2,-22.6,.7); c.act(p,'held'); var b=B.b; c.put(b[0],-.72,-19.72,PI/2+.1); c.act(b[0],'grab'); c.put(b[2],.72,-19.5,-PI/2+.1); c.act(b[2],'grab'); c.put(b[1],2.4,-22.2,0); c.put(b[3],.3,-18.2,PI); },up:function(q,k){ if(k>.5) coatOff(c); }},
     {t:3.4,fov:36,cam:[-.3,1.6,-20.6,1.75,1.42,-22.7],to:[0,1.58,-20.9,1.75,1.42,-22.7],sub:['르우벤','우리가 그의 목숨을 해하지는 말자. 피를 흘리지 말고 이 광야의 구덩이에 던지라.'],on:function(){ coatOff(c); c.put(B.b[1],1.75,-22.7,-.6); c.act(B.b[1],'talk'); c.put(B.b[0],-1.6,-19.4,PI); c.put(B.b[2],-2.6,-19.2,PI); }},
-    {t:3.7,cam:[5.4,1.5,-20.6,0,1.0,-21.8],to:[4.3,2.1,-23.4,0,.7,-25.6],sub:['요셉','제발 놓아주세요, 형님들!'],on:function(){ var b=B.b; c.act(b[1],null); c.put(b[1],-2.4,-23.8,PI/2); c.put(b[3],-1.9,-20.4,PI); c.go(b[3],[[-2.2,-24.6]],1.1,1.2); c.put(p,0,-20.7,0); p.back=true; p.way=[[c.A.x,c.A.z-24.75]]; p.v=1.16; c.put(b[0],-.66,-20.85,PI); c.put(b[2],.66,-20.85,PI); c.act(b[0],'grab'); c.act(b[2],'grab'); [b[0],b[2]].forEach(function(a,i){ c.go(a,[[i?.66:-.66,-24.75]],1.16,i?-PI/2-.4:PI/2+.4); }); }},
+    {t:3.7,cam:[5.4,1.5,-20.6,0,1.0,-21.8],to:[4.3,2.1,-23.4,0,.7,-25.6],sub:null,on:function(){ var b=B.b; c.act(b[1],null); c.put(b[1],-2.4,-23.8,PI/2); c.put(b[3],-1.9,-20.4,PI); c.go(b[3],[[-2.2,-24.6]],1.1,1.2); c.put(p,0,-20.7,0); p.back=true; p.way=[[c.A.x,c.A.z-24.75]]; p.v=1.16; c.put(b[0],-.66,-20.85,PI); c.put(b[2],.66,-20.85,PI); c.act(b[0],'grab'); c.act(b[2],'grab'); [b[0],b[2]].forEach(function(a,i){ c.go(a,[[i?.66:-.66,-24.75]],1.16,i?-PI/2-.4:PI/2+.4); }); }},
     {t:1.5,fov:50,still:1,cam:[2.6,1.7,-29.6,0,.5,-25.9],to:[2.3,1.9,-29.2,0,-1.2,-26.8],on:function(){ p.back=false; c.put(p,0,-24.85,0); c.act(p,'drop'); c.act(B.b[0],'grab'); c.act(B.b[2],'grab'); },up:function(q,k){ p.z=c.A.z+L(-24.85,-27.1,Math.min(1,k*1.7)); var u=Math.max(0,k-.16)/.62; p.y=k<.16?k*1.2:Math.max(-CINE.PITD,.19-u*u*3.6); if(p.y<=-CINE.PITD&&!B.hit){ B.hit=1; sfx('step'); shake(.14,.3); burst(p.x,-3,p.z,0xb09a78,14,2); } }},
     {t:3.4,fov:58,cam:[1.05,-1.35,-28.2,-.1,-2.75,-26.9],to:[.85,-1.55,-28.05,-.1,-2.7,-26.9],sub:['','형들이 요셉의 옷, 곧 그가 입은 채색옷을 벗기고 그를 잡아 구덩이에 던졌다. 구덩이는 비어 물이 없었다.'],on:function(){ p.y=-CINE.PITD; c.put(p,-.1,-26.9,2.4); c.act(p,'slump'); B.b.concat(B.ju).forEach(function(a,i){ if(!a) return; c.act(a,'look'); c.put(a,[-1.75,-.6,.55,1.7,-2.4][i],[-24.85,-24.35,-24.35,-24.85,-25.6][i],PI+[-.5,-.1,.1,.5,-.9][i]); }); }},
-    {t:3.8,fov:64,cam:[.55,-2.35,-28.25,-.2,-.6,-26.0],to:[.5,-2.45,-28.2,-.2,-.35,-26.0],sub:['요셉','형님들! 여기서 꺼내 주세요!'],on:function(){ c.put(p,-.25,-27.1,.12); c.act(p,'up'); }}
+    {t:3.8,fov:64,cam:[.55,-2.35,-28.25,-.2,-.6,-26.0],to:[.5,-2.45,-28.2,-.2,-.35,-26.0],sub:null,on:function(){ c.put(p,-.25,-27.1,.12); c.act(p,'up'); }}
    ],end:function(){ coatOff(c); p.y=-CINE.PITD; c.put(p,0,-27,0); }}; };
 
   /* 요셉: 미디안 상인들에게 은 이십에 팔려 애굽으로 끌려간다 (창 37:25-28, 39:2) */
@@ -5192,13 +5192,13 @@ if(CINE) (function(){
     function caravan(){ B.cm=[0,1,2].map(function(i){ var g=new THREE.Group(); c.prop(g); var o={g:g,x:-20-i*4.2,z:-28.2+(i%2)*.5}; try{ o.R=BST.make('camel',{pack:1}); g.add(o.R.g); BST.saddle(o.R); }catch(e){ o.R={pose:function(){}}; } return o; });
       B.mm=[{tunic:0x2f4a6a,cover:0xe9e0cf,mantle:0x7a2f22,sash:0xc9973c},{tunic:0x7a3f22,cover:0x9a3d2f,mantle:0x2f3f3a},{tunic:0x9a8a6a,cover:0x54657a}].map(function(o,i){ o.name='미디안 상인 '+i; o.beard=true; o.hair=0x1c1410; return c.add(o,-18.2-i*4.2,-27.0,PI/2); }); }
     return {shots:[
-    {t:4.0,fov:58,cam:[1.15,-1.25,-28.15,-.05,-2.4,-26.95],to:[.85,-1.7,-27.95,-.05,-2.35,-26.95],sub:['요셉','하나님, 이 어두운 곳에서도 저와 함께해 주세요.'],on:function(){ brothers(c); caravan(); p.y=D; c.put(p,-.05,-26.95,2.3); c.act(p,'kneel'); B.b.forEach(function(a,i){ c.put(a,[-3.4,-2.6,3.0,4.0][i],[-23.4,-22.2,-22.6,-21.4][i],[-1.2,-1.4,-1.5,-1.6][i]); }); c.put(B.ju,-3.9,-24.6,-PI/2); },up:function(q,k,t,dt){ walk(dt,0); }},
+    {t:4.0,fov:58,cam:[1.15,-1.25,-28.15,-.05,-2.4,-26.95],to:[.85,-1.7,-27.95,-.05,-2.35,-26.95],sub:['','그러나 하나님은 그곳에도 계셨다.'],on:function(){ brothers(c); caravan(); p.y=D; c.put(p,-.05,-26.95,2.3); c.act(p,'kneel'); B.b.forEach(function(a,i){ c.put(a,[-3.4,-2.6,3.0,4.0][i],[-23.4,-22.2,-22.6,-21.4][i],[-1.2,-1.4,-1.5,-1.6][i]); }); c.put(B.ju,-3.9,-24.6,-PI/2); },up:function(q,k,t,dt){ walk(dt,0); }},
     {t:4.8,cam:[-1.9,1.75,-22.4,-9,1.35,-26.6],to:[-2.2,1.7,-22.9,-8,1.35,-26.8],sub:['유다','저기 애굽으로 가는 이스마엘 상인들이 온다. 아우를 죽여 무슨 유익이 있겠느냐? 그는 우리 형제다. 상인들에게 팔자.'],on:function(){ c.act(B.ju,'point'); B.mm.forEach(function(a){ c.go(a,[[(a.x-c.A.x)+6.2,-27.0]],1.25); }); },up:function(q,k,t,dt){ walk(dt,1.25); if(k>.6) c.act(B.ju,'talk'); }},
     {t:4.0,fov:46,cam:[2.5,3.5,-23.9,-.1,-1.3,-26.4],to:[3.2,2.0,-22.6,0,.7,-25.2],on:function(){ var b=B.b; c.act(B.ju,null); c.put(b[2],-.5,-23.7,PI); c.put(b[3],.55,-23.1,PI); c.act(b[2],'pull'); c.act(b[3],'pull'); c.put(b[0],-2.8,-23.8,PI/2+.6); c.put(b[1],-3.4,-22.4,PI/2+.4); c.put(p,0,-25.75,0); c.act(p,'grab'); var r=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,1,6),lam(0x5a4224)); r.castShadow=true; B.rope=c.prop(r); },
       up:function(q,k,t,dt){ walk(dt,0); var u=E(Math.min(1,k/.8)); p.y=L(D,0,u); p.z=c.A.z+L(-25.75,-24.75,E((k-.72)/.28)); var a=new THREE.Vector3(c.A.x-.35,1.02,c.A.z-24.1), b=new THREE.Vector3(p.x,p.y+1.18,p.z+.42), d=b.clone().sub(a), l=d.length(); B.rope.position.copy(a).addScaledVector(d,.5); B.rope.scale.y=l; B.rope.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()); B.rope.visible=k<.86; if(k>.86) c.act(p,'bound'); }},
-    {t:4.0,fov:34,cam:[-3.55,1.62,-21.3,-4.25,1.28,-24.6],to:[-3.75,1.6,-21.7,-4.25,1.28,-24.6],sub:['상인','은 이십 개요. 이 아이는 우리가 데려가겠소.'],on:function(){ c.act(p,'bound'); p.y=0; c.put(p,-2.0,-26.4,-PI/2); c.put(B.ju,-3.62,-24.6,-PI/2); c.act(B.ju,'give'); c.put(B.mm[0],-4.9,-24.6,PI/2); c.act(B.mm[0],'give'); B.b.forEach(function(a,i){ c.act(a,null); c.put(a,[-1.6,-1.0,-.4,.4][i],[-25.0,-24.2,-23.2,-24.6][i],-PI/2); }); var g=new THREE.Mesh(new THREE.SphereGeometry(.062,14,10),lam(0x2c1a0c)); g.scale.set(1,1.15,1); g.castShadow=true; B.bag=c.prop(g); sfx('coin'); },up:function(q,k,t,dt){ walk(dt,0); var a=(k<.45?B.ju:B.mm[0]).f, h=a.real&&a.real.W.B.RightHandMiddle1; if(h){ h.getWorldPosition(B.bag.position); B.bag.position.y+=.03; } }},
+    {t:4.0,fov:34,cam:[-3.55,1.62,-21.3,-4.25,1.28,-24.6],to:[-3.75,1.6,-21.7,-4.25,1.28,-24.6],sub:null,on:function(){ c.act(p,'bound'); p.y=0; c.put(p,-2.0,-26.4,-PI/2); c.put(B.ju,-3.62,-24.6,-PI/2); c.act(B.ju,'give'); c.put(B.mm[0],-4.9,-24.6,PI/2); c.act(B.mm[0],'give'); B.b.forEach(function(a,i){ c.act(a,null); c.put(a,[-1.6,-1.0,-.4,.4][i],[-25.0,-24.2,-23.2,-24.6][i],-PI/2); }); var g=new THREE.Mesh(new THREE.SphereGeometry(.062,14,10),lam(0x2c1a0c)); g.scale.set(1,1.15,1); g.castShadow=true; B.bag=c.prop(g); sfx('coin'); },up:function(q,k,t,dt){ walk(dt,0); var a=(k<.45?B.ju:B.mm[0]).f, h=a.real&&a.real.W.B.RightHandMiddle1; if(h){ h.getWorldPosition(B.bag.position); B.bag.position.y+=.03; } }},
     {t:5.6,cam:[1.4,1.8,-21.4,-6,1.1,-26.8],to:[2.6,4.6,-18.6,-11,.8,-27.4],sub:['','형들이 요셉을 구덩이에서 끌어올려 은 이십에 이스마엘 사람에게 팔았다. 그들은 요셉을 애굽으로 끌고 갔다.'],on:function(){ B.bag.visible=false; c.act(B.ju,null); c.look(B.ju,-12,-27); cam3(0,-9.2,-28.2); cam3(1,-13.4,-27.7); cam3(2,-17.6,-28.2); c.put(p,-6.6,-27.8,-PI/2); c.go(p,[[-16,-27.8]],1.2); B.mm.forEach(function(a,i){ c.act(a,null); c.put(a,[-5.0,-10.8,-15.2][i],[-26.9,-26.4,-26.4][i],-PI/2); c.go(a,[[a.x-c.A.x-9,a.z-c.A.z]],1.2); }); },up:function(q,k,t,dt){ walk(dt,-1.2); }},
-    {t:4.0,fov:36,cam:function(q,k){ var x=p.x-c.A.x; return [x-2.6+k*.3,1.5,-26.7,x+.1,1.38,-27.8]; },sub:['','그러나 여호와께서 요셉과 함께하셨다.'],on:function(){ c.put(p,-8,-27.8,-PI/2); c.go(p,[[-16,-27.8]],1.2); c.put(B.mm[0],-6.2,-27.2,-PI/2); c.go(B.mm[0],[[-15,-27.2]],1.2); cam3(0,-13.6,-28.4); cam3(1,-17.8,-27.7); cam3(2,-32,-28); },up:function(q,k,t,dt){ walk(dt,-1.2); }}
+    {t:4.0,fov:36,cam:function(q,k){ var x=p.x-c.A.x; return [x-2.6+k*.3,1.5,-26.7,x+.1,1.38,-27.8]; },sub:['','형들은 요셉의 옷에 숫염소의 피를 적셔 아버지에게 보냈다. 야곱은 옷을 찢고 여러 날 슬퍼하였다.'],on:function(){ c.put(p,-8,-27.8,-PI/2); c.go(p,[[-16,-27.8]],1.2); c.put(B.mm[0],-6.2,-27.2,-PI/2); c.go(B.mm[0],[[-15,-27.2]],1.2); cam3(0,-13.6,-28.4); cam3(1,-17.8,-27.7); cam3(2,-32,-28); },up:function(q,k,t,dt){ walk(dt,-1.2); }}
    ],end:function(){ p.y=0; }}; };
 
   /* 모세: 불붙은 떨기나무 */
@@ -5246,7 +5246,7 @@ if(CINE) (function(){
 
   /* 다니엘: 사자들이 잠잠해진다 */
   S.calm=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    {t:3.8,fov:46,cam:[1.6,.9,-2.9,0,.95,-.5],to:[1.3,.85,-2.6,0,.95,-.5],sub:['다니엘','하나님, 제 생명을 주께 맡깁니다.'],on:function(){ c.put(p,0,-.5,PI); c.act(p,'kneel'); }},
+    {t:3.8,fov:46,cam:[1.6,.9,-2.9,0,.95,-.5],to:[1.3,.85,-2.6,0,.95,-.5],sub:null,on:function(){ c.put(p,0,-.5,PI); c.act(p,'kneel'); }},
     {t:5.2,fov:58,cam:[2.7,2.7,3.6,-.3,.4,-1.2],to:[2.3,2.4,3.2,-.3,.4,-1.4],sub:['','그때 하나님께서 천사를 보내셨다.'],on:function(){ c.fx(); B.g=c.prop(new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffdf9a,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,transparent:true,opacity:0,fog:false}))); B.g.scale.set(8,8,1); B.g.position.set(c.A.x,1.6,c.A.z-1.6); B.l=c.prop(new THREE.PointLight(0xffdf9a,0,12,2)); B.l.position.set(c.A.x,3,c.A.z-.6); },up:function(q,k){ B.g.material.opacity=.42*Math.min(1,k*3); B.l.intensity=1.6*Math.min(1,k*3); }}
    ],end:function(){}}; };
 })();
@@ -5335,7 +5335,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='joseph') (function(){
   /* 창 37:3-11 채색옷과 두 꿈 */
   S.coat=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(3.8,D(p,c.npc('jacob'),{d:2.7,side:1}),['','야곱은 요셉을 다른 어떤 아들보다 사랑하여, 그를 위해 채색옷을 지어 주었다.'],function(){ var j=B.j=c.npc('jacob'); c.clear(2,8.6,4); c.put(j,2.0,9.6,PI); c.put(p,2.0,8.55,0); c.act(j,'give'); },{up:function(q,k){ if(k>.55) c.fx(); }}),
-    sh(3.2,F(p,{d:2.2,s:.7}),['요셉','아버지, 정말 아름다워요!'],function(){ c.fx(); c.act(B.j,null); c.act(p,'talk'); }),
+    sh(3.2,F(p,{d:2.2,s:.7}),['','요셉은 곡식 단을 다 묶고 쉬다가 깊이 잠들어 꿈을 꾸었다.'],function(){ c.fx(); c.act(B.j,null); c.act(p,'talk'); }),
     sh(6.0,[5.4,3.3,-1.6,0,.6,-7,3.4,2.6,-2.6,0,.6,-7],['요셉의 꿈','"우리가 밭에서 곡식 단을 묶는데, 내 단은 일어서고 형들의 단이 둘러서서 내 단에게 절하였다."'],function(){ c.clear(0,-7,9); c.put(p,-3.2,-3.6,2.5); c.act(p,'look'); B.s=K.sheaf(c,0,-7); B.o=[]; for(var i=0;i<11;i++){ var a=i/11*6.283, g=K.sheaf(c,Math.sin(a)*2.3,-7+Math.cos(a)*2.3); g.rotation.order='YXZ'; g.rotation.y=a+PI; B.o.push(g); } K.chord(K.WARM,.18); },{dream:1,fi:.6,fo:.4,fov:46,up:function(q,k){ B.s.scale.setScalar(1+.45*K.E(k/.5)); B.o.forEach(function(g,i){ g.rotation.x=1.0*K.E((k-.35-i*.012)/.4); }); }}),
     sh(6.0,function(q,k){ var x=0,z=-2; return [x+.9,.75,z-2.6+k*.2,x-.05,2.9+k*.25,z+3.2]; },['요셉의 꿈','또 다른 꿈을 꾸었다. 해와 달과 열한 별이 요셉에게 절하였다.'],function(){ B.s.visible=false; B.o.forEach(function(g){ g.visible=false; }); c.hour(23); c.clear(0,-2,14); c.put(p,0,-2,.2); c.act(p,'look'); B.st=[K.glow(c,-3.4,8.4,16,5.4,0xffd070,.95),K.glow(c,4.2,8.2,16,3.6,0xe6eeff,.9)]; for(var i=0;i<11;i++) B.st.push(K.glow(c,-6.4+i*1.28,10.6+Math.sin(i*2.1)*1.1,16,1.5,0xffffff,1)); B.y=B.st.map(function(q){ return q.position.y; }); },{dream:1,fi:.6,fo:.5,fov:52,up:function(q,k,t){ B.st.forEach(function(g,i){ var u=K.E((k-.3-i*.02)/.4); g.position.y=B.y[i]-u*3.3; g.material.opacity=.75+.25*Math.sin(t*3+i); }); }}),
     sh(3.6,O(p,B.j||c.npc('jacob'),{d:1.1}),['','형들은 그를 시기하였으나, 그의 아버지는 그 말을 마음에 두었다.'],function(){ c.hour(9); B.st.forEach(function(g){ g.visible=false; }); c.put(B.j,2.0,9.9,PI); c.put(p,2.0,8.4,0); c.act(p,null); c.act(B.j,'point'); },{fi:.5})
@@ -5349,21 +5349,21 @@ if(CINE&&RW&&VL&&CHAR_ID==='joseph') (function(){
   ],end:function(){}}; };
   /* 창 39:7-20 유혹을 피해 달아나다, 누명 */
   S.flee=function(c){ var p=c.ps, B=c.bag, P0=c.npc('potiphar'); return {shots:[
-    sh(3.8,[2.4,1.7,-2.6,-.2,1.25,-5.2,1.9,1.62,-3.0,-.2,1.28,-5.2],['요셉','제가 어찌 이 큰 악을 행하여 하나님께 죄를 짓겠습니까!'],function(){ c.bare=1; c.put(P0,16,-6,0); c.clear(0,-5,5); B.w=c.add({name:'보디발의 아내 한나',tunic:0xb9402f,cover:0xe9d9a8,sash:0xe2b63a,hair:0x120c08,carry:''},-.72,-5.3,PI/2); c.put(p,.2,-5.2,.7); c.act(B.w,'grab'); c.act(p,'held'); }),
+    sh(3.8,[2.4,1.7,-2.6,-.2,1.25,-5.2,1.9,1.62,-3.0,-.2,1.28,-5.2],['','요셉이 붙든 것은 주인의 신뢰와 하나님이셨다.'],function(){ c.bare=1; c.put(P0,16,-6,0); c.clear(0,-5,5); B.w=c.add({name:'보디발의 아내 한나',tunic:0xb9402f,cover:0xe9d9a8,sash:0xe2b63a,hair:0x120c08,carry:''},-.72,-5.3,PI/2); c.put(p,.2,-5.2,.7); c.act(B.w,'grab'); c.act(p,'held'); }),
     sh(3.0,[1.9,1.5,1.4,0,1.0,-5,1.6,1.4,2.6,0,1.0,-4.4],null,function(){ c.act(p,null); p.v=6; c.go(p,[[.5,-1],[.2,8]],6); var g=B.g=c.prop(new THREE.Mesh(new THREE.PlaneGeometry(.34,.9,9,7),K.M(0x8a7a5a,{side:THREE.DoubleSide}))); K.inHand(c,B.w,g,'Right',0,-.40,0); var a=g.geometry.attributes.position; for(var i=0;i<a.count;i++) { var y=a.getY(i), f=.35+.65*(.45-y)/.9; a.setX(i,a.getX(i)*f); a.setZ(i,Math.sin(i%10*1.9)*.05*(.4+f)); } g.geometry.computeVertexNormals(); g.rotation.y=.9; c.act(B.w,'give'); },{fov:46}),
     sh(3.8,F(function(){ return B.w; },{d:2.4,s:.8,h:1.55}),['보디발의 아내','히브리 종이 나를 욕보이려고 들어왔소! 내가 크게 소리 지르니 그가 옷을 내 곁에 버려두고 도망하였소.'],function(){ c.put(P0,.9,-5.0,PI); turn(P0,B.w); face(B.w,P0); }),
     sh(4.2,[3.0,1.7,6.6,0,1.15,3,2.3,1.6,6.2,0,1.2,3],['','요셉의 주인은 그 아내의 말을 듣고 몹시 화가 나서 요셉을 잡아 왕의 죄수를 가두는 옥에 넣었다.'],function(){ B.g.visible=false; c.act(p,'held'); c.put(p,0,3,0); B.s=[c.add(K.guard(1,{staff:false}),-.72,2.9,PI/2),c.add(K.guard(2,{staff:false}),.72,2.9,-PI/2)]; B.s.forEach(function(a){ c.act(a,'grab'); }); B.w&&c.hide(B.w.f); c.put(P0,1.5,.2,0); c.act(P0,'point'); })
   ],end:function(){ c.act(p,null); }}; };
   /* 창 40장 술 맡은 관원장의 꿈 */
   S.vine=function(c){ var p=c.ps, B=c.bag, q0=c.npc('cup'); return {shots:[
-    sh(3.0,F(q0,{d:1.9}),['요셉','해석은 하나님께 있지 않습니까? 청하건대 내게 말해 보십시오.'],function(){ c.bare=1; c.put(p,-1.2,-.4,PI); turn(p,q0); turn(q0,p); c.act(q0,'talk'); }),
-    sh(6.4,[1.5,1.45,2.5,0,1.45,-1,1.0,1.4,1.5,0,1.45,-1],['관원장의 꿈','내 꿈에 포도나무가 내 앞에 있는데 가지가 셋이었소. 순이 나고 꽃이 피어 포도가 익었소. 내가 바로의 잔을 들고 그 포도를 짜서 그 잔을 바로의 손에 드렸소.'],function(){ c.put(p,3.4,3.2,0); c.put(q0,-.95,-.9,PI/2); c.act(q0,'give'); (function(){ var g=B.v=new THREE.Group(), wd=K.M(0x5a3a20), lf=K.M(0x4f7a2f,{side:THREE.DoubleSide}), gr=K.M(0x4a1a4a,{roughness:.35}); c.prop(g); g.position.set(c.A.x+.1,0,c.A.z-1.3); K.me(new THREE.CylinderGeometry(.05,.09,1.2,8),wd,0,.6,0,g); B.g=[]; [-.75,0,.75].forEach(function(a,i){ var h=new THREE.Group(); h.position.y=1.15; h.rotation.z=-a; g.add(h); K.me(new THREE.CylinderGeometry(.02,.04,1.1,6),wd,0,.55,0,h); for(var j=0;j<11;j++){ var l=K.me(new THREE.CircleGeometry(.12,7),lf,Math.sin(j*2.4)*.16,.22+j*.09,Math.cos(j*2.4)*.13,h); l.rotation.set(Math.sin(j)*.8,j*1.3,Math.cos(j)*.6); B.g.push([l,.10+j*.02,1]); } [.45,.85].forEach(function(y,m){ for(j=0;j<22;j++){ var r=K.me(new THREE.SphereGeometry(.038,9,7),gr,Math.sin(j*2.4)*.075*(1-j/30)+(m?.1:-.12),y-.06-j*.013,.13+Math.cos(j*2.4)*.075*(1-j/30),h); B.g.push([r,.45+j*.006,1]); } }); }); })(); B.gl=K.glow(c,0,1.7,-1.6,5,0xfff0c0,.35); B.cup=K.inHand(c,q0,c.prop(K.me(new THREE.CylinderGeometry(.075,.035,.15,14),K.M(0xe2b63a,{metalness:.7,roughness:.3}))),'Right',0,.06,0); },{dream:1,fi:.5,fo:.4,up:function(q,k){ B.g.forEach(function(e){ e[0].scale.setScalar(Math.max(.001,K.E((k-e[1])/.2))); }); }}),
+    sh(3.0,F(q0,{d:1.9}),['','요셉은 하나님이 주시는 뜻을 헤아린다.'],function(){ c.bare=1; c.put(p,-1.2,-.4,PI); turn(p,q0); turn(q0,p); c.act(q0,'talk'); }),
+    sh(6.4,[1.5,1.45,2.5,0,1.45,-1,1.0,1.4,1.5,0,1.45,-1],null,function(){ c.put(p,3.4,3.2,0); c.put(q0,-.95,-.9,PI/2); c.act(q0,'give'); (function(){ var g=B.v=new THREE.Group(), wd=K.M(0x5a3a20), lf=K.M(0x4f7a2f,{side:THREE.DoubleSide}), gr=K.M(0x4a1a4a,{roughness:.35}); c.prop(g); g.position.set(c.A.x+.1,0,c.A.z-1.3); K.me(new THREE.CylinderGeometry(.05,.09,1.2,8),wd,0,.6,0,g); B.g=[]; [-.75,0,.75].forEach(function(a,i){ var h=new THREE.Group(); h.position.y=1.15; h.rotation.z=-a; g.add(h); K.me(new THREE.CylinderGeometry(.02,.04,1.1,6),wd,0,.55,0,h); for(var j=0;j<11;j++){ var l=K.me(new THREE.CircleGeometry(.12,7),lf,Math.sin(j*2.4)*.16,.22+j*.09,Math.cos(j*2.4)*.13,h); l.rotation.set(Math.sin(j)*.8,j*1.3,Math.cos(j)*.6); B.g.push([l,.10+j*.02,1]); } [.45,.85].forEach(function(y,m){ for(j=0;j<22;j++){ var r=K.me(new THREE.SphereGeometry(.038,9,7),gr,Math.sin(j*2.4)*.075*(1-j/30)+(m?.1:-.12),y-.06-j*.013,.13+Math.cos(j*2.4)*.075*(1-j/30),h); B.g.push([r,.45+j*.006,1]); } }); }); })(); B.gl=K.glow(c,0,1.7,-1.6,5,0xfff0c0,.35); B.cup=K.inHand(c,q0,c.prop(K.me(new THREE.CylinderGeometry(.075,.035,.15,14),K.M(0xe2b63a,{metalness:.7,roughness:.3}))),'Right',0,.06,0); },{dream:1,fi:.5,fo:.4,up:function(q,k){ B.g.forEach(function(e){ e[0].scale.setScalar(Math.max(.001,K.E((k-e[1])/.2))); }); }}),
     sh(3.6,O(q0,p,{d:1.0}),['요셉','사흘 안에 바로가 그대의 머리를 들어 그대를 전 직위에 복직시킬 것입니다. 그대가 형통하게 되거든 나를 생각하고, 바로에게 내 사정을 말하여 이 집에서 나를 건져 주십시오.'],function(){ B.v.visible=B.gl.visible=B.cup.visible=false; c.put(p,-1.2,-.3,PI); c.put(q0,-2,-1.7,0); turn(p,q0); turn(q0,p); c.act(q0,null); c.act(p,'talk'); },{fi:.4})
   ],end:function(){}}; };
   /* 창 40:21-23 복직, 그리고 잊힘 */
   S.forgot=function(c){ var p=c.ps, B=c.bag, q0=c.npc('cup'); return {shots:[
-    sh(4.0,[2.8,2.0,.6,-.6,1.1,1.6,2.4,1.9,.2,-.6,1.1,2.0],['간수','술 맡은 관원장은 나오시오. 바로께서 부르시오!'],function(){ c.bare=1; c.put(p,-1.9,.4,1.2); B.g=c.add(K.guard(3),-.4,3.1,PI); c.put(q0,-1.0,-.6,0); c.go(q0,[[-.4,2.0]],1.1); },{up:function(){ c.look(p,-.4,2.6); }}),
-    sh(3.8,[2.2,1.9,-.4,.2,1.35,-3.2,1.8,1.8,-.9,.2,1.35,-3.2],['','사흘 뒤, 그는 정말로 다시 바로의 잔을 받들게 되었다.'],function(){ c.to('court'); c.clear(0,-2,6); B.p=K.cast(c,'pharaoh',.3,-3.4,0); B.q=c.add({name:'술 맡은 관원장',tunic:0xb89a5a,hair:0x1c1410,beard:true,carry:''},.3,-2.3,PI); c.act(B.q,'give'); B.cup=K.inHand(c,B.q,c.prop(K.me(new THREE.CylinderGeometry(.075,.035,.15,14),K.M(0xe2b63a,{metalness:.7,roughness:.3}))),'Right',0,.06,0); },{fi:.4,fo:.4}),
+    sh(4.0,[2.8,2.0,.6,-.6,1.1,1.6,2.4,1.9,.2,-.6,1.1,2.0],['','술 맡은 관원장은 기뻐하며 고개를 끄덕였다.'],function(){ c.bare=1; c.put(p,-1.9,.4,1.2); B.g=c.add(K.guard(3),-.4,3.1,PI); c.put(q0,-1.0,-.6,0); c.go(q0,[[-.4,2.0]],1.1); },{up:function(){ c.look(p,-.4,2.6); }}),
+    sh(3.8,[2.2,1.9,-.4,.2,1.35,-3.2,1.8,1.8,-.9,.2,1.35,-3.2],['','사흘째 되는 날은 바로의 생일이었다.'],function(){ c.to('court'); c.clear(0,-2,6); B.p=K.cast(c,'pharaoh',.3,-3.4,0); B.q=c.add({name:'술 맡은 관원장',tunic:0xb89a5a,hair:0x1c1410,beard:true,carry:''},.3,-2.3,PI); c.act(B.q,'give'); B.cup=K.inHand(c,B.q,c.prop(K.me(new THREE.CylinderGeometry(.075,.035,.15,14),K.M(0xe2b63a,{metalness:.7,roughness:.3}))),'Right',0,.06,0); },{fi:.4,fo:.4}),
     sh(5.4,[2.6,1.5,2.4,-.2,.75,-.2,1.5,1.2,1.7,-.2,.8,-.2],['','그러나 술 맡은 관원장은 요셉을 기억하지 못하고 잊어버렸다.'],function(){ c.to('prison'); B.cup.visible=false; c.hide(B.g.f); c.hide(q0.f); c.put(p,-.2,-.2,.5); c.act(p,'sitg'); K.chord(K.SAD,.16); },{fi:.5,fo:.6})
   ],end:function(){ c.act(p,null); }}; };
 
@@ -5391,7 +5391,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='joseph') (function(){
   S.reveal=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(3.8,[2.7,1.8,6.0,-.1,1.1,10.4,2.2,1.7,6.4,-.1,1.1,10.4],['','요셉은 땅의 총리로서 곡식을 팔고 있었다. 그때 요셉의 형들이 와서 땅에 엎드려 절하였다.'],function(){ brosIn(c); c.put(p,0,7.6,0); K.acts(B.b,'bow'); c.act(B.ben,'bow'); }),
     sh(4.2,F(p,{d:1.7}),['요셉','나는 요셉입니다. 내 아버지가 아직도 살아 계십니까?'],function(){ c.act(p,'talk'); K.chord(K.SAD,.18); }),
-    sh(3.8,[1.7,1.5,7.6,-.3,1.35,10.6,1.3,1.5,7.9,-.3,1.35,10.6],['형들','요, 요셉이라고…?'],function(){ B.b.forEach(function(a,i){ c.act(a,i%2?'cover':null); }); c.act(B.ben,null); },{fov:40})
+    sh(3.8,[1.7,1.5,7.6,-.3,1.35,10.6,1.3,1.5,7.9,-.3,1.35,10.6],['','요셉이 큰 소리로 우니 애굽 사람과 바로의 궁정에도 들렸다.'],function(){ B.b.forEach(function(a,i){ c.act(a,i%2?'cover':null); }); c.act(B.ben,null); },{fov:40})
   ],end:function(){ K.acts(B.b,null); }}; };
   S.embrace=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.2,[2.5,1.7,10.0,-.05,1.25,8.7,2.0,1.65,9.8,-.05,1.3,8.7],['요셉','그러므로 나를 이리로 보낸 이는 당신들이 아니요 하나님이십니다.'],function(){ brosIn(c); c.put(p,-.04,8.42,0); c.put(B.ben,.04,8.92,PI); c.act(p,'hug'); c.act(B.ben,'hug'); B.b.forEach(function(a){ c.look(a,0,8.6); }); K.chord(K.WARM,.2); }),
@@ -5455,7 +5455,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='moses') (function(){
   S.i_moses2=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.8,[17,8,28,0,1,-6,12,6.5,24,0,1,-8],['','이스라엘 자손이 애굽을 떠나 홍해 앞 비하히롯에 진을 쳤다.'],function(){ K.chord(K.WARM,.16); },{title:['모세 · 3장','홍해'],fi:1,fov:50}),
     sh(5.2,[4.4,1.3,20,-1.5,1.5,33,3.6,1.1,20,-1.0,1.2,31],['','그때 바로가 마음을 바꾸어, 병거들을 이끌고 뒤쫓아 왔다!'],function(){ c.clear(0,34,16); B.c=[[-3.6,46],[0,43.5],[3.8,47],[-7.6,50],[7.4,51]].map(function(q,i){ var o=K.chariot(c,q[0],q[1],PI,i===1?K.PHA:K.guard(i)); o.v=5.0; return o; }); sfx('roar'); },{fov:44,shake:.03,up:function(q,k,t){ var n=Math.floor(t*7); if(n!==B.n){ B.n=n; var o=B.c[n%5]; burst(c.A.x+o.x,.3,c.A.z+o.z+1,0xcbb48c,8,2.4); } }}),
-    sh(4.0,[-2.6,1.6,6.2,1.4,1.2,10.5,-1.9,1.55,6.6,1.4,1.2,10.5],['백성','뒤에는 병거, 앞에는 바다입니다! 우리는 이제 죽었습니다!'],function(){ B.c.forEach(function(o){ o.v=0; o.y=-40; }); B.m=[]; var a; while(B.m.length<8&&(a=c.near(1,10,8))) B.m.push(a); B.m.forEach(function(a,i){ c.act(a,i%3===0?'cover':i%3===1?'talk':null); }); },{shake:.01})
+    sh(4.0,[-2.6,1.6,6.2,1.4,1.2,10.5,-1.9,1.55,6.6,1.4,1.2,10.5],['','백성이 몹시 두려워하고 있다.'],function(){ B.c.forEach(function(o){ o.v=0; o.y=-40; }); B.m=[]; var a; while(B.m.length<8&&(a=c.near(1,10,8))) B.m.push(a); B.m.forEach(function(a,i){ c.act(a,i%3===0?'cover':i%3===1?'talk':null); }); },{shake:.01})
   ],end:function(){}}; };
   /* 바다가 덮은 뒤: 병거가 물에 잠기고, 미리암이 소고를 들다 (출 14:26-15:21) */
   var _close=S.close; S.close=function(c){ var d=_close(c), p=c.ps, B=c.bag, u1=d.shots[1].up; d.shots[0].sub=['','새벽에 여호와께서 구름 기둥 가운데서 애굽 군대를 어지럽게 하시고, 병거 바퀴를 벗겨 달리기 어렵게 하셨다.'];
@@ -5477,7 +5477,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='joshua') (function(){
     var P=[[-.42,1.5],[.42,1.5],[-.42,-1.5],[.42,-1.5]].map(function(q,i){ return c.add({name:'제사장 '+i,tunic:0xf4efe2,sash:0x3f5f8a,cover:0xf4efe2,hair:0x8a8478,beard:true,carry:''},x,z,f); }), o={g:g,x:x,z:z,f:f,v:0,P:P}; c.run.push(function(dt){ o.x+=Math.sin(o.f)*o.v*dt; o.z+=Math.cos(o.f)*o.v*dt; var s=Math.sin(o.f), k=Math.cos(o.f), X=c.A.x+o.x, Z=c.A.z+o.z; g.position.set(X,groundY(X,Z)+(o.v?Math.abs(Math.sin((o.x+o.z)*3))*.02:0),Z); g.rotation.y=o.f; P.forEach(function(a,i){ var q=[[-.42,1.55],[.42,1.55],[-.42,-1.55],[.42,-1.55]][i]; a.x=X+q[1]*s+q[0]*k; a.z=Z+q[1]*k-q[0]*s; a.face=a.ft=o.f; }); }); return o; }
   function walkRing(c,L,r,v,a0,gap,dir){ c.run.push(function(dt){ L.forEach(function(e,i){ e.ang=(e.ang==null?a0-i*gap*dir:e.ang)+v/r*dt*dir; var x=Math.sin(e.ang)*r, z=Math.cos(e.ang)*r, f=e.ang+dir*PI/2; if(e.P){ e.x=x; e.z=z; e.f=f; } else { e.x=c.A.x+x; e.z=c.A.z+z; e.face=e.ft=f; e.f.g.position.set(e.x,groundY(e.x,e.z),e.z); } }); }); }
 
-  K.intro('i_joshua0',['여호수아 · 1장','강하고 담대하라'],[['','여호와의 종 모세가 죽은 뒤, 여호와께서 모세를 섬기던 눈의 아들 여호수아에게 말씀하셨다.'],['','이제 백성을 이끌 사람은 모세를 섬기던 여호수아였다.']],[[26,12,34,-2,0,6,20,9,30,-2,0,4],[2.4,1.6,17.2,0,1.35,14,1.8,1.55,16.6,0,1.38,14]]);
+  K.intro('i_joshua0',['여호수아 · 1장','강하고 담대하라'],[['','여호와의 종 모세가 죽은 뒤, 여호와께서 모세를 섬기던 눈의 아들 여호수아에게 말씀하셨다.']],[[26,12,34,-2,0,6,20,9,30,-2,0,4],[2.4,1.6,17.2,0,1.35,14,1.8,1.55,16.6,0,1.38,14]]);
   S.commission=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.6,F(p,{d:2.3,h:1.2,s:.8}),['여호와의 말씀','강하고 담대하라. 두려워하지 말며 놀라지 말라. 네가 어디로 가든지 네 하나님 여호와가 너와 함께하리라.'],function(){ c.put(p,-6.9,9,-PI/2); c.act(p,'pray'); B.g=K.glow(c,-9.4,3.2,9,7,0xffe2a0,.35); K.chord(K.WARM,.2); }),
     sh(4.0,[-3.4,1.7,13.4,1.5,1.3,10,-3.9,1.7,12.4,1.5,1.3,9.4],['백성','당신이 우리에게 명령하신 것은 우리가 다 행하겠습니다. 오직 여호와께서 모세와 함께하신 것같이 당신과 함께하시기를 바랍니다.'],function(){ B.g.visible=false; c.clear(2,10,5); c.put(p,-1.4,10,PI/2); c.act(p,null); B.m=K.many(c,[[1.4,9.2],[1.7,10.4],[2.8,9.8],[2.6,8.4],[3.0,11.2],[3.9,10.2]],mob); B.m.forEach(function(a){ turn(a,p); a.act='cheer'; }); })
@@ -5490,20 +5490,20 @@ if(CINE&&RW&&VL&&CHAR_ID==='joshua') (function(){
   S.rahab=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(3.4,O(p,c.npc('spies'),{d:1.0}),['여호수아','가서 그 땅과 여리고를 엿보라.'],function(){ c.act(p,'point'); }),
     sh(4.4,[28.4,5.5,8.4,28.7,3.7,3.2,28.0,5.1,7.4,28.7,3.7,3.2],['','두 정탐꾼은 여리고에 들어가 기생 라합의 집에 묵었다. 여리고 왕이 사람을 보내 찾자, 라합은 그들을 지붕 위 삼대 더미 속에 숨겼다.'],function(){ c.to('jericho'); c.act(p,null); c.hour(21); c.clear(30,4,12); B.R=roofSet(c); B.l=c.prop(new THREE.PointLight(0xffb060,1.5,12,2)); B.l.position.set(c.A.x+30,5.0,c.A.z+4.6); B.s=[c.add(spy(0),28.2,3.5,0),c.add(spy(1),29.2,3.4,0)]; B.w=c.add(RAH,30.4,4.2,-1.4); B.s.concat(B.w).forEach(function(a){ a.y=3.2; }); c.act(B.w,'point'); K.acts(B.s,'kneel'); K.lamp(c,32.8,2.8,9.6,1.7,11); },{fi:.4,up:function(q,k){ if(k>.5) K.acts(B.s,'bow'); B.R.fl.forEach(function(m,i){ m.visible=k>.5||i%3===0; }); }}),
-    sh(4.0,[33.4,1.6,10.4,30.7,1.3,8.3,32.8,1.6,10.9,30.7,1.3,8.3],['군사','정탐꾼들이 이 집에 들어왔다지. 끌어내라!'],function(){ B.w.y=0; c.put(B.w,30.6,7.1,0); c.act(B.w,'talk'); B.g=[c.add(K.guard(1),30.2,9.3,PI),c.add(K.guard(4),31.4,9.4,PI)]; B.g.forEach(function(a){ turn(a,B.w); }); c.act(B.g[0],'point'); }),
+    sh(4.0,[33.4,1.6,10.4,30.7,1.3,8.3,32.8,1.6,10.9,30.7,1.3,8.3],null,function(){ B.w.y=0; c.put(B.w,30.6,7.1,0); c.act(B.w,'talk'); B.g=[c.add(K.guard(1),30.2,9.3,PI),c.add(K.guard(4),31.4,9.4,PI)]; B.g.forEach(function(a){ turn(a,B.w); }); c.act(B.g[0],'point'); }),
     sh(5.0,[33.6,2.5,11.8,31.2,1.9,6.6,33.0,1.6,11.2,31.2,1.3,6.6],['라합','여호와께서 이 땅을 당신들에게 주신 줄 압니다. 당신들의 하나님 여호와는 위로는 하늘에서도, 아래로는 땅에서도 하나님이십니다.'],function(){ B.g.forEach(function(a){ c.hide(a.f); }); B.w.y=1.05; c.put(B.w,31.2,6.0,0); c.act(B.w,'pull'); B.w.z=c.A.z+5.95; var r=B.r=c.prop(K.me(new THREE.CylinderGeometry(.022,.022,2.0,6),K.M(0x8a6a3a))); r.position.set(c.A.x+31.2,1.0,c.A.z+6.72); B.s[0].y=1.3; B.s[1].y=0; c.put(B.s[0],31.2,7.0,PI); c.act(B.s[0],'up'); c.put(B.s[1],29.4,8.0,2.2); c.act(B.s[1],'look'); },{up:function(q,k){ B.s[0].y=1.3*(1-K.E(k/.75)); if(k>.8) c.act(B.s[0],null); }}),
     sh(4.2,[32.6,1.5,8.6,31.2,1.0,6.6,32.2,1.5,8.2,31.2,1.1,6.6],['','라합은 창문에서 줄로 그들을 달아 내렸다. 정탐꾼들은 그 창문에 붉은 줄을 매어 두면 그 집 식구를 살려 주겠다고 약속하였다.'],function(){ B.r.visible=false; B.R.cord.visible=true; c.put(B.s[0],30.3,7.6,2.2); c.act(B.s[0],'point'); c.act(B.w,null); K.chord(K.WARM,.18); },{fo:.5})
   ],end:function(){ }}; };
   S.prepare=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.2,[2.6,1.7,-1.2,0,1.3,4.5,2.0,1.6,-.6,0,1.3,4.5],['여호수아','진 가운데로 두루 다니며 백성에게 명령하라. 양식을 준비하라. 사흘 안에 너희가 이 요단을 건너 여호와께서 주시는 땅을 차지하러 들어갈 것이다.'],function(){ c.clear(0,5,6); c.put(p,0,1.6,0); c.act(p,'raise'); B.m=K.many(c,[[-1.6,4.8],[-.4,5.4],[1,5],[2.1,5.8],[-2.6,6.2],[.2,6.8],[1.6,7.2],[-1.2,7.4]],mob); B.m.forEach(function(a){ turn(a,p); }); },{up:function(q,k){ if(k>.6) K.acts(B.m,'cheer'); }}),
-    sh(4.2,[-7,2.4,13,1,1,6,-5.8,2.2,12,1,1,6],['','백성은 장막을 걷고 길 떠날 짐을 꾸렸다. 사흘이 지났다.'],function(){ K.acts(B.m,null); c.act(p,null); B.m.forEach(function(a,i){ if(i%3===0) c.act(a,'work'); else c.go(a,[[a.x-c.A.x+(i%2?5:-5),a.z-c.A.z-1]],1.2); }); B.a=[K.beast(c,'camel',4.6,8,-1.9,1,{pack:1}),K.horse(c,-3.4,3.2,1.2)]; },{fi:.4,up:function(q,k){ c.hour(9+k*9); }})
+    sh(4.2,[-7,2.4,13,1,1,6,-5.8,2.2,12,1,1,6],['','이튿날 아침, 언약궤를 멘 제사장들이 진 가운데로 나왔다.'],function(){ K.acts(B.m,null); c.act(p,null); B.m.forEach(function(a,i){ if(i%3===0) c.act(a,'work'); else c.go(a,[[a.x-c.A.x+(i%2?5:-5),a.z-c.A.z-1]],1.2); }); B.a=[K.beast(c,'camel',4.6,8,-1.9,1,{pack:1}),K.horse(c,-3.4,3.2,1.2)]; },{fi:.4,up:function(q,k){ c.hour(9+k*9); }})
   ],end:function(){ c.act(p,null); }}; };
 
-  K.intro('i_joshua1',['여호수아 · 2장','요단 강을 건너다'],[['','곡식 거두는 때라 요단 강 물은 언덕까지 넘치고 있었다.'],['','온 백성이 언약궤를 바라보며 강가로 나아갔다.']],[[13,6,-1,-3,0,-18,9,5,-2,-5,0,-18],[5.6,1.9,-2.8,1.2,1.2,-7.4,4.9,1.8,-3.4,1.2,1.2,-7.4]]);
+  K.intro('i_joshua1',['여호수아 · 2장','요단 강을 건너다'],[['하나님의 음성','내가 오늘부터 너를 온 이스라엘 앞에서 크게 하여, 내가 모세와 함께 있었던 것같이 너와 함께 있는 것을 그들이 알게 하리라.'],['','언약궤를 앞세우고 서쪽 요단 강가로 가자. 제사장들이 뒤따라온다.']],[[13,6,-1,-3,0,-18,9,5,-2,-5,0,-18],[5.6,1.9,-2.8,1.2,1.2,-7.4,4.9,1.8,-3.4,1.2,1.2,-7.4]]);
   /* 수 3:17 온 백성이 건너고, 4장 열두 돌 */
   S.stones=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(5.0,[7.5,4.0,-24.5,-1,.4,-16,5.6,3.4,-26.5,-1,.6,-19],['','제사장들은 요단 가운데 마른 땅에 굳게 서 있었고, 온 백성이 마른 땅으로 건너갔다.'],function(){ c.clear(0,-20,12); B.a=ark(c,3.4,-17,PI); c.put(p,-3.4,-28.4,.5); B.m=[]; for(var i=0;i<12;i++) B.m.push(c.add(mob(i),-3.4+(i%3)*1.6,-14.5+Math.floor(i/3)*2.1,PI)); K.march(c,B.m,0,-9,1.3); B.g=K.beast(c,'goat',-4.8,-15,PI); B.g.v=1.3; },{fov:50}),
-    sh(5.2,[2.9,1.35,-26.2,-.3,.75,-29.4,2.2,1.25,-26.6,-.3,.8,-29.4],['아이','이 돌들은 무슨 뜻이에요?'],function(){ B.s=[]; for(var i=0;i<12;i++){ var l=i<6?0:i<10?1:2, n=[6,4,2][l], j=l?(l>1?i-10:i-6):i, a=j/n*6.283+l*.5, r=[.72,.48,.22][l], m=K.me(new THREE.DodecahedronGeometry(.30,1),K.M(0x9a8f7a,{flatShading:true}),c.A.x+Math.sin(a)*r,groundY(c.A.x,c.A.z-29.6)+.20+l*.38,c.A.z-29.8+Math.cos(a)*r); m.scale.set(1.15,.75,1); m.rotation.set(i,i*2,0); B.s.push(c.prop(m)); } c.put(p,1.3,-29.0,-1.6); B.k=c.add(K.kid(1),.2,-28.6,PI); c.act(B.k,'point'); B.m.forEach(function(a,i){ if(i<4) c.put(a,-2.4-(i%2)*.9,-29.4-i*.7,PI/2); else c.hide(a.f); }); }),
+    sh(5.2,[2.9,1.35,-26.2,-.3,.75,-29.4,2.2,1.25,-26.6,-.3,.8,-29.4],['','여호수아가 요단에서 가져온 열두 돌을 길갈에 세웠다.'],function(){ B.s=[]; for(var i=0;i<12;i++){ var l=i<6?0:i<10?1:2, n=[6,4,2][l], j=l?(l>1?i-10:i-6):i, a=j/n*6.283+l*.5, r=[.72,.48,.22][l], m=K.me(new THREE.DodecahedronGeometry(.30,1),K.M(0x9a8f7a,{flatShading:true}),c.A.x+Math.sin(a)*r,groundY(c.A.x,c.A.z-29.6)+.20+l*.38,c.A.z-29.8+Math.cos(a)*r); m.scale.set(1.15,.75,1); m.rotation.set(i,i*2,0); B.s.push(c.prop(m)); } c.put(p,1.3,-29.0,-1.6); B.k=c.add(K.kid(1),.2,-28.6,PI); c.act(B.k,'point'); B.m.forEach(function(a,i){ if(i<4) c.put(a,-2.4-(i%2)*.9,-29.4-i*.7,PI/2); else c.hide(a.f); }); }),
     sh(4.4,O(function(){ return B.k; }()||{x:0,z:0,f:p.f},p,{}),['여호수아','훗날 너희 자손이 이 돌들이 무슨 뜻이냐고 묻거든 알려 주어라. 이스라엘이 마른 땅을 밟고 이 요단을 건넜다고.'],function(){ this.cam=O(B.k,p,{d:1.2,h:1.45,l:1.4}); turn(p,B.k); turn(B.k,p); c.act(B.k,null); c.act(p,'talk'); K.chord(K.WARM,.2); })
   ],end:function(){ c.act(p,null); }}; };
 
@@ -5536,7 +5536,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='elijah') (function(){
   K.intro('i_elijah0',['엘리야 · 1장','그릿 시냇가'],[['','아합은 이스라엘의 왕이 되어 바알을 섬기고, 그를 위해 제단을 쌓았다. 그는 이전의 모든 왕보다 여호와 보시기에 더 악을 행하였다.'],['','그때 길르앗에 사는 디셉 사람 엘리야가 왕 앞에 나아왔다.']],[[20,10,28,-2,1,2,14,8,26,-2,1,2],[-2.2,1.6,14.6,1.6,1.35,11.4,-1.7,1.55,14.2,1.6,1.35,11.4]]);
   S.drought=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.6,F(p,{d:2.2,h:1.25}),['엘리야','내가 섬기는 이스라엘의 하나님 여호와께서 살아 계심을 두고 맹세합니다. 내 말이 없으면 앞으로 몇 해 동안 비도 이슬도 내리지 않을 것입니다.'],function(){ B.a=K.cast(c,'ahab',2,11,0); c.put(p,1.4,13,PI); turn(p,B.a); turn(B.a,p); c.act(p,'raise'); }),
-    sh(3.0,F(function(){ return B.a; },{d:1.9}),['아합','저, 저 자를 잡아라!'],function(){ c.act(B.a,'point'); }),
+    sh(3.0,F(function(){ return B.a; },{d:1.9}),null,function(){ c.act(B.a,'point'); }),
     sh(4.6,[-6,2.6,9,-1,1,1,-7,2.3,3,-1,1,-3],['여호와의 말씀','너는 여기서 떠나 동쪽으로 가서 요단 앞 그릿 시냇가에 숨으라. 그 시냇물을 마시라. 내가 까마귀들에게 명령하여 거기서 너를 먹이게 하였다.'],function(){ c.act(p,null); c.hide(B.a.f); c.put(p,-1.2,8,PI); c.go(p,[[-1.2,-2.4]],1.9); c.tint('rgba(190,120,40,.20)',1); },{fov:48,fo:.4})
   ],end:function(){}}; };
   /* 왕상 17:4-6 까마귀가 떡을 가져오다 */
@@ -5554,18 +5554,18 @@ if(CINE&&RW&&VL&&CHAR_ID==='elijah') (function(){
     sh(4.6,[20.6,1.25,10.6,22.1,.6,8.7,20.9,1.15,10.3,22.1,.6,8.7],['엘리야','이스라엘의 하나님 여호와께서 이렇게 말씀하십니다. 여호와가 비를 땅에 내리는 날까지 그 통의 가루가 떨어지지 않고 그 병의 기름이 없어지지 않을 것이다.'],function(){ c.act(p,null); c.put(B.w,22.0,9.3,PI); c.act(B.w,'work'); K.jar(c,22.0,0,8.5,1.15); K.jar(c,22.5,0,8.6,.6,0x8a5a3a); })
   ],end:function(){}}; };
   S.flour=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(3.8,[21.0,1.65,9.5,22.0,.62,8.5,21.3,1.4,9.2,22.0,.6,8.5],['과부','퍼내어도 퍼내어도 가루가 그대로입니다!'],function(){ c.put(p,20.0,8.8,PI/2); B.w=K.cast(c,'widow',22.7,9.2,-2.2); c.act(B.w,'give'); B.j=K.jar(c,22.0,0,8.5,1.15); var f=c.prop(K.me(new THREE.SphereGeometry(.13,18,10,0,6.3,0,1.6),K.M(0xf6efdc),c.A.x+22,.50,c.A.z+8.5)); f.scale.y=.5; B.f=f; K.glow(c,22,.7,8.5,1.6,0xffe6a0,.3); },{up:function(q,k){ B.f.position.y=.47+.07*Math.sin(k*14); }}),
+    sh(3.8,[21.0,1.65,9.5,22.0,.62,8.5,21.3,1.4,9.2,22.0,.6,8.5],null,function(){ c.put(p,20.0,8.8,PI/2); B.w=K.cast(c,'widow',22.7,9.2,-2.2); c.act(B.w,'give'); B.j=K.jar(c,22.0,0,8.5,1.15); var f=c.prop(K.me(new THREE.SphereGeometry(.13,18,10,0,6.3,0,1.6),K.M(0xf6efdc),c.A.x+22,.50,c.A.z+8.5)); f.scale.y=.5; B.f=f; K.glow(c,22,.7,8.5,1.6,0xffe6a0,.3); },{up:function(q,k){ B.f.position.y=.47+.07*Math.sin(k*14); }}),
     sh(5.2,[19.4,1.3,12.6,21.4,.62,10.4,19.8,1.25,12.2,21.4,.65,10.4],['','과부가 가서 엘리야의 말대로 하였다. 여인과 엘리야와 그 집 식구가 여러 날 먹었으나, 통의 가루가 떨어지지 않고 병의 기름이 없어지지 않았다.'],function(){ c.clear(21,11,3); c.put(p,20.8,9.9,1.0); B.k=c.add(K.kid(2),21.6,9.6,.1); c.put(B.w,22.5,10.1,-.9); c.act(p,'eat'); c.act(B.k,'eat'); c.act(B.w,'eat'); K.loaf(c,21.5,.08,10.6); K.loaf(c,21.75,.08,10.75); K.loaf(c,21.6,.17,10.68); K.chord(K.WARM,.2); },{fo:.5})
   ],end:function(){ c.act(p,null); }}; };
 
   K.intro('i_elijah1',['엘리야 · 2장','갈멜 산의 불'],[['','여러 날이 지나 삼 년째 되던 해, 여호와의 말씀이 엘리야에게 임하였다.'],['','갈멜산 꼭대기. 온 이스라엘 백성과 바알의 선지자 사백오십 명이 모였다.']],[[22,10,28,-2,1,2,16,8,26,-2,1,0],[-7,2.0,21.5,0,1.2,16,-5.6,1.9,20.8,0,1.2,16]]);
   S.howlong=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.8,F(p,{d:2.3,h:1.3}),['엘리야','너희가 어느 때까지 둘 사이에서 머뭇머뭇하려느냐? 여호와가 하나님이면 그를 따르고, 바알이 하나님이면 그를 따르라.'],function(){ c.put(p,0,11.2,0); c.act(p,'raise'); }),
-    sh(4.0,[-3.6,1.7,12.4,.5,1.3,17,-2.8,1.65,12.8,.5,1.3,17],['','백성은 한마디도 대답하지 못했다.'],function(){ c.act(p,null); B.m=[]; var a; while(B.m.length<8&&(a=c.near(0,17,11))) B.m.push(a); B.m.forEach(function(a,i){ c.look(a,0,11); c.act(a,i%3===0?'cover':null); }); })
+    sh(4.0,[-3.6,1.7,12.4,.5,1.3,17,-2.8,1.65,12.8,.5,1.3,17],['엘리야','너희는 너희 신의 이름을 부르라. 나는 여호와의 이름을 부르겠다. 불로 응답하는 신, 그가 하나님이다.'],function(){ c.act(p,null); B.m=[]; var a; while(B.m.length<8&&(a=c.near(0,17,11))) B.m.push(a); B.m.forEach(function(a,i){ c.look(a,0,11); c.act(a,i%3===0?'cover':null); }); })
   ],end:function(){}}; };
   /* 왕상 18:26-29 바알의 선지자들 */
   S.baal=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(4.8,[-8.4,2.0,1.4,-14,1.1,-4,-9.0,1.9,.4,-14,1.1,-4],['바알 선지자들','바알이여, 우리에게 응답하소서!'],function(){ c.clear(-14,-4,7); c.put(p,-9.6,1.4,-2.4); B.b=[]; for(var i=0;i<9;i++){ var a=c.add(BAAL(i),-14,-4,0); a.act=i%2?'dance':'cheer'; B.b.push(a); } c.run.push(function(dt){ if(B.st) return; B.b.forEach(function(a,i){ a.q=(a.q==null?i/9*6.283:a.q)+dt*.32; a.x=c.A.x-14+Math.sin(a.q)*2.9; a.z=c.A.z-4+Math.cos(a.q)*2.5; a.face=a.ft=a.q+PI; }); }); },{up:function(q,k){ c.hour(9+k*3); }}),
+    sh(4.8,[-8.4,2.0,1.4,-14,1.1,-4,-9.0,1.9,.4,-14,1.1,-4],['','바알의 선지자들이 아침부터 낮까지 바알의 이름을 부르며 제단 주위에서 뛰놀았다.'],function(){ c.clear(-14,-4,7); c.put(p,-9.6,1.4,-2.4); B.b=[]; for(var i=0;i<9;i++){ var a=c.add(BAAL(i),-14,-4,0); a.act=i%2?'dance':'cheer'; B.b.push(a); } c.run.push(function(dt){ if(B.st) return; B.b.forEach(function(a,i){ a.q=(a.q==null?i/9*6.283:a.q)+dt*.32; a.x=c.A.x-14+Math.sin(a.q)*2.9; a.z=c.A.z-4+Math.cos(a.q)*2.5; a.face=a.ft=a.q+PI; }); }); },{up:function(q,k){ c.hour(9+k*3); }}),
     sh(3.6,O(p,{x:c.A.x-13,z:c.A.z-3,f:p.f},{d:1.0}),['엘리야','더 큰 소리로 불러 보아라! 그는 신이니 깊은 생각에 잠겼는지, 잠깐 나갔는지, 길을 떠났는지, 아니면 잠이 들어서 깨워야 할지도 모르지 않느냐?'],function(){ this.cam=[-11.0,1.6,-.4,-9.6,1.4,1.4]; c.act(p,'talk'); c.look(p,-13,-3); }),
     sh(4.8,[-9.6,1.7,.4,-14,.6,-4,-10.4,2.4,1.2,-14,.4,-4],['','저녁 제사를 드릴 때가 되도록 아무 소리도 없고, 응답하는 이도, 돌아보는 이도 없었다.'],function(){ B.st=1; c.act(p,null); B.b.forEach(function(a,i){ a.act=['kneel','lie','slump','bow'][i%4]; if(a.act==='lie') a.y=0; }); K.chord(K.SAD,.16); },{up:function(q,k){ c.hour(15+k*1.5); },fo:.4})
   ],end:function(){}}; };
@@ -5575,14 +5575,14 @@ if(CINE&&RW&&VL&&CHAR_ID==='elijah') (function(){
     sh(4.0,[2.8,.75,-4.8,0,.3,-7.2,2.0,.65,-5.0,0,.3,-7.2],['','물이 제단 둘레로 흘러 넘치고, 도랑에도 물이 가득 찼다.'],function(){ var r=c.prop(new THREE.Mesh(new THREE.RingGeometry(1.9,2.5,40),RW.waterM(0x3f7f98,.9))); r.rotation.x=-PI/2; r.scale.set(1,.82,1); r.position.set(c.A.x,groundY(c.A.x,c.A.z-6)+.06,c.A.z-8); sfx('water'); })
   ],end:function(){}}; };
 
-  K.intro('i_elijah2',['엘리야 · 3장','손바닥만 한 구름'],[['엘리야','왕이여, 올라가서 먹고 마시십시오. 큰 비 소리가 들립니다.'],['','그러나 하늘은 아직 구름 한 점 없었다.']],[[16,6,2,0,4,-24,12,5,-2,0,4,-24],[2.4,1.5,-15.2,0,1.6,-20,1.8,1.45,-15.8,0,2.2,-20]]);
+  K.intro('i_elijah2',['엘리야 · 3장','손바닥만 한 구름'],[['엘리야','왕이여, 올라가서 먹고 마시십시오. 큰 비 소리가 들립니다.']],[[16,6,2,0,4,-24,12,5,-2,0,4,-24],[2.4,1.5,-15.2,0,1.6,-20,1.8,1.45,-15.8,0,2.2,-20]]);
   S.seven=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(3.8,[2.0,1.1,-19.0,0,.6,-21,1.6,1.0,-19.3,0,.6,-21],['엘리야','여호와여, 이 땅에 비를 내려 주옵소서.'],function(){ c.put(p,0,-21,PI); c.act(p,'bow'); B.s=K.cast(c,'servant',-4,-19,0); }),
-    sh(6.4,[-1.4,1.7,-17.0,-5.6,1.2,-20,-2.0,1.65,-17.0,-5.6,1.2,-20],['','엘리야는 사환을 바다 쪽으로 보내고, 또 보냈다. 한 번, 두 번… 여섯 번.'],function(){ c.put(B.s,-3.4,-19.4,-PI/2); B.w=0; },{up:function(q,k){ var n=Math.floor(k*4); if(n!==B.w||!B.i){ B.w=n; B.i=1; c.act(B.s,null); if(n%2){ c.go(B.s,[[-3.4,-19.4]],3.4); } else c.go(B.s,[[-9.4,-20]],3.4,-PI/2); } if(!B.s.way.length) c.act(B.s,n%2?null:'shade'); c.hour(15+k*2.4); },fo:.5})
+    sh(3.8,[2.0,1.1,-19.0,0,.6,-21,1.6,1.0,-19.3,0,.6,-21],null,function(){ c.put(p,0,-21,PI); c.act(p,'bow'); B.s=K.cast(c,'servant',-4,-19,0); }),
+    sh(6.4,[-1.4,1.7,-17.0,-5.6,1.2,-20,-2.0,1.65,-17.0,-5.6,1.2,-20],null,function(){ c.put(B.s,-3.4,-19.4,-PI/2); B.w=0; },{up:function(q,k){ var n=Math.floor(k*4); if(n!==B.w||!B.i){ B.w=n; B.i=1; c.act(B.s,null); if(n%2){ c.go(B.s,[[-3.4,-19.4]],3.4); } else c.go(B.s,[[-9.4,-20]],3.4,-PI/2); } if(!B.s.way.length) c.act(B.s,n%2?null:'shade'); c.hour(15+k*2.4); },fo:.5})
   ],end:function(){ c.act(p,null); }}; };
   S.cloud=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(3.0,O(c.npc('servant')||p,p,{}),['엘리야','아합에게 가서, 비에 막히지 않도록 마차를 갖추고 내려가라고 하라.'],function(){ B.s=K.cast(c,'servant',-5,-19,1.2); c.put(p,-3.0,-19.0,-PI/2); turn(p,B.s); turn(B.s,p); this.cam=O(p,B.s,{d:1.0}); c.act(B.s,'talk'); }),
-    sh(6.0,[-13,9.5,-20,-60,8.4,-22,-13.5,9.5,-20,-60,12.5,-22],['','구름은 순식간에 자라 하늘을 덮었다.'],function(){ c.act(B.s,'point'); B.s.ft=-PI/2; p.ft=-PI/2; c.act(p,'look'); B.c=[]; for(var i=0;i<26;i++){ var a=i*2.4; B.c.push([K.cloud(c,-110,9,-24,2,i%3?0x5a6068:0x7a828c,.0),Math.cos(a)*Math.sqrt(i)*7,Math.abs(Math.sin(a))*Math.sqrt(i)*3.2,Math.random()]); } },{fov:50,up:function(q,k){ var g=K.E((k-.25)/.7); B.c.forEach(function(e,i){ var s=e[0]; s.position.x=c.A.x-110+g*22; s.position.z=c.A.z-24+e[1]*(.10+g*1.9); s.position.y=8+(e[2]*(.10+g*1.7))+g*9; var z=(i<5?5.5:.01)+g*(28+e[3]*14); s.scale.set(z,z*.6,1); s.material.opacity=.9; s.material.color.setHex(0x8b95a2).lerp(new THREE.Color(0x343a42),g); }); c.tint('rgba(20,28,40,'+(.42*g).toFixed(2)+')',1); }})
+    sh(6.0,[-13,9.5,-20,-60,8.4,-22,-13.5,9.5,-20,-60,12.5,-22],null,function(){ c.act(B.s,'point'); B.s.ft=-PI/2; p.ft=-PI/2; c.act(p,'look'); B.c=[]; for(var i=0;i<26;i++){ var a=i*2.4; B.c.push([K.cloud(c,-110,9,-24,2,i%3?0x5a6068:0x7a828c,.0),Math.cos(a)*Math.sqrt(i)*7,Math.abs(Math.sin(a))*Math.sqrt(i)*3.2,Math.random()]); } },{fov:50,up:function(q,k){ var g=K.E((k-.25)/.7); B.c.forEach(function(e,i){ var s=e[0]; s.position.x=c.A.x-110+g*22; s.position.z=c.A.z-24+e[1]*(.10+g*1.9); s.position.y=8+(e[2]*(.10+g*1.7))+g*9; var z=(i<5?5.5:.01)+g*(28+e[3]*14); s.scale.set(z,z*.6,1); s.material.opacity=.9; s.material.color.setHex(0x8b95a2).lerp(new THREE.Color(0x343a42),g); }); c.tint('rgba(20,28,40,'+(.42*g).toFixed(2)+')',1); }})
   ],end:function(){}}; };
   /* 왕상 18:45-46 큰비와 달리기 */
   S.storm=function(c){ var p=c.ps, B=c.bag; return {shots:[
@@ -5626,7 +5626,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='daniel') (function(){
   S.pray2=function(c){ return {shots:[win(c,4.0,12.5,['','다니엘은 하루에 세 번씩 무릎을 꿇고 전에 하던 대로 그의 하나님께 기도하며 감사하였다.'])],end:function(){ c.act(c.ps,null); }}; };
   /* 단 6:11-17 붙잡혀 굴에 던져지다 */
   S.caught=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    win(c,3.4,18.6,['다니엘','제가 두려워하지 않게 하옵소서.']),
+    win(c,3.4,18.6,null),
     sh(3.6,[-2.2,1.6,-2.6,.6,1.25,1.4,-1.9,1.55,-2.4,.5,1.25,1.2],['총리들','보았소! 다니엘이 그의 하나님 앞에서 기도하며 간구하고 있소!'],function(){ B.o=[c.add(off(0),.2,3.2,PI),c.add(off(1),1.1,3.4,PI),c.add(off(2),-.7,3.4,PI)]; B.o.forEach(function(a,i){ c.go(a,[[a.x-c.A.x,1.0+i*.25]],1.8); }); },{up:function(q,k){ if(k>.5) c.act(B.o[0],'point'); }}),
     sh(4.4,[2.8,1.7,-7.8,-.1,1.2,-10.8,2.2,1.6,-8.2,-.1,1.25,-10.8],['다리오 왕','네가 늘 섬기는 너의 하나님이 너를 구원하시리라.'],function(){ c.to('babylon'); c.hour(18.8); c.clear(0,-10,6); B.k=K.cast(c,'darius',0,-12,0); c.act(B.k,'cover'); c.put(p,0,-9.7,PI); c.act(p,'held'); B.g=[c.add(K.guard(0,{staff:false}),-.72,-9.6,PI/2),c.add(K.guard(1,{staff:false}),.72,-9.6,-PI/2)]; K.acts(B.g,'grab'); [0,1].forEach(function(i){ c.put(B.o[i],2.2+i*.7,-10.6-i*.7,-1.6); c.act(B.o[i],null); }); },{fi:.4,fo:.5,up:function(q,k){ if(k>.5) c.act(B.k,'talk'); }})
   ],end:function(){ c.act(p,null); }}; };
@@ -5638,8 +5638,8 @@ if(CINE&&RW&&VL&&CHAR_ID==='daniel') (function(){
     sh(3.2,[2.6,1.5,2.8,0,.9,.2,2.2,1.4,2.4,0,.9,.2],['','캄캄한 굴 속. 어둠 너머에서 사자들의 숨소리가 들린다.'],function(){ c.to('den'); c.put(p,0,.6,PI); c.act(p,null); c.tint('radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 85%)',1); sfx('roar'); },{fi:.5})
   ],end:function(){ p.y=0; c.act(p,null); }}; };
   S.night=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(6.2,[2.5,1.35,2.6,-.1,.55,-.8,1.8,1.1,1.9,-.1,.6,-.8],['','새벽이 밝아 온다. 굴 어귀의 돌이 굴려지는 소리가 난다.'],function(){ c.bare=1; c.put(p,0,-.8,.35); c.act(p,'sitg'); B.l=[K.beast(c,'lion',-1.35,-1.1,1.2),K.beast(c,'lion',1.35,-1.5,-.9)]; B.l.forEach(function(o){ o.act='lie'; }); B.g=K.glow(c,0,1.4,-1.2,6,0xffdf9a,.30); K.chord(K.WARM,.18); }),
-    sh(4.4,[7.4,2.0,11.4,2.4,1.1,14.8,6.4,1.8,11.8,1.8,1.1,14.8],['다리오 왕','살아 계신 하나님의 종 다니엘아! 네가 늘 섬기는 너의 하나님이 너를 사자에게서 구원하실 수 있었느냐?'],function(){ c.to('babylon'); c.hour(6.1); c.clear(0,15,8); B.g.visible=false; B.q=pitSet(c,0,15); B.k=c.add({name:'다리오 왕',tunic:0x6a2f3a,sash:0xe2b63a,hair:0x2a1c12,beard:true,mantle:0x3f5f8a,carry:''},8,14.6,-PI/2); addCrown(B.k.f.g); c.go(B.k,[[2.0,15]],3.6,-PI/2); },{fi:.5,fo:.5,up:function(q,k){ if(!B.k.way.length) c.act(B.k,'talk'); }})
+    sh(6.2,[2.5,1.35,2.6,-.1,.55,-.8,1.8,1.1,1.9,-.1,.6,-.8],['','새벽이 밝아 온다.'],function(){ c.bare=1; c.put(p,0,-.8,.35); c.act(p,'sitg'); B.l=[K.beast(c,'lion',-1.35,-1.1,1.2),K.beast(c,'lion',1.35,-1.5,-.9)]; B.l.forEach(function(o){ o.act='lie'; }); B.g=K.glow(c,0,1.4,-1.2,6,0xffdf9a,.30); K.chord(K.WARM,.18); }),
+    sh(4.4,[7.4,2.0,11.4,2.4,1.1,14.8,6.4,1.8,11.8,1.8,1.1,14.8],['','굴 어귀의 돌이 굴려지는 소리가 난다.'],function(){ c.to('babylon'); c.hour(6.1); c.clear(0,15,8); B.g.visible=false; B.q=pitSet(c,0,15); B.k=c.add({name:'다리오 왕',tunic:0x6a2f3a,sash:0xe2b63a,hair:0x2a1c12,beard:true,mantle:0x3f5f8a,carry:''},8,14.6,-PI/2); addCrown(B.k.f.g); c.go(B.k,[[2.0,15]],3.6,-PI/2); },{fi:.5,fo:.5,up:function(q,k){ if(!B.k.way.length) c.act(B.k,'talk'); }})
   ],end:function(){ c.act(p,null); }}; };
   S.lifted=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.4,[4.0,2.2,18.4,0,.9,15,3.2,1.9,18.0,0,1.2,15],['','왕이 매우 기뻐하여 다니엘을 굴에서 올리라 하였다. 다니엘의 몸에는 아무 상처도 없었다. 그가 자기 하나님을 믿었기 때문이다.'],function(){ c.to('babylon'); c.hour(7); c.clear(0,15,9); B.q=pitSet(c,0,15); B.q.s.position.set(-3.1,.3,.6); B.k=c.add({name:'다리오 왕',tunic:0x6a2f3a,sash:0xe2b63a,hair:0x2a1c12,beard:true,mantle:0x3f5f8a,carry:''},1.9,14.0,-1); addCrown(B.k.f.g); B.g=[c.add(K.guard(0,{staff:false}),-1.9,14.2,1.2),c.add(K.guard(1,{staff:false}),-1.7,16.2,2.3)]; K.acts(B.g,'pull'); c.put(p,0,15,.6); c.act(p,'grab'); B.r=c.prop(K.me(new THREE.CylinderGeometry(.022,.022,1,6),K.M(0x8a6a3a))); },{up:function(q,k){ p.y=-2.1*(1-K.E(k/.85))+.1; p.f.g.visible=true; var a=new THREE.Vector3(c.A.x-1.4,1.05,c.A.z+14.4), b=new THREE.Vector3(p.x-.1,p.y+1.2,p.z+.3), d=b.clone().sub(a), l=d.length(); B.r.position.copy(a).addScaledVector(d,.5); B.r.scale.y=l; B.r.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()); }}),
@@ -5656,7 +5656,7 @@ if(CINE&&RW&&VL&&IS_DAVID) (function(){
   function bro(i){ return K.man(i,{name:'형 '+i,tunic:[0x7a5a3e,0x6f7f55,0x9a8a6a,0x54657a][i%4]}); }
   function inHall(c){ c.to('hall'); }
 
-  K.intro('i_david',['다윗 · 제1부','목동 다윗'],[['','베들레헴 사람 이새에게는 여덟 아들이 있었다. 막내 다윗은 들에서 아버지의 양 떼를 지켰다.'],['','"여호와는 나의 목자시니, 내게 부족함이 없으리로다."']],[[30,15,42,0,2,0,24,11,36,0,2,0],[2.6,1.6,16.2,0,1.35,13,2.0,1.55,15.6,0,1.38,13]]);
+  K.intro('i_david',['다윗 · 제1부','목동 다윗'],[['','베들레헴 사람 이새에게는 여덟 아들이 있었다. 막내 다윗은 들에서 아버지의 양 떼를 지켰다.']],[[30,15,42,0,2,0,24,11,36,0,2,0],[2.6,1.6,16.2,0,1.35,13,2.0,1.55,15.6,0,1.38,13]]);
   /* 삼상 17:34-35 사자에게서 어린 양을 건지다 */
   S.d_lion=function(c){ var p=c.ps, B=c.bag, x=P.x, z=P.z; return {shots:[
     sh(4.6,F(p,{d:2.3,h:1.35}),['다윗','여호와께서 나를 사자의 발톱에서 건지셨습니다.'],function(){ c.act(p,'held'); B.l=c.prop(new THREE.Group()); if(MODELS.sheep){ var o={g:B.l,x:p.x,z:p.z,sp:0}; attachModel(o,'sheep',.40,function(){ return 'Idle'; }); c.undo.push(function(){ var i=modelRigs.indexOf(o); if(i>=0) modelRigs.splice(i,1); }); } c.run.push(function(){ B.l.position.set(p.x+Math.sin(p.face)*.36,groundY(p.x,p.z)+.92,p.z+Math.cos(p.face)*.36); B.l.rotation.y=p.face+PI/2; }); c.act(p,'hug'); K.chord(K.WARM,.2); },{fo:.4})
@@ -5670,7 +5670,7 @@ if(CINE&&RW&&VL&&IS_DAVID) (function(){
   /* 삼상 16:23 수금으로 왕을 위로하다 */
   S.d_saul=function(c){ var p=c.ps, B=c.bag; return {shots:[
     sh(4.2,[2.6,1.7,.6,0,1.2,-2.4,2.0,1.6,.1,0,1.2,-2.4],['','다윗이 수금을 타니 사울이 상쾌해지고, 괴롭히던 악한 영이 그에게서 떠났다.'],function(){ B.s=K.cast(c,'saul',0,-3.2,0); c.act(B.s,'cover'); c.put(p,-.9,-1.5,PI-.4); c.act(p,'sitg'); K.chord([0,7,12,16,12,7,4,0],.26); },{up:function(q,k){ if(k>.6) c.act(B.s,null); }}),
-    sh(3.8,F(function(){ return B.s; },{d:1.9}),['사울 왕','…마음이 한결 편하구나. 너는 내 곁에 머물러라.'],function(){ c.act(p,null); c.act(B.s,'talk'); turn(B.s,p); })
+    sh(3.8,F(function(){ return B.s; },{d:1.9}),null,function(){ c.act(p,null); c.act(B.s,'talk'); turn(B.s,p); })
   ],end:function(){ c.act(p,null); }}; };
   /* 삼상 17:4-11 골리앗이 소리치다 */
   function lines(c,n){ var B=c.bag; B.is=[]; B.ph=[]; for(var i=0;i<(n||7);i++){ B.is.push(c.add(sol(i),-7+i*2.3,-13.4-(i%2)*1.1,0)); B.ph.push(c.add(phil(i),-7+i*2.3,21.5+(i%2)*1.2,PI)); } }
@@ -5732,9 +5732,11 @@ var SND=(function(){
   /* ---------- 목소리 ---------- */
   function dur(t){ var m=t&&man.voice[key(t)]; return m?m[0]:0; }
   function pre(L){ if(voOn) L.forEach(function(t){ if(dur(t)) load('v/'+key(t)); }); }
-  function hush(sec){ if(!cur) return; clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; duck(false); }
+  /* 줄과 줄 사이에 음악이 커졌다 작아졌다 하지 않게, 장면이나 대화가 다 끝나야 음악을 되돌린다 */
+  function hush(sec,all){ if(cur){ clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; } rest(all); }
+  function rest(all){ if(all||!(CINE.on()||dlg)) duck(false); }
   function say(t,begin){ hush(); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
-    (function go(){ if(cur!==me) return; if(buf[id]){ duck(true); me.e=start(id,'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; duck(false); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>40) cur=null; else me.w=setTimeout(go,80); })(); return true; }
+    (function go(){ if(cur!==me) return; if(buf[id]){ duck(true); me.e=start(id,'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>40) cur=null; else me.w=setTimeout(go,80); })(); return true; }
 
   /* ---------- 효과음 ---------- */
   function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
@@ -5782,11 +5784,11 @@ var SND=(function(){
     var Q=(T[c.name]||[]).filter(function(q){ return q.i===c.i; }); shotCue=Q.length&&Q.some(function(q){ return man.sfx[q.n]; }); 
     if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf['f/'+q.n]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st['f/'+q.n]!==3&&n++<25) setTimeout(go,100); })(); });
     var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); say(t,function(b){ h.t=Math.max(h.t,c.t+b+.45); }); }
-  function end(){ shotCue=null; hush(.4); sceneOff(); }
+  function end(){ shotCue=null; hush(.4,1); sceneOff(); }
 
   /* ---------- 대화 ---------- */
   var _rd=renderDlg, _od=openDialog, _cd=closeDialog; renderDlg=function(){ _rd(); if(dlg) say(String(dlg.pages[dlg.i])); };
-  openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25); };
+  openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25,1); };
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
   var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _amb=ambTick, _bl=bleat;
