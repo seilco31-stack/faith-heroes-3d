@@ -1,0 +1,8 @@
+<body style="margin:0;background:#888"><script src="npm/node_modules/three/build/three.min.js"></script><script src="npm/node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="walk.js"></script><script>
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0xa9bfcc);s.add(new THREE.HemisphereLight(0xdcebf5,0x9a7f52,.75));const d=new THREE.DirectionalLight(0xfff0cf,1.5);d.position.set(2.2,4,3.4);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-1.5,right:1.5,top:2,bottom:-1});d.shadow.bias=-.0004;d.shadow.normalBias=.012;s.add(d);
+const f=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial({color:0xb89a68,roughness:1}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
+window.load=u=>new Promise((ok,no)=>new THREE.GLTFLoader().load(u,g=>{const m=g.scene;prep(m);s.add(m);window.M=m;window.W=makeWalker(m);ok(1)},0,no));
+window.shot=(w,h,cam,at,fov,pose)=>{r.setSize(w,h);if(window.W)W.pose(...(pose||[0,0]));const c=new THREE.PerspectiveCamera(fov||30,w/h,.05,50);c.position.set(...cam);c.lookAt(...at);r.render(s,c);return r.domElement.toDataURL('image/jpeg',.9)};
+</script>

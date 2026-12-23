@@ -1,0 +1,1 @@
+cd ~/g3d/mk; for h in "$@"; do while [ $(jobs -r | wc -l) -ge 3 ]; do sleep .5; done; timeout 200 python3 hero.py 45 $h >/tmp/h_$h.log 2>&1 & done; wait; for h in "$@"; do echo $h; tail -n 2 /tmp/h_$h.log | cut -c1-300; done; bash ~/g3d/hv.sh joseph moses joshua elijah daniel

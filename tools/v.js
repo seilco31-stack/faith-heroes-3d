@@ -1,0 +1,5 @@
+const T=process.env.T||'/tmp/v';const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log('E',e.message));p.on('console',e=>/rror/.test(e.text())&&console.log(e.text()));
+await p.goto('http://localhost:8123/view.html');await p.evaluate(u=>load(u),process.argv[3]||'game/models/david.glb');
+const V=JSON.parse(process.argv[2]||'null')||[[420,760,[0,1.05,4.4],[0,.88,0],26],[420,760,[3.0,1.2,3.1],[0,.88,0],26],[420,760,[-2.6,1.2,-3.4],[0,.88,0],26],[620,760,[.12,1.62,1.25],[0,1.56,0],24]];
+for(let i=0;i<V.length;i++){const u=await p.evaluate(v=>shot(...v),V[i]);fs.writeFileSync(`${T}${i}.jpg`,Buffer.from(u.split(',')[1],'base64'))}
+await b.close();require("child_process").execSync(V.length<2?`cp ${T}0.jpg ${T}.jpg`:`ffmpeg -v error -y ${V.map((_,i)=>`-i ${T}${i}.jpg`).join(" ")} -filter_complex hstack=inputs=${V.length} -frames:v 1 ${T}.jpg`)})()

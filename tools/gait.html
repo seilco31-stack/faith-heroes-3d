@@ -1,0 +1,11 @@
+<body style="margin:0"><script src="npm/node_modules/three/build/three.min.js"></script><script src="npm/node_modules/three/examples/js/loaders/GLTFLoader.js"></script><script src="game/models/david.js"></script><script>document.write('<script src="'+(new URLSearchParams(location.search).get('p')||'game/models/people.js')+'"><\/script>')</script><script>
+/* 걸음 한 바퀴를 여덟 칸으로: 옆·앞·뒤 */
+window.go=async(sp,hold,W,H)=>{const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputEncoding=THREE.sRGBEncoding;r.setClearColor(0xb9c6cf);r.setScissorTest(true);
+const b=atob(DAVID_GLB),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const g=await new Promise((a,c)=>new THREE.GLTFLoader().parse(u.buffer,'',a,c));
+const s=new THREE.Scene(),G=new THREE.Group();s.add(G);G.add(g.scene);prep(g.scene);s.add(new THREE.HemisphereLight(0xffffff,0x9a8a6a,.8));const d=new THREE.DirectionalLight(0xfff0d0,1.6);d.position.set(3,5,4);s.add(d);
+const st=new THREE.Mesh(new THREE.CylinderGeometry(.016,.018,1.85,8),new THREE.MeshStandardMaterial({color:0x8a5a30}));G.add(st);st.visible=!!hold;
+const w=makeWalker(g.scene),h=hold?makeHold(w,G):0,views=[[1,0],[-1,0],[.25,1],[-.25,-1]],cam=new THREE.PerspectiveCamera(24,(W/8)/(H/4),.1,50);await new Promise(a=>setTimeout(a,300));
+for(let c=0;c<8;c++){const ph=c*Math.PI/4;for(let k=0;k<4;k++)w.pose(ph,sp,1);if(h)for(let k=0;k<30;k++)h(hold,st,ph,sp,.033,null,0,0);G.updateMatrixWorld(true);
+views.forEach((v,k)=>{const l=Math.hypot(...v),D=4.9;cam.position.set(v[0]/l*D,1.05,v[1]/l*D);cam.lookAt(0,.88,0);const x=c*W/8,y=H-(k+1)*H/4;r.setViewport(x,y,W/8,H/4);r.setScissor(x,y,W/8,H/4);r.render(s,cam)})}
+return r.domElement.toDataURL('image/jpeg',.9)}
+</script>

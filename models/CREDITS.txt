@@ -1,0 +1,4 @@
+3D models by Quaternius (https://quaternius.com) - CC0 1.0: sheep, wolf, donkey, trees, rocks
+Ground, stone, wood, cloth, sky, olive tree, rocks, plants, food, pottery, furniture: Poly Haven (https://polyhaven.com) - CC0 1.0, reduced for this game
+David, Joseph, Moses, Joshua, Elijah, Daniel and townspeople: built from MakeHuman / MPFB data (CC0 1.0, makehumancommunity.org) as packed by humanforge (MIT code: github.com/abdulrehman043/humanforge); tunic base from humanforge (MIT, (c) 2026 humanforge contributors); belts, sandals, bag, curls, beards, head covers, cloaks made for this game
+Lion, camel, goat, hen, birds, and the buildings, terrain and water of every land: made for this game
