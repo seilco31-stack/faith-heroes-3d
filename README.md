@@ -2,7 +2,8 @@
 
 다윗, 요셉, 모세, 여호수아, 엘리야, 다니엘 여섯 사람의 이야기를 직접 걸어 다니며 만나는 3D 게임입니다.
 
-- 실행: `index.html`을 웹 서버로 엽니다. 예: `python3 -m http.server 8000` 실행 뒤 `http://localhost:8000`
+- 바로 하기: https://seilco31-stack.github.io/faith-heroes-3d/
+- 직접 실행: `index.html`을 웹 서버로 엽니다. 예: `python3 -m http.server 8000` 실행 뒤 `http://localhost:8000`
 - 인터넷 연결이 필요합니다(three.js를 CDN에서 불러옵니다).
 
 | 폴더 | 내용 |
