@@ -1,6 +1,6 @@
 /* ===== 나머지 인물들: 이야기 소품과 장면 대본 읽개 =====
    SAGA.S = { 장면이름: `한 줄에 한 샷` }.  자세한 약속은 env/SAGA.md 를 볼 것 */
-if(CINE&&RW&&VL&&SG) (function(){
+if(CINE&&RW&&VL) (function(){
   var S=CINE.S, K=CINE.K, M=K.M, me=K.me, E=K.E, PI=Math.PI, sin=Math.sin, cos=Math.cos, TH=THREE, D2=PI/180;
   function rnd(i){ var x=sin(i*127.1+11.7)*43758.5453; return x-Math.floor(x); }
   var TM={}; function T(d,m,c,o){ var k=d+m+c; if(TM[k]) return TM[k]; var q={d:d,m:m,color:c}; for(var e in o||{}) q[e]=o[e]; return TM[k]=RW.worldMat(q); }
@@ -162,6 +162,7 @@ if(CINE&&RW&&VL&&SG) (function(){
   };
   var LIVE={donkey:1,horse:1,cow:1,cowthin:1,camel:1,goat:1,hen:1,bird:1,lion:1,sheep:1,snake:1,wolf:1};
   function build(kind){ var g=new TH.Group(); if(!PR[kind]) console.error('소품 없음 '+kind); else PR[kind](g); return g; }
+  RW.prop=build; if(!SG) return;
   SG.PR=PR;
   /* 땅에 놓인 소품: 이야기 진행에 따라 보였다 숨었다 */
   var ST=[]; SGPROP.forEach(function(q){ var A=AREAS[q[0]], e=q[1], v=e.v, g=build(e.k); g.position.set(A.x+v[0],RW.landH&&!A.room?RW.landH(A.x+v[0],A.z+v[1],q[0]):.12,A.z+v[1]); g.scale.setScalar(v[2]||1); g.rotation.y=(v[3]||0)*D2; if(e.k==='rainbow') g.position.y=-2; g.userData.rw=1; scene.add(g); ST.push({g:g,c:e.c,k:e.k,a:q[0]}); });

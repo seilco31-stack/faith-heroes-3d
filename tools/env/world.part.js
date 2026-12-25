@@ -120,7 +120,7 @@ function supportY(p){
   var tmpO=new THREE.Object3D(), tmpC=new THREE.Color();
   /* list: {x,y,z,s,ry,rx,rz,c} — 24m 칸으로 나눠 보이는 곳만 그림 */
   var CELLS=[];
-  function plant(parts,list,o){ o=o||{}; if(RW.keep) list=list.filter(function(q){ return q.own||!RW.keep.some(function(k){ return Math.hypot(q.x-k[0],q.z-k[1])<k[2]; }); }); if(!list.length) return; var cells={}; list.forEach(function(q){ var k=Math.floor(q.x/28)+','+Math.floor(q.z/28); (cells[k]=cells[k]||[]).push(q); });
+  function plant(parts,list,o){ o=o||{}; if(RW.keep&&!o.into) list=list.filter(function(q){ return q.own||!RW.keep.some(function(k){ return Math.hypot(q.x-k[0],q.z-k[1])<k[2]; }); }); if(!list.length) return; var cells={}; list.forEach(function(q){ var k=Math.floor(q.x/28)+','+Math.floor(q.z/28); (cells[k]=cells[k]||[]).push(q); });
     parts.forEach(function(p){ var mat=p.wmat||p.mat;
       if(!p.wmat){ if(o.leaf&&(p.mat.transparent||p.mat.alphaTest>0)) mat=p.wmat=leafMat(p.mat.map,o.leaf,o.wind||0.004,o.glow); else { mat=p.mat; mat.transparent=false; if(o.rough) mat.roughness=o.rough; if(o.color!=null){ mat=mat.clone(); mat.color.setHex(o.color); } else mat.color.setRGB(1,1,1).multiplyScalar(o.gain||1); if(LOW) mat.normalMap=null; } }
       if(!p.geo.boundingSphere) p.geo.computeBoundingSphere(); if(!p.geo.boundingBox) p.geo.computeBoundingBox();
@@ -128,14 +128,14 @@ function supportY(p){
         var im=new THREE.InstancedMesh(g,mat,L.length);
         L.forEach(function(q,i){ var y=q.y!=null?q.y:RW.h(q.x,q.z); tmpO.position.set(q.x-cx,y,q.z-cz); tmpO.rotation.set(q.rx||0,q.ry||0,q.rz||0); var s=q.s||1; tmpO.scale.set(s*(q.sx||1),s*(q.sy||1),s*(q.sz||1)); tmpO.updateMatrix(); im.setMatrixAt(i,tmpO.matrix); sm=Math.max(sm,s*2); ym=Math.max(ym,y); im.setColorAt(i,tmpC.setHex(q.c!=null?q.c:0xffffff)); });
         g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,ym/2,0),20+ym/2+p.geo.boundingSphere.radius*sm); im.position.set(cx,0,cz); im.receiveShadow=o.recv!==false; im.castShadow=!!o.cast&&(!LOW||o.cast>1); if(mat.alphaTest>0&&im.castShadow) im.customDepthMaterial=p.dm||(p.dm=depthMat(mat.map));
-        scene.add(im); CELLS.push({m:im,x:cx,z:cz,far:o.far||400,area:o.area}); } }); }
+        if(o.into) o.into.add(im); else { scene.add(im); CELLS.push({m:im,x:cx,z:cz,far:o.far||400,area:o.area}); } } }); }
   /* 풀·꽃·덤불 그림 카드 (4x2 칸) */
   var cardT=new THREE.Texture(), cardI=new Image(); cardT.encoding=THREE.sRGBEncoding; cardT.anisotropy=4; cardI.onload=function(){ cardT.image=cardI; cardT.needsUpdate=true; }; cardI.src='data:image/webp;base64,'+WA.cards;
   function cardGeo(i,w,h,n){ var g=new THREE.BufferGeometry(), P1=[],U=[],N=[],I=[], u0=(i%4)/4, v0=i<4?0.5:0, top=h; for(var k=0;k<n;k++){ var a=k/n*Math.PI, c=Math.cos(a)*w/2, s=Math.sin(a)*w/2, b=P1.length/3; P1.push(-c,0,-s, c,0,s, c,top,s, -c,top,-s); var vt=h/w; U.push(u0+.004,v0+.004, u0+.246,v0+.004, u0+.246,v0+.5*vt-.004, u0+.004,v0+.5*vt-.004); for(var q=0;q<4;q++) N.push(0,1,0); I.push(b,b+1,b+2,b,b+2,b+3); }
     g.setAttribute('position',new THREE.Float32BufferAttribute(P1,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); g.setIndex(I); return g; }
   var grassM=leafMat(cardT,0xe2d8b8,0.10,0.05), bushM=leafMat(cardT,0xd8dcae,0.012,0.03);
   var CARD=[cardGeo(0,1.0,0.62,LOW?2:3),cardGeo(1,0.8,0.5,2),cardGeo(2,0.8,0.62,2),cardGeo(3,0.62,0.4,2),cardGeo(4,0.6,0.5,2),cardGeo(5,1.5,1.5,3),cardGeo(6,2.0,2.0,3),cardGeo(7,1.8,1.8,3)];
-  function cards(i,list,far,cast,area){ plant([{geo:CARD[i],mat:i<5?grassM:bushM,wmat:i<5?grassM:bushM}],list,{far:far,cast:cast,area:area}); }
+  function cards(i,list,far,cast,area,into){ plant([{geo:CARD[i],mat:i<5?grassM:bushM,wmat:i<5?grassM:bushM}],list,{far:far,cast:cast,area:area,into:into}); }
 
   /* 대추야자 */
   var frondT=canvasTex(512,function(g,s){ g.clearRect(0,0,s,s); g.lineCap='round'; for(var i=0;i<120;i++){ var y=s-8-i*(s-30)/120, L=(0.5-0.36*Math.pow(i/120,3))*s*(0.55+0.45*Math.min(1,i/14)); for(var d=-1;d<=1;d+=2){ var v=88+rs()*50; g.strokeStyle='rgb('+(v*.82|0)+','+(v|0)+','+(v*.52|0)+')'; g.lineWidth=3.2; g.beginPath(); g.moveTo(s/2,y); g.quadraticCurveTo(s/2+d*L*.55,y-14,s/2+d*L*.96,y-44-rs()*18); g.stroke(); } } g.strokeStyle='#a89a62'; g.lineWidth=6; g.beginPath(); g.moveTo(s/2,s); g.lineTo(s/2,14); g.stroke(); });
@@ -168,7 +168,7 @@ function supportY(p){
     if(L.riv){ var v=Math.abs(dz-L.riv[0]+(r>A.r?Math.sin(dx*.03)*6*ss(A.r,A.r+40,Math.abs(dx)):0)); h*=ss(L.riv[1],L.riv[1]+26,v); h-=L.riv[3]*(1-ss(L.riv[2],L.riv[1],v)); }
     if(L.sea){ var u=dx*L.sea[0]+dz*L.sea[1], e=-L.sea[2], c=ss(e,e+L.sea[3],u), isl=id==='redsea'?(ss(29,31.5,u)*(1-ss(43,49,u))*(1-ss(30,40,Math.abs(dx)))):0; c*=1-isl; h=h*(1-c)*(1-isl*1)-1.5*c; if(u>e-14&&c<=0) h*=1-ss(e-14,e,u); }
     return h; }
-  RW={h:V?hAt:landH,LAND:LAND,landH:landH,groundMat:groundMat,fbm:fbm,TREES:null,WR:WR,V:V,plant:plant,model:model,cards:cards,worldMat:worldMat,ss:ss,R:R,rs:rs,tex:tex,TIME:TIME,NOISE:NOISE};
+  RW={h:V?hAt:landH,LAND:LAND,landH:landH,groundMat:groundMat,fbm:fbm,TREES:null,WR:WR,V:V,plant:plant,model:model,cards:cards,worldMat:worldMat,ss:ss,R:R,rs:rs,tex:tex,TIME:TIME,NOISE:NOISE,skyT:skyT,palm:palmParts};
   if(CHAR_ID==='moses') RW.keep=[[500,-23.6,4.2]];   /* 떨기나무 앞은 비워 둔다 */
   /* --- 짓기 도구 (마을과 다른 인물들의 땅이 함께 씀) --- */
     var BT={}; function add(mk,geo,x,y,z,ry,rx,rz,sc){ tmpO.rotation.order='YXZ'; tmpO.position.set(x||0,y||0,z||0); tmpO.rotation.set(rx||0,ry||0,rz||0); if(sc&&sc.length) tmpO.scale.set(sc[0],sc[1],sc[2]); else tmpO.scale.setScalar(sc||1); tmpO.updateMatrix(); addM(mk,geo,tmpO.matrix); tmpO.rotation.order='XYZ'; }

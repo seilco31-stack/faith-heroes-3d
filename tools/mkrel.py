@@ -9,12 +9,13 @@ open('rel/index.html','w').write(s)
 import glob,re
 ON=re.search(r'/\*C2\*/[\s\S]*?saga=/\^\(([a-z0-9|]*)\)',s).group(1).split('|')      # 지금 고를 수 있는 새 인물
 for f in glob.glob('rel/models/[hs]_*.js'): os.remove(f)
-for f in 'models nature people world vill david beast h_joseph h_moses h_joshua h_elijah h_daniel'.split()+['h_'+k for k in ON]+['s_'+k for k in ON]: shutil.copy(f'game/models/{f}.js','rel/models/')
+for f in 'models meta nature people world vill david beast h_joseph h_moses h_joshua h_elijah h_daniel'.split()+['h_'+k for k in ON]+['s_'+k for k in ON]: shutil.copy(f'game/models/{f}.js','rel/models/')
 open('rel/models/CREDITS.txt','w').write('''3D models by Quaternius (https://quaternius.com) - CC0 1.0: sheep, wolf, donkey, trees, rocks
 Ground, stone, wood, cloth, sky, olive tree, rocks, plants, food, pottery, furniture: Poly Haven (https://polyhaven.com) - CC0 1.0, reduced for this game
 David, Joseph, Moses, Joshua, Elijah, Daniel, the other Bible heroes and townspeople: built from MakeHuman / MPFB data (CC0 1.0, makehumancommunity.org) as packed by humanforge (MIT code: github.com/abdulrehman043/humanforge); tunic base from humanforge (MIT, (c) 2026 humanforge contributors); belts, sandals, bag, curls, beards, head covers, cloaks made for this game
 Lion, camel, goat, hen, birds, and the buildings, terrain and water of every land: made for this game
 ''')
+shutil.rmtree('rel/img',ignore_errors=True); shutil.copytree('game/img','rel/img')
 shutil.rmtree('rel/audio',ignore_errors=True); shutil.copytree('game/audio','rel/audio')
 open('rel/audio/CREDITS.txt','w').write("""Voices: recorded for the 2D game (Typecast voices), cut line by line by tools/audio/sync.py
 Sound effects: made for the 2D game from CC0 recordings (github.com/Robj1925/free-sfx-library, and the CC0 clips of github.com/karolpiczak/ESC-50)

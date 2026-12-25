@@ -9,11 +9,14 @@
 | 폴더 | 내용 |
 |---|---|
 | `index.html`, `models/` | 완성된 게임 |
+| `img/` | 카드, 스킨, 미니게임 그림(게임 속 3D로 그린 것) |
 | `audio/` | 성우 목소리(`voice/`)와 효과음(`sfx/`), 목록표 `audio.json` |
 | `tools/audio/` | 2D 게임의 소리를 가져오는 도구(`sync.py`)와 대사 짝 목록(`lines.json`) |
 | `tools/game.index.html` | 개발용 원본 |
 | `tools/env/` | 땅, 주민, 동물, 이야기 장면 코드(`*.part.js`)와 `build.py` |
 | `tools/env/saga/` | 새 인물 이야기 자료(인물마다 파일 하나: 땅, 임무, 장면, 문제) |
+| `tools/env/stage·meta·mini.part.js`, `meta.css` | 로비 무대, 컬렉션·도전과제·스킨·상점, 3D 미니게임 10개 |
+| `tools/meta/` | 카드 자료를 만드는 `gen.py`, 그림을 그리는 `art.js`·`artpage.js`·`post.py`, 화면 확인 `lb.js`, 놀이 시험 `mg.sh`·`bot.js` |
 | `tools/*.py` | 인물 모델 제작 스크립트 |
 | `tools/*.js`, `*.sh` | 자동 플레이와 화면 확인 도구 |
 | `shots/` | 화면 사진 |
