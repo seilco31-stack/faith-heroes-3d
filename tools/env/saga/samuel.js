@@ -83,7 +83,7 @@
   fall:`# at=4,-4 clear=12
 & me 40 0 0; eli .8 -1.4 -20 sit
 @1:32 to:miz,0,6 h17 fx:dust fx:dark,.35 &man*10,0,2,4,180,flee mans>>3,14 cam:-6,2.4,-7,0,1,2,-6,2.8,-6,1,1,6 ~run:0:.9:5 ~shout:0:.6 ~clash:0:.6
-@1:33 -mans +spear,1,1,1 +shoes,-1,1.4,1 +linen,0,.4,1 cam:3,1.4,4,0,.3,.6,3.6,2.2,5,0,.3,.6 ~wind:0:.7:7
+@1:33 -mans +sword=spear,1,1,1 +shoes,-1,1.4,1 +linen,0,.4,1 cam:3,1.4,4,0,.3,.6,3.6,2.2,5,0,.3,.6 ~wind:0:.7:7
 @1:34 fx:none -spear -shoes -linen to:shil,5,-3 h16 &eli,0,-1.2,-10,slump cam:-2.4,1.7,2.6,0,1.1,-1 ~wind:0:.4:7 ~heart:.4:.5
 @1:35 eli@0,-1,0 eli=0 &man3=run,3,8,200,cover run>1.6,1.4 &woman*5,-3,3,1.8,60,cover cam:-3,2,-3.4,.6,1.1,1.6 ~run:0:.7:3 ~murmur:2:.7
 @1:36 -run -womans -eli h19 &me,0,1,0,bow me=pray cam:-2.4,1.7,4,0,1.1,1,-1.8,1.6,3.2,0,1.2,1 ~harp:.2:.6 ~wind:0:.3:7`,

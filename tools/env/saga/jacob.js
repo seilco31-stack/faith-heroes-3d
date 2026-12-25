@@ -47,7 +47,7 @@
 & me 0 0 60; reb 1.1 .6 -120 work
 @1:10 two:reb ~cloth:.5:.8 ~cloth:3:.6
 @1:11 c:me me=slump ~cloth:.3:.7
-@1:12 me=0 reb=give +pot,.55,.35,.5,0,1.0 ~pots:.6:.5
+@1:12 me=0 reb=give +jar=pot,.55,.35,.5,0,1.0 ~pots:.6:.5
 @1:8 -pot me>8,-2 cam:-2,2,3,4,1.1,-1 ~steps:0:.5:4`,
   bless:`# at=8,-8 clear=9
 & isaac 0 -.7 0 sit; me 0 .9 180 kneel

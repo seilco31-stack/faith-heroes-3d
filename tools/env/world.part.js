@@ -81,7 +81,7 @@ function supportY(p){
     SU.k.value=k; SU.rot.value=Math.atan2(SUN_OFF.z,SUN_OFF.x)-0.595;
     if(!inside||(AREAS[where]&&!AREAS[where].room)){ scene.fog.color.lerp(fogCol,k*0.85).lerp(fogDusk,w*0.35); scene.fog.near=V?45:50; scene.fog.far=V?430:340; }
     SU.fogc.value.copy(scene.fog.color); SU.tint.value.setRGB(1,1-0.16*lo-0.2*w,1-0.34*lo-0.35*w);
-    hemi.color.setRGB(0.30+0.40*k,0.38+0.44*k,0.62+0.38*k); hemi.groundColor.setRGB(0.16+0.40*k,0.14+0.33*k,0.12+0.24*k); hemi.intensity=0.40+0.30*k;
+    hemi.color.setRGB(0.30+0.40*k,0.38+0.44*k,0.62+0.38*k); hemi.groundColor.setRGB(0.16+0.40*k,0.14+0.33*k,0.12+0.24*k); hemi.intensity=0.40+0.30*k; if(SG&&AREAS[where]&&AREAS[where].room&&AREAS[where].like==='hall'){ hemi.intensity=1.25; hemi.color.setRGB(1,.9,.74); hemi.groundColor.setRGB(.62,.48,.34); }
     sun.color.setRGB(0.55+0.45*k,0.66+0.28*k-0.16*lo*k,1.0-0.2*k-0.34*lo*k); sun.intensity=0.32+1.42*k;
     var hide=k>0.75; sunDisc.visible=!hide; sunGlow.visible=!hide;
   };
@@ -160,9 +160,9 @@ function supportY(p){
     midian:{am:1.25,rough:1,bump:[[0,-62,34,30]]}, redsea:{am:.9,rough:1,sea:[0,-1,-5.4,14]}, hebron:{am:.75}, estate:{am:.32},
     shittim:{am:.8,riv:[-17,6.2,4.4,.85]}, jericho:{am:1.0,rough:1}, cherith:{am:1.35,rough:1,riv:[-6,2.6,1.5,.42],bump:[[-31,-22,15,9],[29,-26,14,8]]}, carmel:{am:.85,sea:[-1,0,-50,30],bump:[[0,-29,10.5,3.4]]}, babylon:{am:.12}, valley:{am:1}
   };
-  if(SG) Object.keys(SG.A).forEach(function(k){ var q=SG.A[k], L; if(q.room) return; L=LAND[k]={am:q.am!=null?q.am:q.K.am}; if(q.K.rough) L.rough=1; if(q.riv!=null) L.riv=[q.riv,6.2,4.4,.85]; if(q.sea!=null) L.sea=[0,-1,-q.sea,q.wade?q.wade*2.6:14]; if(q.bump) L.bump=q.bump; });
+  if(SG) Object.keys(SG.A).forEach(function(k){ var q=SG.A[k], L; if(q.room) return; L=LAND[k]={am:q.am!=null?q.am:q.K.am}; if(q.K.rough) L.rough=1; if(q.riv!=null) L.riv=[q.riv,6.2,4.4,.85]; if(q.sea!=null) L.sea=[0,-1,-q.sea,q.wade?q.wade*2.6:14]; if(q.bump) L.bump=q.bump; if(q.deep) L.deep=1; });
   function landOf(x,z){ var b=null,bd=170; for(var id in LAND){ var A=AREAS[id]; if(!A) continue; var d=Math.hypot(x-A.x,z-A.z); if(d<bd){ bd=d; b=id; } } return b; }
-  function landH(x,z,id){ id=id||landOf(x,z); if(!id) return 0; var A=AREAS[id], L=LAND[id], dx=x-A.x, dz=z-A.z, r=Math.hypot(dx,dz), h=0, i;
+  function landH(x,z,id){ id=id||landOf(x,z); if(!id) return 0; var A=AREAS[id], L=LAND[id], dx=x-A.x, dz=z-A.z, r=Math.hypot(dx,dz), h=0, i; if(L.deep) return -7*ss(A.r-6,A.r+10,r);
     if(r>A.r+2){ h=L.am*(ss(A.r+2,A.r+40,r)*(1.2+11*fbm(x/38,z/38))+ss(A.r+34,A.r+120,r)*(4+42*Math.pow(fbm(x/74+7,z/74),1.5))); if(L.rough){ var t=h/2.4, f=t-Math.floor(t); h+=((Math.floor(t)+ss(.45,.9,f))*2.4-h)*.6*ss(A.r+4,A.r+14,r); h+=ss(A.r+6,A.r+20,r)*(fbm(x/5,z/5)-.5)*2.2; } }
     if(L.bump) for(i=0;i<L.bump.length;i++){ var b=L.bump[i], q=Math.hypot(dx-b[0],dz-b[1]); if(q<b[2]){ var k=1-ss(0,b[2],q); h+=b[3]*k*(1+.35*(fbm(x/4,z/4)-.5)); } }
     if(L.riv){ var v=Math.abs(dz-L.riv[0]+(r>A.r?Math.sin(dx*.03)*6*ss(A.r,A.r+40,Math.abs(dx)):0)); h*=ss(L.riv[1],L.riv[1]+26,v); h-=L.riv[3]*(1-ss(L.riv[2],L.riv[1],v)); }
