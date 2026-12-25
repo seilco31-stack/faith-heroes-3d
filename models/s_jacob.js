@@ -53,7 +53,7 @@ window.SAGA={
 @1:14 quiet c:me
 @1:17 me@0,.2,180 me=kneel cam:-2.2,1.4,1.4,0,.9,-.2 ~harp:.4:.4
 @1:18 isaac=raise cam:0,1.1,3.4,0,1.0,-.4,0,1.1,2.9,0,1.1,-.6 fx:glow,0,3,-1,6,.35
-@1:20 -glow me=0 me>-14,2 esau@10,9,-140 &esau,10,9,-140 esau>1.2,1.4 cam:4,2.4,6,0,1.1,0 ~steps:0:.5:7
+@1:20 -glow me=0 me>-14,2 &esau,10,9,-140 esau>1.2,1.4 cam:4,2.4,6,0,1.1,0 ~steps:0:.5:7
 @1:22 esau=give two:esau
 @1:23
 @1:24 esau=cover quiet c:esau

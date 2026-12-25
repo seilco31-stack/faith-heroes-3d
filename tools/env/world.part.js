@@ -1,6 +1,6 @@
 /* ---------- 실사 환경: 사진 재질, 하늘, 지형, 집, 식생 (Poly Haven, CC0) ---------- */
 var RW=null;
-function groundY(x,z){ var pt=CINE?CINE.pitY(x,z):null; if(pt!=null) return pt; return !RW?0:!inside?RW.h(x,z):RW.lands&&AREAS[where]&&!AREAS[where].room?RW.landH(x,z,where):0; }
+function groundY(x,z){ var pt=CINE?CINE.pitY(x,z):null; if(pt!=null) return pt; pt=!RW?0:!inside?RW.h(x,z):RW.lands&&AREAS[where]&&!AREAS[where].room?RW.landH(x,z,where):0; return CINE&&CINE.floor!=null?Math.max(CINE.floor,pt):pt; }
 function supportY(p){
   var y=groundY(p.x,p.z), feet=(p.b||0)+p.y+0.45; if(y<-3) return y;
   for(var i=0;i<boxes.length;i++){ var b=boxes[i], t=b.top!=null?b.top:b.h; if(t<=feet&&t>y&&p.x>b.x0-0.12&&p.x<b.x1+0.12&&p.z>b.z0-0.12&&p.z<b.z1+0.12) y=t; }

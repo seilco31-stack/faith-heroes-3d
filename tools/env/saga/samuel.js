@@ -77,8 +77,8 @@
 @1:26 fx:glow,0,6,-4,12,.01 me=0 me=point mans=0 cam:4,2.2,-4.4,0,1.1,2 ~harp:.2:.4 ~murmur:.4:.4
 @1:27 to:miz,0,6 fx:dark,.35 fx:dust &man*8,0,2,3,0,slump &guard*6,1,-9,4,0 cam:-6,2.6,8,0,1,0,-5,2.4,9,0,1,0 ~clash:0:.8 ~shout:.4:.7
 @1:28 -guards &elder,0,-.6,20,point cam:1.6,1.6,2.0,0,1.3,-.6
-@1:29 -elder -mans fx:none to:miz,0,8 &man*4=lev,0,0,0,90 +arkbox=ak,0,0,1,90,.75 &pri1=h1,-1.6,-2.4,90 &pri2=h2,-1.6,2.4,90 levs>5,0 ak>5,0,.75/3 h1>4,-2.4 h2>4,2.4 cam:4,2.2,8,1,1.1,0,6,2.4,8,3.4,1.1,0 ~steps:0:.6:8
-@1:30 -h1 -h2 -levs ak@0,0,.3,90 &man*14,0,4.6,4.2,180,raise shake cam:-5,2.6,9,0,1.2,1,-4.4,2.4,8,0,1.2,1 ~shout:0:1 ~quake:.6:.7
+@1:29 -elder -mans fx:none to:miz,0,8 &man*4=lev,0,0,0,90 +arkbox=ak,0,0,1,90,.75 &pri1=h1,-1.6,-2.4,90 &pri2=h2,-1.6,2.4,90 lev>5,0 ak>5,0,.75/3 h1>4,-2.4 h2>4,2.4 cam:4,2.2,8,1,1.1,0,6,2.4,8,3.4,1.1,0 ~steps:0:.6:8
+@1:30 -h1 -h2 -lev ak@0,0,.3,90 &man*14,0,4.6,4.2,180,raise shake cam:-5,2.6,9,0,1.2,1,-4.4,2.4,8,0,1.2,1 ~shout:0:1 ~quake:.6:.7
 @1:31 mans=bow cam:3,2,-3.6,0,1,2 ~wind:0:.6:7`,
   fall:`# at=4,-4 clear=12
 & me 40 0 0; eli .8 -1.4 -20 sit

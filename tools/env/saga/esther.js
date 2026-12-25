@@ -60,9 +60,9 @@
 @1:19 -womans -heg to:thr,0,-3 h12 &me,0,5,180 me>0,-1.4 &kahas,0,-5.4,0,sit kahas@0,-5.7,0,.55 &pers*5=pa,-4,1,1.4,90 &pers*5=pb,4,1,1.4,-90 cam:-2.6,2.4,7.6,0,1.4,0,-2,2,5,0,1.4,-3 ~steps:0:.5:5 ~harp:.4:.4:8
 @1:20 kahas=0 kahas@0,-3.4,0,0 cam:.9,1.6,-.4,0,1.5,-3.4,.7,1.55,-.9,0,1.55,-3.4
 @1:21 me@0,-1.4,180,0 +crown=k1,0,-1.95,1.2,0,1.42 kahas@0,-2.7,0,0 kahas=give me=0 cam:-2.2,1.8,.6,0,1.4,-2,-1.8,1.7,.2,0,1.45,-2 fx:glow,0,5,-2,8,.5 ~trumpets:.6:.8 ~harp:.4:.6:8
-@1:22 -k1 -glow kahas=0 kahas@-.6,-3.4,0,0 me@.6,-3.4,0,0 me=0 pas=cheer pbs=cheer +banquet=b1,-3,1,.8,90 +banquet=b2,3,1,.8,90 cam:0,2.6,6.6,0,1.3,-2,0,2.2,5,0,1.4,-3 ~cheer:.2:.8 ~trumpets:.4:.6 ~tamb:.8:.6
+@1:22 -k1 -glow kahas=0 kahas@-.6,-3.4,0,0 me@.6,-3.4,0,0 me=0 pa=cheer pb=cheer +banquet=b1,-3,1,.8,90 +banquet=b2,3,1,.8,90 cam:0,2.6,6.6,0,1.3,-2,0,2.2,5,0,1.4,-3 ~cheer:.2:.8 ~trumpets:.4:.6 ~tamb:.8:.6
 @1:23 me=look c:me ~harp:0:.5:8
-@1:24 -me -kahas -pas -pbs to:sus,3,-6 h17 &mor,0,0,20,sitg cam:-2.6,1.7,3.8,0,.8,0,-2.2,1.6,3.2,0,.9,0 ~wind:0:.4:6 ~birds:0:.3`,
+@1:24 -me -kahas -pa -pb to:sus,3,-6 h17 &mor,0,0,20,sitg cam:-2.6,1.7,3.8,0,.8,0,-2.2,1.6,3.2,0,.9,0 ~wind:0:.4:6 ~birds:0:.3`,
   record:`# area=thr at=0,-3 clear=11 h=12
 & kahas 0 -5.4 0 sit; ser 1.5 -2 -150 work; guard2 -2 -.6 180; guard3 2.6 -.6 180; man2=b1 -.6 0 180 bound; man4=b2 .5 0 180 bound
 : scroll=sc 1.3 -2.4 1 20 1.05

@@ -87,7 +87,7 @@ window.SAGA={
 & me -4 1 90 work
 : wolf=f1 -2 0 .55 90; wolf=f2 -2 1.4 .55 90; wolf=f3 -2.4 2.8 .55 90; torch=t1 -3 .7 .8; sheaves=q1 4 -2 1; sheaves=q2 6 1 1; sheaves=q3 5 4 1
 @2:6 f1>>6,-3 f2>>7,1 f3>>6,5 -t1 +bigfire=b1,4,-2,.8 +bigfire=b2,6.4,1,.9 +fire=b3,5,4,1.4 fx:smoke,5,0,1 fx:sparks,5,1,6 cam:-7,2.6,7,2,1,1,-6,3.2,9,3,1,1 ~run:0:.6 ~ignite:.8:.9 ~bigfire:1.2:.9:9
-@2:7 &man*7,-1,6,2,90,point c:man1 cam:-4,2,9,0,1.1,5 ~shout:0:.7 ~bigfire:0:.7:7
+@2:7 &man*7,-1,6,2,90,point cam:-4,2,9,0,1.1,5 ~shout:0:.7 ~bigfire:0:.7:7
 @2:8 -mans &guard*8,-2,6,2,200 me=0 me@-4,1,0 me=point guards>>8,14 cam:-7,2.2,-2,-2,1.1,4 ~clash:.2:.6 ~run:.4:.7
 @2:9 to:lehi,-13,-6 h12 &me,-1,.6,60,sitg cam:3.6,1.8,4.4,-.6,.8,0 ~wind:0:.6:4`,
   bound:`# at=-6,-2 clear=16
@@ -111,7 +111,7 @@ window.SAGA={
 & me 60 0 0; guard*8 0 1.6 2.4 0
 : torch=t1 -3 3 1; torch=t2 3 3 1
 @3:0 cam:-6,3.4,-5,0,1.4,2,-5,3,-4.4,0,1.4,2 ~crickets:0:.4:8 ~murmur:0:.4:8
-@3:1 c:guard1 cam:2.4,1.6,4.6,0,1.3,1.4`,
+@3:1 cam:2.4,1.6,4.6,0,1.3,1.4`,
   gates:`# at=0,8 clear=14 h=23
 & me 0 2.4 180
 : gates=gt 0 0 1; torch=t1 -3.4 3 1; torch=t2 3.4 3 1

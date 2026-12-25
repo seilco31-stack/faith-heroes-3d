@@ -91,7 +91,7 @@ window.SAGA={
 : yoke 1.6 -.6 1
 @2:4 me=look fx:glow,0,6,-2,12,.6 cam:1.6,1.1,2.8,0,1.5,0,1.3,1,2.4,0,1.6,0 ~holy:0:.6:4 ~gale:.6:.4
 @2:5 me=raise c:me ~shout:.2:.6
-@2:6 to:gil,0,8 me=0 me=point &man*16,0,4.6,4.6,180,raise &guard*8,0,10,4,180 cam:-4,3,-4,0,1,4,-4,3.6,-5.4,0,1,5 ~march:0:.8:7 ~shofar:.4:.8`,
+@2:6 to:gil,0,8 &me,0,0,0,point &man*16,0,4.6,4.6,180,raise &guard*8,0,10,4,180 cam:-4,3,-4,0,1,4,-4,3.6,-5.4,0,1,5 ~march:0:.8:7 ~shofar:.4:.8`,
   jabesh:`# at=0,10 clear=13
 & me 0 0 180; man*8 0 2.6 3 180
 @2:8 -me -mans to:zuph,0,0 &man*5,0,2,2,20,cheer &woman*4,-2.6,1.4,1.4,40,clap &mess,1.2,4,200 cam:-3.4,2.2,6.4,0,1,2 ~cheer:.2:.8
