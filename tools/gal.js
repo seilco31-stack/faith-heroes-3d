@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('http://localhost:8123/gal.html');
+const [,,out,keys,W,H,c]=process.argv;const u=await p.evaluate(a=>go(...a),[keys.split(','),+W,+H,+c]);fs.writeFileSync(out,Buffer.from(u.split(',')[1],'base64'));await b.close()})()

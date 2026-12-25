@@ -160,6 +160,7 @@ function supportY(p){
     midian:{am:1.25,rough:1,bump:[[0,-62,34,30]]}, redsea:{am:.9,rough:1,sea:[0,-1,-5.4,14]}, hebron:{am:.75}, estate:{am:.32},
     shittim:{am:.8,riv:[-17,6.2,4.4,.85]}, jericho:{am:1.0,rough:1}, cherith:{am:1.35,rough:1,riv:[-6,2.6,1.5,.42],bump:[[-31,-22,15,9],[29,-26,14,8]]}, carmel:{am:.85,sea:[-1,0,-50,30],bump:[[0,-29,10.5,3.4]]}, babylon:{am:.12}, valley:{am:1}
   };
+  if(SG) Object.keys(SG.A).forEach(function(k){ var q=SG.A[k], L; if(q.room) return; L=LAND[k]={am:q.am!=null?q.am:q.K.am}; if(q.K.rough) L.rough=1; if(q.riv!=null) L.riv=[q.riv,6.2,4.4,.85]; if(q.sea!=null) L.sea=[0,-1,-q.sea,q.wade?q.wade*2.6:14]; if(q.bump) L.bump=q.bump; });
   function landOf(x,z){ var b=null,bd=170; for(var id in LAND){ var A=AREAS[id]; if(!A) continue; var d=Math.hypot(x-A.x,z-A.z); if(d<bd){ bd=d; b=id; } } return b; }
   function landH(x,z,id){ id=id||landOf(x,z); if(!id) return 0; var A=AREAS[id], L=LAND[id], dx=x-A.x, dz=z-A.z, r=Math.hypot(dx,dz), h=0, i;
     if(r>A.r+2){ h=L.am*(ss(A.r+2,A.r+40,r)*(1.2+11*fbm(x/38,z/38))+ss(A.r+34,A.r+120,r)*(4+42*Math.pow(fbm(x/74+7,z/74),1.5))); if(L.rough){ var t=h/2.4, f=t-Math.floor(t); h+=((Math.floor(t)+ss(.45,.9,f))*2.4-h)*.6*ss(A.r+4,A.r+14,r); h+=ss(A.r+6,A.r+20,r)*(fbm(x/5,z/5)-.5)*2.2; } }

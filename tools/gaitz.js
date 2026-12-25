@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));const [,,out,sp,hold,js]=process.argv;await p.goto('http://localhost:8123/gaitz.html?p='+(js||'game/models/people.js'));
+const u=await p.evaluate(a=>go(...a),[+sp,hold==='0'?'':hold,1600,1100]);fs.writeFileSync(out,Buffer.from(u.split(',')[1],'base64'));await b.close()})()

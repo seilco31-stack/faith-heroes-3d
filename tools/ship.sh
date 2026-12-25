@@ -1,0 +1,12 @@
+#!/bin/bash
+# ship.sh "메시지": 완성본을 3D 저장소(main)와 공유 폴더에 저장한다
+set -e; cd ~/g3d; (cd env && python3 build.py); python3 mkrel.py
+R=~/repo3d; cd $R; git fetch -q; git checkout -q -B main origin/main 2>/dev/null || { git stash -q; git checkout -q -B main origin/main; }
+python3 ~/g3d/mirror.py ~/g3d/rel/models models; python3 ~/g3d/mirror.py ~/g3d/rel/audio audio source.txt; cp ~/g3d/rel/index.html .
+cp ~/g3d/game/index.html tools/game.index.html; cp ~/g3d/*.sh ~/g3d/*.js ~/g3d/mkrel.py ~/g3d/sheet.py tools/ 2>/dev/null || true; cp ~/g3d/mk/*.py tools/
+cp ~/g3d/env/*.py ~/g3d/env/*.js tools/env/; [ -f ~/g3d/env/SAGA.md ] && cp ~/g3d/env/SAGA.md tools/env/; python3 ~/g3d/mirror.py ~/g3d/env/saga tools/env/saga
+cp ~/g3d/audio/*.py ~/g3d/audio/*.json tools/audio/; (cd ~/site2d && git rev-parse HEAD) > audio/source.txt
+cp ~/g3d/README3d.md README.md; git add -A; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "$1
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JkVHTkG7tzXZckgfrZFirm"; git show --stat --format=%h | tail -1; git push -q origin HEAD:main; git log -1 --format='%h %s'

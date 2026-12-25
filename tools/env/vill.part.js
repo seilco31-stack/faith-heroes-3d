@@ -7,7 +7,7 @@ var VL=null;
   function hash(s){ var h=7; for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return Math.abs(h); }
   var EARTH=new THREE.Color(0xa08a68).convertSRGBToLinear();
   function lin(c,k){ var a=new THREE.Color(c).convertSRGBToLinear(), g=a.r*.3+a.g*.59+a.b*.11; a.lerp(new THREE.Color(g,g*.96,g*.88),.30).lerp(EARTH,.10); return a.multiplyScalar(k||1); }
-  VL={kindOf:function(o,f){
+  VL={kindOf:function(o,f){ if(o.vk) return o.vk;
     var n=o.name||'', hr=o.hair==null?0x3a2a1a:o.hair, light=lum(hr)>.5, kid=f.g.scale.x<.8||(o.scale&&o.scale<.8);
     if(kid) return 'boy';
     if(!o.beard&&(/한나|미리암|드보라|나오미|아주머니|할머니|여인|어머니|누이|하녀|과부|십보라|아내|공주|라합|처녀/.test(n)||(!n&&o.cover!=null))) return light||/할머니/.test(n)?'womB':'womA';
@@ -41,17 +41,18 @@ var VL=null;
     m.customProgramCacheKey=function(){ return 'wv'+kind; }; return m; }
   VL.weave=weave;
   var HERO={ joseph:{linen:[0xf0e0bc,1,0x9c3b26],mantle:[0xffffff,4,0xffffff],sash:0x8a3b24}, moses:{linen:[0xb89a70,1,0x6b3a2a],mantle:[0x7a3f2c,2,0x2c1a14,0xb58a4a],sash:0x3a2618}, joshua:{linen:[0xb8763a,1,0x6a2016],mantle:[0x8f2018,1,0xc99a3a],armor:[0x8a6a3a,5,0x8a6230,0x5a3a1c],sash:0x3a2214}, elijah:{linen:[0x8f7a5c,1,0x4a3826],mantle:[0x6a5038,6,0x3a2a1a],sash:0x2a1a10}, daniel:{linen:[0x2f5688,7,0xd6a53a,0xd6a53a],mantle:[0x6a2f4a,7,0xd6a53a,0xd6a53a],sash:0xc9973c} };
+  if(SG&&SG.cl) HERO[CHAR_ID]=SG.cl;
   var IDLE=4, POT=null; function carryM(k){ if(!POT&&RW) RW.model('vase',function(p){ POT=p; }); var g=new THREE.Group(); if(k==='jar'){ if(!POT) return null; POT.forEach(function(p){ var a=p.mat.clone(); a.color.setHex(0xb87448); g.add(new THREE.Mesh(p.geo,a)); }); g.scale.setScalar(1.05); } else { var m=RW.worldMat({d:'bark',m:.5,color:0xd9b98a}); mesh(new THREE.CylinderGeometry(.20,.15,.17,16,1,true),m,0,.085,0,g); mesh(new THREE.CylinderGeometry(.15,.15,.02,14),m,0,.01,0,g); m.side=THREE.DoubleSide; for(var i=0;i<9;i++) mesh(new THREE.SphereGeometry(.052,8,6),lam([0xa8432f,0xc99a4a,0x6a7a3a][i%3]),Math.cos(i*2.4)*.10*(i%3?1:.4),.16+(i%2)*.03,Math.sin(i*2.4)*.10*(i%3?1:.4),g); } g.traverse(function(o){ if(o.isMesh) o.castShadow=true; }); return g; }
   function lowOf(e){ var g=e.geometry; if(!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.min.y; }
   function build(f){
     var o=f.o, k=VL.kindOf(o,f), HR=f===player&&src.hero?HERO[CHAR_ID]:null, S=HR?src.hero:src[k]; if(!S) return false;
-    var m=THREE.SkeletonUtils.clone(S), M={}, h=hash((o.name||'')+(o.tunic||0)), fem=/wom/.test(k), cov=o.cover!=null?o.cover:(fem?0xd8c8a8:null), shade=.86+(h%29)/100;
+    var m=THREE.SkeletonUtils.clone(S), M={}, h=hash((o.name||'')+(o.tunic||0)), fem=/wom/.test(k), cov=o.nc?null:o.cover!=null?o.cover:(fem?0xd8c8a8:null), shade=.86+(h%29)/100;
     m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name, a=M[n]; if(!a){ a=M[n]=e.material.clone();
         if(n==='linen') a.color.copy(lin(o.tunic,1.25)); else if(n==='sash') a.color.copy(lin(o.sash||0x6b4a2a,1.1)); else if(n==='mantle') a.color.copy(lin(o.mantle||0x5a4636,1.25)); else if(n==='cover') a.color.copy(lin(cov||0xffffff,1.05));
         else if(n==='skin') a.color.setRGB(shade*1.12,shade*1.10,shade*1.08); else if(!HR&&/hair|beard/.test(n)&&k!=='old'&&k!=='womB') a.color.setScalar(1.1+(h%7)*.16);
         if(HR){ if(n==='skin') a.color.setScalar(1.06); var q=HR[n]; if(q&&q.length){ a.color.copy(lin(q[0],n==='linen'?1.2:1.15)); if(q[0]!==0xffffff) weave(a,q[1],q[2],q[3],lowOf(e)); else { a.color.setRGB(1,1,1); weave(a,q[1],q[2],q[3],lowOf(e)); } } else if(q) a.color.copy(lin(q,1.1)); }
-        else if(n==='linen'||n==='mantle'||n==='cover'){ var pk=(h>>(n==='linen'?2:n==='mantle'?5:8))%9, kd=n==='linen'?[1,0,1,2,0,8,1,3,0][pk]:n==='mantle'?[2,1,2,6,3,1,2,8,1][pk]:[2,0,1,0,8,0,0,2,0][pk]; if(kd) weave(a,kd,[0x6a2a1e,0x2a3f5a,0x4a3a22,0xd8c49a,0x5a3f5a,0x8a6a34][(h>>4)%6],[0xc99a4a,0xe0d0a8,0x9a3a24][(h>>7)%3],lowOf(e)); } }
-      e.material=a; if(HR){ e.userData.on=true; if(/eye|brow/.test(n)) e.castShadow=false; return; }
+        else if(n==='linen'||n==='mantle'||n==='cover'){ var pk=(h>>(n==='linen'?2:n==='mantle'?5:8))%9, kd=n==='linen'?[1,0,1,2,0,8,1,3,0][pk]:n==='mantle'?[2,1,2,6,3,1,2,8,1][pk]:[2,0,1,0,8,0,0,2,0][pk]; if(o.wv!=null) kd=n==='linen'?o.wv:0; if(kd) weave(a,kd,[0x6a2a1e,0x2a3f5a,0x4a3a22,0xd8c49a,0x5a3f5a,0x8a6a34][(h>>4)%6],[0xc99a4a,0xe0d0a8,0x9a3a24][(h>>7)%3],lowOf(e)); } }
+      e.material=a; if(HR){ if(n==='hair'&&HR.cover) e.visible=false; e.userData.on=e.visible; if(/eye|brow/.test(n)) e.castShadow=false; return; }
       if(n==='cover') e.visible=cov!=null; else if(n==='cord') e.visible=cov!=null&&!fem; else if(n==='hair') e.visible=cov==null; else if(n==='beard') e.visible=!!o.beard; else if(n==='mantle') e.visible=o.mantle!=null;
       e.userData.on=e.visible; if(/eye|brow/.test(n)) e.castShadow=false; });
     var W=makeWalker(m); f.base.forEach(function(c){ c.visible=false; }); f.g.add(m);
@@ -68,6 +69,7 @@ var VL=null;
     else if(a==='clap'){ W.rot('RightArm',-.75,0,.62); W.rot('LeftArm',-.75,0,-.62); W.rot('RightForeArm',-.75,.55+S(t*11)*.18,0); W.rot('LeftForeArm',-.75,-.55-S(t*11)*.18,0); }
     else if(a==='dance'){ y=Math.abs(S(t*4))*.06; W.rot('Hips',0,S(t*2)*.5,0); W.rot('RightArm',-.6,0,-.9+S(t*4)*.3); W.rot('LeftArm',-.6,0,.9+S(t*4)*.3); W.rot('LeftUpLeg',-.35*Math.max(0,S(t*4))); W.rot('LeftLeg',.6*Math.max(0,S(t*4))); W.rot('RightUpLeg',-.35*Math.max(0,-S(t*4))); W.rot('RightLeg',.6*Math.max(0,-S(t*4))); }
     else if(a==='flee'){ W.rot('RightArm',-1.6,0,.1); W.rot('LeftArm',-1.6,0,-.1); }
+    else if(a==='gaze'){ W.rot('Neck',-.16+S(t*.6)*.02); W.rot('Head',-.24+S(t*.5)*.03,S(t*.31)*.10); }
     else if(a==='lie'){ y=.12; }
     else if(a==='kneel'||a==='bow'){ var bw=a==='bow'?1:0; y=-.43; W.rot('LeftUpLeg',-.12-.75*bw); W.rot('RightUpLeg',-.12-.75*bw); W.rot('LeftLeg',1.62+.35*bw); W.rot('RightLeg',1.62+.35*bw); W.rot('LeftFoot',.9); W.rot('RightFoot',.9); if(bw){ y=-.62; W.rot('Spine',.80); W.rot('Spine1',.56); W.rot('LeftArm',-1.62,0,-.16); W.rot('RightArm',-1.62,0,.16); W.rot('LeftForeArm',-.30); W.rot('RightForeArm',-.30); W.rot('Neck',.1); W.rot('Head',.12); } else { W.rot('LeftArm',-.42,0,-.72); W.rot('RightArm',-.42,0,.72); W.rot('LeftForeArm',-1.15,-1.02); W.rot('RightForeArm',-1.15,1.02); W.rot('Head',.28+S(t*.8)*.04); W.rot('Neck',.12); } }
     else if(a==='grab'){ W.rot('RightArm',-1.02+S(t*5)*.05,0,.42); W.rot('LeftArm',-1.02+S(t*5+1)*.05,0,-.42); W.rot('RightForeArm',-.42,.25); W.rot('LeftForeArm',-.42,-.25); W.rot('Spine',.12); }
@@ -114,7 +116,7 @@ var VL=null;
       if(sw){ W.rot('Spine1',.10,sw.type==='melee'?.30*Math.sin(f.armR.rotation.y):0); if(sw.type==='melee'){ W.rot('LeftUpLeg',-.42,0,-.06); W.rot('LeftLeg',.42); W.rot('RightUpLeg',.26,0,.08); W.rot('RightLeg',.22); } }
       if(!r.hold){ r.hg=new THREE.Group(); f.g.add(r.hg); for(var wk in WMESH) r.hg.add(WMESH[wk]); r.hold=makeHold(W,f.g); }
       if(lyreT>0){ W.rot('RightArm',f.armR.rotation.x*1.1,-f.armR.rotation.y,.5); W.rot('RightForeArm',-.35); W.rot('LeftArm',-.6,0,-.5); W.rot('LeftForeArm',-1.0); }
-      else { var wm=WMESH[equip.weapon]; W.raise=Math.max(0,Math.min(1,(W.raise||0)+(a==='raise'?1:-1)*dt*1.8)); r.hg.visible=(!a||a==='talk'||a==='raise')&&!(CINE&&(CINE.pit()||(f===player&&CINE.bare()))); if(wm&&wm.visible&&r.hg.visible) r.hold(equip.weapon,wm,r.ph,r.sp,dt,sw,f.armR.rotation.x,f.armR.rotation.y); } }
+      else { var wm=WMESH[equip.weapon]; W.raise=Math.max(0,Math.min(1,(W.raise||0)+(a==='raise'?1:-1)*dt*1.8)); r.hg.visible=(!a||a==='talk'||a==='raise')&&!(SG&&SG.nostaff&&!inCombat&&!sw)&&!(CINE&&(CINE.pit()||(f===player&&CINE.bare()))); if(wm&&wm.visible&&r.hg.visible) r.hold(equip.weapon,wm,r.ph,r.sp,dt,sw,f.armR.rotation.x,f.armR.rotation.y); } }
     else if(f.arms){ W.rot('RightArm',f.armR.rotation.x*1.1-.2,0,.45); W.rot('RightForeArm',-.35); W.rot('LeftArm',-.35,0,-.5); W.rot('LeftForeArm',-.8); }
     if(f.staffM&&!f.arms){ if(!r.hold){ f.g.add(f.staffM); r.hold=makeHold(W,f.g); } f.staffM.visible=(!a||a==='talk')&&!(f.carryM&&f.carryM.visible); if(f.staffM.visible) r.hold('staff',f.staffM,r.ph,Math.min(1,r.sp),dt); }
     if(f.arms===1||(f.arms===2&&lyreT>0)){ r.m.updateMatrixWorld(true); [['RightHandMiddle1',f.armR],['LeftHandMiddle1',f.armL]].forEach(function(e,i){ W.B[e[0]].getWorldPosition(v); f.g.worldToLocal(v); q.set(0,-.55,0).applyEuler(e[1].rotation); e[1].position.set(v.x-q.x,v.y-q.y,v.z-q.z-.04); }); }
@@ -145,7 +147,7 @@ var VL=null;
     var SAY={ hebron:['야곱 어른 댁 양 떼가 또 늘었다더군요.','저 언덕 너머 세겜까지 풀이 좋답니다.','채색옷을 입은 아이가 지나가면 다들 돌아본답니다.'], estate:['보디발 어른 댁은 이 근방에서 제일 큰 집이지요.','강가 밭에서 막 돌아오는 길이에요.','오늘은 시장에 무화과가 많이 나왔어요.'], midian:['우물가엔 목자들이 늘 북적이지요.','저 산은 하나님의 산이라고들 부릅니다.','이 광야에서는 물 있는 곳을 아는 게 재산이에요.'], redsea:['짐은 다 꾸렸는데, 어디로 가야 할지…','아이들이 밤새 구름 기둥을 바라봤어요.','발이 부르트도록 걸었지만 이제 종이 아니에요.'], shittim:['내일은 요단을 건넌다고 하네요.','사흘 먹을 양식을 준비하라는 명이 내려왔어요.','강물이 언덕까지 넘쳤던데, 어떻게 건널까요.'], jericho:['오늘도 말없이 성을 한 바퀴 돌았습니다.','성벽이 저렇게 높은데 나팔을 불라니요.','길갈에서 지고 온 돌을 보면 마음이 든든해져요.'], cherith:['비가 안 온 지 벌써 오래됐어요.','시냇물도 날마다 줄어드네요.','까마귀가 자꾸 저쪽으로 날아가더군요.'], carmel:['바알 선지자가 사백오십 명이나 모였답니다.','오늘 누가 참 하나님인지 알게 되겠지요.','삼 년 만에 비가 올까요?'], babylon:['저 푸른 성문은 언제 봐도 눈이 부시지요.','먼 나라에서 온 상인들이 늘었어요.','왕궁에 유다에서 온 지혜로운 이가 있다더군요.'] };
     var NM=[['나그네',0],['물 긷는 여인',1],['짐 진 일꾼',0],['장 보러 온 여인',1],['심부름하는 아이',2]], TN=[0x7a8fa6,0xa6694a,0x6f7f55,0xb89a5a,0x8b6f8f,0xc9b99a,0x9a8a6a], CV=[0xe6dcc6,0x5c3a2a,0x9a3d2f,0x54657a];
     function good(x,z,id){ return RW.landH(x,z,id)>-.25; }
-    Object.keys(AREAS).forEach(function(id){ var A=AREAS[id], S2=SAY[id]; if(A.room||!S2) return; var PT=(A.paths||[]).filter(function(p){ return good(A.x+p[0],A.z+p[1],id)||good(A.x+p[2],A.z+p[3],id); }); if(!PT.length) return;
+    Object.keys(AREAS).forEach(function(id){ var A=AREAS[id], S2=SAY[id]||(A.saga&&A.saga.say); if(A.room||!S2) return; var PT=(A.paths||[]).filter(function(p){ return good(A.x+p[0],A.z+p[1],id)||good(A.x+p[2],A.z+p[3],id); }); if(!PT.length) return;
       for(var i=0;i<N;i++){ var nm=NM[i], pi=Math.floor(wr()*PT.length), t=Q(.15,.85), p=PT[pi], o={name:nm[0],lines:[S2[i%3],S2[(i+1)%3]],fixed:true,tunic:TN[Math.floor(wr()*7)],sash:0x5a3a22,hair:0x2a1c12,x:A.x+p[0]+(p[2]-p[0])*t,z:A.z+p[1]+(p[3]-p[1])*t}; if(!good(o.x,o.z,id)) continue;
         if(nm[1]===1){ o.cover=CV[Math.floor(wr()*4)]; if(i===1) o.carry='jar'; } else if(nm[1]===2){ o.scale=.7; } else { o.beard=true; if(i===2) o.carry='basket'; else o.staff=true; if(wr()<.6) o.cover=CV[Math.floor(wr()*4)]; }
         var r=addNpc(o); W2.push({r:r,A:A,id:id,PT:PT,p:pi,way:[],wait:Q(0,3),v:nm[1]===2?1.5:Q(1.05,1.35),side:Q(.5,1.1)*(wr()<.5?-1:1),stuck:0}); } });

@@ -19,7 +19,8 @@ with tempfile.TemporaryDirectory() as T:
         a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','1','-ar','24000','-'],capture_output=True).stdout,np.float32).astype(float)
         p=parselmouth.Sound(a,24000).to_pitch(.01,80,400).selected_array['frequency']; voiced=np.abs(a)>.01; n=len(re.findall('[가-힣]',e['text']))
         q=e['text'].count(',')+len(re.findall(r'[.!?] ',e['text'])); R.append((e,float(np.median(p[p>0])),n/(len(a)/24000-.35*q)))
-m=st.median(r[1] for r in R); v=st.median(r[2] for r in R); print('해설 %d줄, 가운데 높이 %.0fHz, 빠르기 %.1f자/초'%(len(R),m,v))
+m,v=156.0,5.3      # 기준은 고정(인물이 늘어도 예전 줄의 소리가 바뀌지 않게). 지금 값은 아래에 찍는다
+print('가운데 %.0fHz %.2f자/초'%(st.median(r[1] for r in R),st.median(r[2] for r in R))); print('해설 %d줄, 가운데 높이 %.0fHz, 빠르기 %.1f자/초'%(len(R),m,v))
 for e,f,s in R:
     d=12*math.log2(m/f)*.75; d=max(-2,min(2,d)); t=max(.92,min(1.09,(v/s)**.6)); e['adj']=[round(2**(d/12),4),round(t,4),V[fnv(e['who2']+'\u0001'+e['text2'])][2]]
 json.dump(L,open(P,'w'),ensure_ascii=False,indent=0)

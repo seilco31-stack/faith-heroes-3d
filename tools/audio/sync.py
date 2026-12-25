@@ -5,6 +5,7 @@
  - 줄에 adj(음높이 배율, 빠르기 배율, 잰 녹음 길이)가 있으면 그만큼 고르게 맞춘다. 2D 에서 다시 녹음해 길이가 달라지면 쓰지 않는다. adj 는 even.py 가 만든다.
  - 바뀐 것만 다시 만든다. 2D 에서 대사 글자가 바뀌어 짝이 없어지면 예전 소리를 그대로 두고 알려 준다."""
 import json,re,sys,os,hashlib,subprocess,tempfile,urllib.request
+from concurrent.futures import ThreadPoolExecutor
 HERE=os.path.dirname(os.path.abspath(__file__)); SRC,OUT=sys.argv[1],os.path.join(sys.argv[2],'audio')
 WEB=SRC.startswith('https://'); TMPD=tempfile.TemporaryDirectory(); TMP=TMPD.name
 def fetch(p):
@@ -19,7 +20,7 @@ def load(p,d):
     try: return json.load(open(p))
     except (OSError,ValueError): return d
 html=fetch('index.html').decode(); V=json.JSONDecoder().raw_decode(html,html.index('const VMAN=')+11)[0]
-L=json.load(open(HERE+'/lines.json')); FX=json.load(open(HERE+'/sfx.json'))
+L=json.load(open(HERE+'/lines.json')); FX=json.load(open(HERE+'/sfx.json')); FX+=[n for n in (json.load(open(HERE+'/saga_sfx.json')) if os.path.exists(HERE+'/saga_sfx.json') else []) if n not in FX]
 old=load(OUT+'/audio.json',{'voice':{},'sfx':{}}); st=load(OUT+'/state.json',{'voice':{},'sfx':{}})
 os.makedirs(OUT+'/voice',exist_ok=True); os.makedirs(OUT+'/sfx',exist_ok=True)
 packs={}
@@ -48,19 +49,24 @@ def cut1(f,a,d,e,lv,mn):
         if abs((b[0]+b[1])/2-want)>d*.16: raise ValueError('경계가 멀다 %.1f/%.1f'%(b[0],want))
     edge.append((d,d)); s0=max(0,edge[p0][1]-.08); s1=min(d,edge[p1][0]+.12); return a+s0,s1-s0
 man={'voice':{},'sfx':{}}; new={'voice':{},'sfx':{}}; changed=[]; warn=[]
-for e in L:
+def one(e):
     k=e['hero']+':'+fnv(e['text']); m=V['lines'].get(fnv(e['who2']+'\u0001'+e['text2'])); f=k.replace(':','_')+'.mp3'; path=OUT+'/voice/'+f
-    if not m:
-        warn.append('2D 녹음에 없음: '+e['text'][:30])
-        if k in old['voice']: man['voice'][k]=old['voice'][k]; new['voice'][k]=st['voice'].get(k)
-        continue
+    if not m: return k,old['voice'].get(k),st['voice'].get(k),None,'2D 녹음에 없음: '+e['text'][:30]
     pf,ph=pack(m[0]); A=e.get('adj'); A=A if A and abs(A[2]-m[2])<.002 else None; sig=sha(json.dumps([ph,m[1:],e['part'],3]+([A] if A else [])).encode())
-    if st['voice'].get(k)==sig and os.path.exists(path): man['voice'][k]=old['voice'][k]; new['voice'][k]=sig; continue
+    if st['voice'].get(k)==sig and os.path.exists(path): return k,old['voice'][k],sig,None,None
     try: a,d=cut(pf,m[1],m[2],e)
-    except ValueError as x: warn.append('%s: %s'%(x,e['text'][:30])); continue
+    except ValueError as x: return k,None,None,None,'%s: %s'%(x,e['text'][:30])
     tune='rubberband=pitch=%.4f:tempo=%.4f:formant=preserved:pitchq=quality,'%(A[0],A[1]) if A else ''
     ff('-ss','%.3f'%a,'-t','%.3f'%(d+.05),'-i',pf,'-af',tune+'afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse','-ac','1','-ar','24000','-b:a','56k','-map_metadata','-1',path)
-    d/=A[1] if A else 1; man['voice'][k]=[round(d,2),sha(open(path,'rb').read())[:6]]; new['voice'][k]=sig; changed.append(f)
+    d/=A[1] if A else 1; return k,[round(d,2),sha(open(path,'rb').read())[:6]],sig,f,None
+for e in L:                                                  # 묶음은 먼저 한 번씩 받아 둔다
+    m=V['lines'].get(fnv(e['who2']+'\u0001'+e['text2']))
+    if m: pack(m[0])
+with ThreadPoolExecutor(os.cpu_count() or 2) as X:
+    for k,v,sig,f,w in X.map(one,L):
+        if v: man['voice'][k]=v; new['voice'][k]=sig
+        if f: changed.append(f)
+        if w: warn.append(w)
 for n in FX:
     path=OUT+'/sfx/'+n+'.mp3'
     try: b=fetch('sfx/'+n+'.mp3')

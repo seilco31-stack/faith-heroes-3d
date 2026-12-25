@@ -69,6 +69,7 @@ var SND=(function(){
     i_david:'0 sheep .7 .6;0 birds 0 .4 7;1 harp .3 .5;1 windsoft 0 .3 6', d_lion:'0 lamb .4 .7;0 lamb 2.6 .5;0 windsoft 0 .4 5', anoint:'1 pour .8 .5;2 holy 0 .5 8', d_saul:'0 harp 0 .7;1 harp 0 .35',
     taunt:'0 wind 0 .5 8;0 march .2 .3 7;1 clash .1 .5;2 murmur 0 .5 5', armour:'0 leather .4 .8;0 chain 1.2 .5;1 sword .5 .4;1 chain 2.5 .5', faceoff:'0 wind 0 .5 5;0 chain .4 .5;1 wind 0 .4 9',
     d_goliath:'0 gale .6 .35 2;1 stonehit .9 1;2 thud .6 1;2 collapse 1.6 .5;2 quake 1.8 .5;3 cheer 0 1 6;3 run .4 .6;4 cheer .2 .35 6' };
+  if(SG&&SG.CUE) for(var ck in SG.CUE) CUE[ck]=SG.CUE[ck];
   var shotCue=null, T={}; Object.keys(CUE).forEach(function(k){ T[k]=CUE[k].split(';').map(function(q){ q=q.split(' '); return {i:+q[0],n:q[1],at:+q[2],g:+q[3],len:+q[4]||0}; }); });
   function scene(c){ sceneOff(); shotCue=null; (T[c.name]||[]).forEach(function(q){ load('f/'+q.n); }); pre(c.shots.map(function(h){ return h.sub&&h.sub[1]; }).filter(Boolean)); }
   function sceneOff(){ live.forEach(function(e){ if(e.scene) fade(e,.9); }); }
@@ -83,7 +84,7 @@ var SND=(function(){
   openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25,1); };
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
-  var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _amb=ambTick, _bl=bleat;
+  var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _s=SG&&Object.keys(SG.A).forEach(function(k){ if(SG.A[k].snd) LAND[k]=SG.A[k].snd; }), _amb=ambTick, _bl=bleat;
   bleat=function(v){ if(CINE.on()) return; var h=Math.random(); if(!fx(h<.75?'lamb':'sheep',{g:.4*v,rate:.88+Math.random()*.2})) _bl(v); };
   function amb(n,g,len){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[id]){ load(id); return; } start(id,'amb',{g:g,len:len,rate:.94+Math.random()*.12}); }
   ambTick=function(dt){ if(!AU.ctx) return; var real=man.sfx.birds, b=AU.bird, c=AU.cric; if(real){ AU.bird=AU.cric=9; } _amb(dt); if(!real) return; AU.bird=b; AU.cric=c; if(CINE.on()||AU.muted) return; var A=AREAS[where], room=A&&A.room||where==='hall'||where==='home'||where==='house', nk=1-dayK();
