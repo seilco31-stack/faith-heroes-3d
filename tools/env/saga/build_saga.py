@@ -1,5 +1,6 @@
 # 대본 파일 saga/<이름>.js 의 '@장:줄(/a-b)' 를 2D 대본 글자로 바꿔 game/models/s_<이름>.js 로 만들고, 인물 목록과 녹음 짝(audio/saga_lines.json)을 만든다
 import json,re,glob,os,sys
+ACTS=set('. hug cover eat sitg sit pour sling throw trump shade pushd point give pull raise pray kneel bow lie look talk wave work cheer clap dance drop flee grab held bound slump up spin fall gaze'.split())
 def _saga():
     D=json.load(open('/mnt/project-files/faith-heroes-2d/voice_tools/typecast/script.json')); out=[]; chars={}; fx=set(); order='adam noah abraham isaac jacob joseph moses joshua deborah gideon samson ruth hannah samuel saul david solomon elijah elisha jonah hezekiah jeremiah daniel esther nehemiah baptist mary jesus peter paul'.split()
     sents=lambda t:[x.strip() for x in re.findall(r'.+?(?:[.!?…]+["\']?(?=\s|$)|$)\s*',t)]
@@ -26,6 +27,15 @@ def _saga():
                 i=re.search(r"id:'(\w+)'",nm.group(2)); i=i.group(1) if i else nm.group(1)
                 if i in ids: print(k,'같은 사람 이름표 두 번:',i)
                 ids[i]=am.group(1)
+                if i in ('jesse','saul','saul2','samuel','eliab','envoy','jona','debora','naomi'): print(k,'다윗 이야기가 쓰는 이름표라 말을 걸 수 없음:',i)
+        for pm in re.finditer(r"pop:'([^']*)'",src):
+            for w in pm.group(1).split(';'):
+                if w.split()[0] not in ('camel','goat','sheep','hen','bird','lion'): print(k,'풀어놓을 수 없는 짐승:',w)
+        for m in re.finditer(r'\n  (\w+):`([^`]*)`',src):
+            for ln in m.group(2).split('\n'):
+                acts=re.findall(r'(?<=\s)\w+=([a-z]+)(?=[\s/]|$)',ln) if ln[:1] in '@-' else [x.split()[4] for x in ln[1:].split(';') if len(x.split())>4 and '*' not in x] if ln[:1]=='&' else []
+                for a in acts:
+                    if a not in ACTS: print(k,m.group(1),'모르는 몸짓:',a)
         area=None
         for cm in re.finditer(r"\{n:'[^']*',a:'(\w+)'|\{t:'talk'(?:,a:'(\w+)')?,npc:'(\w+)'",src[src.index(' C:['):src.index('\n S:{')]):
             if cm.group(1): area=cm.group(1); continue

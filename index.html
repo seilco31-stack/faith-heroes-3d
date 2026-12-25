@@ -350,7 +350,7 @@
 <script src="models/world.js"></script>
 <script src="models/vill.js"></script>
 <script src="models/beast.js"></script>
-<script>(function(){ var c='david'; try{ c=localStorage.getItem('bible-char')||c; }catch(_){} /*C2*/var six=/^(joseph|moses|joshua|elijah|daniel)$/, saga=/^(adam|noah|abraham|isaac|jacob|deborah)$/;/*C3*/ if(saga.test(c)) document.write('<script src="models/s_'+c+'.js"><\/script>'); else if(!six.test(c)) document.write('<script src="models/david.js"><\/script>'); })();</script>
+<script>(function(){ var c='david'; try{ c=localStorage.getItem('bible-char')||c; }catch(_){} /*C2*/var six=/^(joseph|moses|joshua|elijah|daniel)$/, saga=/^(adam|noah|abraham|isaac|jacob|deborah|gideon|samson|ruth|hannah|samuel|saul)$/;/*C3*/ if(saga.test(c)) document.write('<script src="models/s_'+c+'.js"><\/script>'); else if(!six.test(c)) document.write('<script src="models/david.js"><\/script>'); })();</script>
 <script>
 (function(){
 'use strict';
@@ -401,7 +401,25 @@ jacob:{n:'야곱',sub:'이삭의 아들 · 이스라엘',title:'벧엘의 하나
   pray:['"내가 너와 함께 있어 네가 어디로 가든지 너를 지키며." — 창세기 28장에서','"여호와께서 과연 여기 계시거늘 내가 알지 못하였도다." — 창세기 28장에서','"당신이 내게 축복하지 아니하면 가게 하지 아니하겠나이다." — 창세기 32장에서']},
 deborah:{n:'드보라',sub:'랍비돗의 아내 · 여선지자 사사',title:'일어나라, 이날이라',place:'에브라임 산지',look:{tunic:0x6a3f6a,sash:0xc99a3a,cover:0xe8dcc0,hair:0x3a2a20,skin:0xcf9c70},
   intro:['사사들이 다스리던 때, 에브라임 산지.','나는 드보라.\n랍비돗의 아내요, 여호와의 말씀을 전하는 사람이다.','가나안 왕의 철 병거 구백 대가\n이십 년 동안 우리를 짓눌렀다.','사람들은 이 종려나무 아래로 나를 찾아온다.\n나는 여호와의 뜻을 전한다.'],
-  pray:['"여호와께서 너에 앞서 나가지 아니하시느냐." — 사사기 4장에서','"깰지어다 깰지어다 드보라여." — 사사기 5장에서','"주를 사랑하는 자들은 해가 힘 있게 돋음 같게 하시옵소서." — 사사기 5장에서']}}; for(var _k in _MC) CHARS[_k]=_MC[_k]; ORDER=["adam", "noah", "abraham", "isaac", "jacob", "joseph", "moses", "joshua", "deborah", "david", "elijah", "daniel"];/*C1*/
+  pray:['"여호와께서 너에 앞서 나가지 아니하시느냐." — 사사기 4장에서','"깰지어다 깰지어다 드보라여." — 사사기 5장에서','"주를 사랑하는 자들은 해가 힘 있게 돋음 같게 하시옵소서." — 사사기 5장에서']},
+gideon:{n:'기드온',sub:'요아스의 아들 · 사사',title:'큰 용사여',place:'오브라',look:{tunic:0xb89a6a,sash:0x6a2f20,hair:0x2c1c12,beard:true,mantle:0x7a4a2a,skin:0xcf9a68},
+  intro:['미디안의 손에 넘어간 지 일곱 해.\n오브라 마을.','나는 기드온.\n요아스의 아들, 집에서 가장 작은 자다.','씨를 뿌리면 미디안 사람이 와서\n모두 빼앗아 간다.','그래서 나는 포도주 틀에 숨어\n밀을 타작한다.'],
+  pray:['"큰 용사여, 여호와께서 너와 함께 계시도다." — 사사기 6장에서','"안심하라 두려워하지 말라 네가 죽지 아니하리라." — 사사기 6장에서','"여호와께서 너희를 다스리시리라." — 사사기 8장에서']},
+samson:{n:'삼손',sub:'마노아의 아들 · 나실인 사사',title:'이번 한 번만',place:'소라와 딤나',look:{tunic:0x9a5a34,sash:0x3a2416,hair:0x2a180f,beard:true,skin:0xcf9864},
+  intro:['블레셋이 이스라엘을 다스리던 때.\n단 지파의 마을, 소라.','나는 삼손.\n태어나기 전부터 하나님께 구별된 나실인이다.','내 머리에는 한 번도\n칼을 대지 않았다.','여호와의 영이 임하시면\n아무도 나를 막지 못한다.'],
+  pray:['"여호와의 영이 그를 움직이기 시작하셨더라." — 사사기 13장에서','"부르짖는 자의 샘, 엔학고레." — 사사기 15장에서','"주 여호와여 구하옵나니 나를 생각하옵소서." — 사사기 16장에서']},
+ruth:{n:'룻',sub:'모압 여인 · 나오미의 며느리',title:'어머니의 하나님',place:'모압과 베들레헴',look:{tunic:0x5f7f6a,sash:0xb07a3a,cover:0xe6d2b0,hair:0x24160e,skin:0xd2a070},
+  intro:['사사들이 다스리던 때, 모압 땅.','나는 룻.\n베들레헴에서 온 집안의 며느리다.','시아버지도, 남편도\n모두 세상을 떠났다.','이제 남은 가족은\n어머니 나오미와 동서 오르바뿐이다.'],
+  pray:['"어머니의 백성이 나의 백성이 되고 어머니의 하나님이 나의 하나님이 되시리니." — 룻기 1장에서','"그의 날개 아래에 보호를 받으러 온 네게 온전한 상 주시기를 원하노라." — 룻기 2장에서','"찬송할지로다 여호와께서 오늘 네게 기업 무를 자가 없게 하지 아니하셨도다." — 룻기 4장에서']},
+hannah:{n:'한나',sub:'엘가나의 아내 · 사무엘의 어머니',title:'한나의 기도',place:'라마와 실로',look:{tunic:0x4a6a8a,sash:0xc99a4a,cover:0xe8e0cc,hair:0x22160e,skin:0xd2a072},
+  intro:['에브라임 산지, 라마.','나는 한나.\n엘가나의 아내다.','나에게는 아이가 없다.\n해마다 실로에 올라갈 때면\n눈물이 먼저 앞선다.','하지만 나는 안다.\n기도를 들으시는 분이 계시다는 것을.'],
+  pray:['"여호와 앞에 내 심정을 통한 것뿐이오니." — 사무엘상 1장에서','"여호와와 같이 거룩하신 이가 없으시니." — 사무엘상 2장에서','"나를 존중히 여기는 자를 내가 존중히 여기리라." — 사무엘상 2장에서']},
+samuel:{n:'사무엘',sub:'선지자 · 마지막 사사',title:'말씀하옵소서',place:'실로와 라마',look:{tunic:0xe0d6bc,sash:0x7a5a34,hair:0x8a8074,beard:true,mantle:0x6a5a48,skin:0xd6a878},
+  intro:['실로, 여호와의 집.','나는 사무엘.\n어머니 한나가 기도로 얻은 아들이다.','젖을 떼던 날부터 이곳에서 자라\n여호와를 섬겼다.','머리가 희어진 지금도\n그 밤에 들은 목소리를 잊지 못한다.'],
+  pray:['"말씀하옵소서 주의 종이 듣겠나이다." — 사무엘상 3장에서','"여호와께서 여기까지 우리를 도우셨다." — 사무엘상 7장에서','"사람은 외모를 보거니와 나 여호와는 중심을 보느니라." — 사무엘상 16장에서']},
+saul:{n:'사울',sub:'기스의 아들 · 이스라엘 첫 왕',title:'순종이 제사보다',place:'기브아',look:{tunic:0x6a2f34,sash:0xc9a03a,hair:0x1c120c,beard:true,mantle:0x3f2a4c,skin:0xc9965f},
+  intro:['베냐민 땅, 기브아.','나는 사울.\n기스의 아들이다.','사람들은 내 키가 크고\n모습이 준수하다고 말한다.','하지만 나는 가장 작은 지파의\n가장 작은 집안 사람일 뿐이다.'],
+  pray:['"하나님이 너와 함께하신다." — 사무엘상 10장 이야기에서','"여호와께서 오늘 이스라엘 중에 구원을 베푸셨음이니라." — 사무엘상 11장에서','"순종이 제사보다 낫고 듣는 것이 숫양의 기름보다 나으니." — 사무엘상 15장에서']}}; for(var _k in _MC) CHARS[_k]=_MC[_k]; ORDER=["adam", "noah", "abraham", "isaac", "jacob", "joseph", "moses", "joshua", "deborah", "gideon", "samson", "ruth", "hannah", "samuel", "saul", "david", "elijah", "daniel"];/*C1*/
 var CHAR_ID='david', BOOT='';
 function keyOf(id,slot){ return (id==='david'&&slot==='auto')?'davidway-life-2':'bible-rpg-'+id+'-'+slot; }
 try{ var c0=localStorage.getItem('bible-char'); if(c0&&CHARS[c0]) CHAR_ID=c0; BOOT=localStorage.getItem('bible-boot')||''; localStorage.removeItem('bible-boot'); }catch(_){}
@@ -5964,7 +5982,7 @@ if(CINE&&RW&&VL&&SG) (function(){
     function px(a){ return a.x-A.x; } function pz(a){ return a.z-A.z; } function hy(a){ return groundY(a.x,a.z)+(a.y||0); }
     if(o.wide||(!sp&&!o.two&&!o.close)||(o.close===undefined&&h.first&&!sp)){ var main=vs.filter(function(a){ return !a.ex; }), f=main.length?main:vs, x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y=0; f.forEach(function(a){ var e=[[px(a),pz(a)]].concat(a.way.map(function(w){ return [w[0]-A.x,w[1]-A.z]; })); e.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]); z0=Math.min(z0,q[1]); z1=Math.max(z1,q[1]); }); y+=hy(a)/f.length; }); (h.foc||[]).forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]); z0=Math.min(z0,q[1]); z1=Math.max(z1,q[1]); });
       var mx=(x0+x1)/2, mz=(z0+z1)/2, R=Math.max(x1-x0,z1-z0)/2, rm=AREAS[c.id]&&AREAS[c.id].room, d=(o.wide?6.4:4.3)+R*1.45+(h.big||0), H=(o.high?4.6:o.low?.7:1.9)+R*.28+(h.big||0)*.3, ly=1.05+y+(h.big||0)*.22, fx=0, fz=0; if(rm) d=Math.min(d,AREAS[c.id].saga?Math.min.apply(0,AREAS[c.id].saga.room)*.62:7); f.forEach(function(a){ fx+=sin(a.face); fz+=cos(a.face); }); var a0=(o.ang!=null)?o.ang*D2:Math.hypot(fx,fz)>.4?Math.atan2(fx,fz):0; var L=[]; (o.ang!=null?[0]:[.55,-.55,1.0,-1.0,.15,1.6,-1.6,2.3,-2.3,PI]).forEach(function(q){ if(h.n%2&&o.ang==null) q=-q; var a=a0+q; [1,.72,.5].forEach(function(e){ L.push([mx+sin(a)*d*e,y+H*(.55+.45*e),mz+cos(a)*d*e,mx,ly,mz]); }); }); L.sort(function(){ return 0; }); var p=best(c,L,[]), q2=[mx+(p[0]-mx)*.86+(p[2]-mz)*.07,p[1]*.95,mz+(p[2]-mz)*.86-(p[0]-mx)*.07,mx,ly,mz]; return function(_,k){ var e=E(k), r=[]; for(var i=0;i<6;i++) r.push(p[i]+(q2[i]-p[i])*e); return r; }; }
-    var a=o.close||(sp&&sp!=='god'&&sp)||c.last||vs[0], b=vs.filter(function(q){ return q!==a&&!q.ex; }).sort(function(u,v){ return Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z); })[0], sc=a.f.g.scale.x||1; if(o.two&&vs.length>1){ if(o.two!==true&&o.two!==a) b=o.two; }
+    var a=o.close||(sp&&sp!=='god'&&sp)||c.last||vs[0], b=vs.filter(function(q){ return q!==a&&!q.ex; }).sort(function(u,v){ return Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z); })[0], sc=(a===c.ps&&SG.tall)||a.f.g.scale.x||1; if(o.two&&vs.length>1){ if(o.two!==true&&o.two!==a) b=o.two; }
     var low=/^(lie|sitg|bow)$/.test(a.act||'')?1:/^(sit|kneel|slump)$/.test(a.act||'')?.6:0, eye=(1.46-low*.95)*sc;
     function clos(s,d,off,up){ var f=a.face+off; return function(){ var x=px(a), z=pz(a), y=hy(a); f=a.face+off; return [x+sin(f)*d,y+eye+up,z+cos(f)*d,x+sin(a.face)*.04,y+eye-.06,z+cos(a.face)*.04]; }; }
     var L2=[]; if(o.two&&b) [1,-1].forEach(function(s){ [2.6,2.0,3.4].forEach(function(d){ L2.push(function(){ var mx=(px(a)+px(b))/2, mz=(pz(a)+pz(b))/2, dx=px(b)-px(a), dz=pz(b)-pz(a), l=Math.hypot(dx,dz)||1, D=d+l*.5; return [mx+dz/l*D*s+dx/l*.4,hy(a)+1.55,mz-dx/l*D*s+dz/l*.4,mx,hy(a)+1.15,mz]; }); }); });

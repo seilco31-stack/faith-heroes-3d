@@ -336,6 +336,17 @@ while made<NL:
     tan_/=np.linalg.norm(tan_); sw=np.cross(n_,tan_); an_=rng.randn()*.75; d_=tan_*math.cos(an_)+sw*math.sin(an_); sd_=np.cross(n_,d_)
     L=rng.uniform(l0_,l1_)*(1.0 if front<.05 else .36 if l1_>.07 else .8); cr=rng.uniform(.005,.0095)*crl; tw=rng.choice([-1,1])*rng.uniform(1.0,1.7)*2*math.pi; w0=rng.uniform(.0078,.012)*wd; ph=rng.rand()*6; sg=8; tone=rng.uniform(.62,1.18); b0=len(CV); uo=rng.rand()*.5
     lift=rng.uniform(.010,.019)
+    if l1_>.07 and KEY not in('david','joseph','moses','joshua','elijah','daniel'):      # 긴 머리: 앞쪽 가닥은 옆과 뒤로 넘기고, 얼굴을 지나는 가닥은 심지 않는다
+        if front>-.05:
+            dn=np.array([(1 if p[0]>=0 else -1)*(1.1 if abs(p[0])>.012 else 1.1*rng.choice([-1,1])),.75,-.45]); d_=dn-n_*(dn@n_)*.95; d_/=np.linalg.norm(d_); sd_=np.cross(n_,d_); L=rng.uniform(l0_,l1_)*.8
+        bad=False
+        for q in np.linspace(.15,1,8):
+            cen=p+d_*L*q*(1-.18*q)+n_*lift*math.sin(math.pi*min(1,q*1.15))-np.array([0,0,L*.55*q*q])
+            if cen[1]<o[1]-.035 and abs(cen[0])<.082 and cen[2]<o[2]+.022: bad=True
+        if bad: 
+            made-=1; miss=globals().get('miss',0)+1
+            if miss>40000: break
+            continue
     for i in range(sg):
         q=i/(sg-1); cen=p-n_*.006+d_*L*q*(1-.18*q)+n_*lift*math.sin(math.pi*min(1,q*1.15))-np.array([0,0,L*.55*q*q if l1_>.07 else 0])+(sd_*math.cos(ph+tw*q)+n_*math.sin(ph+tw*q))*cr*q**.6
         w_=w0*(1-q**2.6)*(.55+.45*min(1,q*4))+.0004; ra=ph+tw*q*.5; s2=sd_*math.cos(ra*.35)+n_*math.sin(ra*.35)*.5; o2=np.cross(d_,s2); o2*=np.sign(o2@n_) or 1
