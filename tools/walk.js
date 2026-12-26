@@ -1,9 +1,11 @@
 /* 새 사람 모델: 재질 손질과 걷기·달리기·서 있기 동작 */
 function prep(m){m.traverse(function(o){if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.frustumCulled=false;var a=o.material;if(!a)return;
   if(/^(hair|locks|beard)$/.test(a.name)){a.transparent=false;a.alphaTest=.42;a.alphaToCoverage=true;a.side=THREE.DoubleSide;a.depthWrite=true;}
+  if(a.name==='leather'&&a.emissive)a.emissive.setRGB(.045,.026,.014);
   if(/brow|lash/.test(a.name)){a.transparent=true;a.depthWrite=false;o.renderOrder=2;}
   if(a.name==='eyes'){a.transparent=true;a.depthWrite=false;o.castShadow=false;}
-  if(/lash|brow/.test(a.name))o.castShadow=false;
+  if(/lash|brow|locks|beard|^hair$/.test(a.name))o.castShadow=false;
+  if(a.name==='skin'&&a.emissive&&a.map){a.emissive.setRGB(.15,.125,.11);a.emissiveMap=a.map;}
   [a.map,a.normalMap].forEach(function(t){if(t)t.anisotropy=4;});});}
 function makeWalker(root){
   var B={},R={},P0={};root.traverse(function(o){if(o.isBone){var n=o.name.replace(/^mixamorig:?/,'');B[n]=o;}});
@@ -55,7 +57,7 @@ function makeWalker(root){
       rot(s+'Shoulder',0,-k*S(p)*.10*run,-k*.05);swing(s,k,p,w,run,br);});
     var hy=g('hy')*1.1,hr=g('hr'),cy=g('cy')*.8+S(ph)*.05*w,cr=g('cr')*.7,tw=(cy-hy)/3,tr=(cr-hr)/3;
     rot('Hips',lean,hy,hr);rot('Spine',.01*w+.10*run+br*.006,tw,tr);rot('Spine1',.05*run+br*.012,tw,tr);rot('Spine2',-.01+br*.010,tw,tr);
-    rot('Neck',-.02*w-.10*run,-cy*.5,-cr*.5);rot('Head',-.02-.10*run+br*.008,-cy*.4+S(t*.45)*.10*(1-w),-cr*.4);
+    rot('Neck',-.02*w-.10*run,-cy*.5,-cr*.5);rot('Head',-.13-.05*run+br*.008,-cy*.4+S(t*.45)*.10*(1-w),-cr*.4);
     var h=B.Hips,d=rc[0]-rc[1],m=(rc[0]+rc[1]+Math.sqrt(d*d+.0012))/2-.017-R0;h.position.copy(P0.Hips);h.position.y+=(m+run*key(LIFT,ph))*w+br*.002;h.position.x-=C(ph)*.018*w*(1-.5*run);
   }
   /* ---- 손에 쥐기: 손이 갈 자리와 물건 방향을 주면 팔꿈치와 손목을 맞춘다 ---- */
