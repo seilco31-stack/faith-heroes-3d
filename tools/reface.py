@@ -14,13 +14,16 @@ CFS['david']=dict(M=q['MAC'],D=q['DET'],skin='young_caucasian_male',tint=(.90,.8
 two=lambda k,v:{k%'l':v,k%'r':v}
 LID=lambda c:{'expr/eye-left-closure':c,'expr/eye-right-closure':c}
 BRW=lambda v:{'expr/eyebrows-left-inner-up':v,'expr/eyebrows-right-inner-up':v}
-MEN={**two('eyes/%s-eye-scale-incr',.50),**two('eyes/%s-eye-height2-incr',.12),**LID(.16),**BRW(.16),'head/head-oval':.35,'head/head-scale-horiz-decr':.42,'forehead/forehead-scale-vert-decr':.25,'chin/chin-height-incr':.12,'chin/chin-bones-incr':.15,'nose/nose-width1-decr':.30,'nose/nose-nostrils-width-decr':.35,'nose/nose-point-width-decr':.35,'nose/nose-scale-horiz-decr':.30,'nose/nose-scale-vert-decr':.22,'nose/nose-scale-depth-decr':.12,'chin/chin-prominent-incr':.12,'chin/chin-width-decr':.10,**two('cheek/%s-cheek-bones-incr',.06),'mouth/mouth-lowerlip-volume-decr':.30,'mouth/mouth-angles-up':.30,'expr/mouth-corner-puller':.10,'mouth/mouth-scale-horiz-incr':.08,'neck/neck-scale-horiz-incr':.20,'eyebrows/eyebrows-trans-up':.25,'eyebrows/eyebrows-angle-up':.05}
+MEN={**two('eyes/%s-eye-scale-incr',.50),**two('eyes/%s-eye-height2-incr',.12),**LID(.16),**BRW(.16),'head/head-oval':.35,'head/head-scale-horiz-decr':.42,'forehead/forehead-scale-vert-decr':.25,'chin/chin-height-incr':.12,'chin/chin-bones-incr':.15,'nose/nose-width1-decr':.30,'nose/nose-nostrils-width-decr':.35,'nose/nose-point-width-decr':.35,'nose/nose-scale-horiz-decr':.30,'nose/nose-scale-vert-decr':.22,'nose/nose-scale-depth-decr':.12,'chin/chin-prominent-incr':.12,'chin/chin-width-decr':.10,**two('cheek/%s-cheek-bones-incr',.06),'mouth/mouth-lowerlip-volume-decr':.60,'mouth/mouth-angles-up':.52,'expr/mouth-corner-puller':.17,'mouth/mouth-scale-horiz-incr':.08,'neck/neck-scale-horiz-incr':.20,'eyebrows/eyebrows-trans-up':.25,'eyebrows/eyebrows-angle-up':.05}
 WOM={**two('eyes/%s-eye-scale-incr',.66),**two('eyes/%s-eye-height2-incr',.12),**LID(.20),**two('eyes/%s-eye-trans-in',.18),**BRW(.14),'head/head-oval':.60,'head/head-scale-horiz-decr':.34,**two('eyes/%s-eye-corner1-up',.12),'nose/nose-scale-horiz-decr':.50,'nose/nose-width1-decr':.35,'nose/nose-point-width-decr':.50,'nose/nose-nostrils-width-decr':.45,'nose/nose-scale-vert-decr':.32,'nose/nose-scale-depth-decr':.20,'nose/nose-point-up':.22,'chin/chin-width-decr':.40,'forehead/forehead-scale-vert-decr':.15,**two('cheek/%s-cheek-volume-incr',.14),'mouth/mouth-lowerlip-volume-incr':.04,'mouth/mouth-upperlip-volume-incr':.10,'mouth/mouth-angles-up':.32,'expr/mouth-corner-puller':.10,'mouth/mouth-scale-horiz-decr':.12,'eyebrows/eyebrows-trans-up':.10}
 KID={**LID(.05),**BRW(.1),**two('eyes/%s-eye-scale-incr',.95),'head/head-round':.4,'nose/nose-scale-horiz-decr':.3,'nose/nose-scale-vert-decr':.2,'mouth/mouth-angles-up':.5,'expr/mouth-corner-puller':.14,'mouth/mouth-lowerlip-volume-incr':.2,'chin/chin-width-decr':.2}
 # 머리 모양: s 짧은 곱슬, m 어깨까지, l 긴 머리 / 끝 높이(어깨 기준), 곱슬 정도
 STY=dict(david=('s',.050,1.2),joseph=('m',-.00,.7),joshua=('s',.040,.8),daniel=('s',.045,.8),gideon=('s',.050,1.),elisha=('s',.034,.6),peter=('s',.046,1.2),nehemiah=('s',.042,.8),paul=('s',.030,.5),
  adam=('m',-.01,1.),isaac=('m',.03,.7),jacob=('m',.0,.9),samson=('l',-.16,1.),saul=('m',.02,.8),solomon=('m',.01,.9),jonah=('m',.02,1.),hezekiah=('m',.02,.7),jeremiah=('m',-.01,.8),jesus=('m',-.035,.8),baptist=('l',-.09,1.3),elijah=('m',-.05,1.2),
  moses=('m',-.03,.8),noah=('m',-.03,.9),abraham=('m',-.01,.7),samuel=('m',-.03,.7),manA=('s',.040,.9),manB=('s',.036,.8),old=('m',.03,.6),boy=('s',.042,.8))
+# 수염: 0 없음, s 까칠하게 비치는 정도, t 짧게 다듬음, f 조금 도톰함, e 어르신 (12-26 "수염이 너무 많아")
+BD=dict(isaac='0',jeremiah='0',adam='s',jonah='s',gideon='s',jacob='s',joshua='t',jesus='f',samson='t',solomon='t',hezekiah='t',nehemiah='t',peter='t',saul='t',elisha='t',manA='s',paul='f',elijah='f',baptist='f',manB='t',noah='e',abraham='e',moses='e',samuel='e',old='e')
+BL=dict(t=(.007,.012),f=(.011,.021),e=(.022,.050))
 VAR=['nose/nose-scale-vert-%s','nose/nose-hump-%s','head/head-scale-horiz-%s','head/head-scale-vert-%s','chin/chin-height-%s','chin/chin-width-%s','mouth/mouth-scale-horiz-%s','cheek/l-cheek-volume-%s|cheek/r-cheek-volume-%s','nose/nose-scale-depth-%s','eyebrows/eyebrows-angle-up~down']
 def beauty(K,cf):
     base=KID if K=='boy' else WOM if cf.get('fem') else MEN; D=dict(cf['D']); rng=np.random.RandomState(zlib.crc32(K.encode())%9999); old=cf['M'].get('macro/ageOldM',cf['M'].get('macro/ageOldF',0))
@@ -126,10 +129,12 @@ def run(K):
     def scalp(q,soft=.006):
         """머리카락이 나는 자리 0~1. q: 머리 크기로 맞춘 좌표"""
         x,y,z=np.abs(q[...,0]),q[...,1],q[...,2]; az=np.degrees(np.arctan2(x,z)); hl=np.interp(az,[0,18,32,44,54,62,70,80,90,102,118,150,180],[.058,.058,.055,.042,.026,.006,-.026,-.026,.006,-.004,-.045,-.072,-.076] if not fem else [.064,.062,.058,.046,.032,.012,-.012,-.010,.012,-.004,-.050,-.080,-.086]); return sm((y-hl)/soft*.5+.5)
-    def beardm(q,soft=.007):
+    def beardm(q,soft=.007,paint=False):
         x,y,z=np.abs(q[...,0]),q[...,1],q[...,2]; az=np.degrees(np.arctan2(x,z))
-        up=np.interp(x,[0,.012,.026,.036,.050,.060,.068,.078],[-.0480,-.0485,-.052,-.056,-.050,-.034,-.018,.0]); lo=np.interp(az,[0,30,55,75,90],[-.150,-.140,-.120,-.095,-.06]); m=sm((up-y)/soft*.5+.5)*sm((y-lo)/.012)*sm((88-az)/8)
-        lip=((x/.0275)**2+((y+.0725)/.0115)**2); return m*sm((lip-1)/.35)
+        up=np.interp(x,[0,.012,.026,.036,.050,.060,.068,.078],[-.0480,-.0485,-.052,-.060,-.064,-.054,-.036,-.012]); lo=np.interp(az,[0,30,55,75,90],[-.150,-.140,-.120,-.095,-.06]); m=sm((up-y)/soft*.5+.5)*sm((y-lo)/.012)*sm((88-az)/8)
+        lip=((x/.0275)**2+((y+.0725)/.0115)**2); 
+        if paint: lip=((x/.0265)**2+((y+.0725)/np.where(y>-.0725,.0082,.0098))**2); return m*sm((lip-.85)/.55)
+        return m*sm((lip-1)/.35)
     # --- 피부 그림
     S=2048 if hero else 1024; im=Image.open(hf.R+'skins/'+cf['skin']+'_2k.webp').convert('RGB').resize((S,S),Image.LANCZOS); T=np.asarray(im).astype(np.float32)/255; tint=np.array(cf['tint'],np.float32); T=np.clip(T*(tint*.92+.10),0,1); T=T**.96; gy=T.mean(-1,keepdims=True); T=np.clip(gy+(T-gy)*.90,0,1)
     pm=np.full((S,S,3),np.nan,np.float32); UV=b['UV']*S
@@ -159,12 +164,15 @@ def run(K):
     hk=np.clip(hc*(1.0 if old<.5 else .85),0,1)
     s_=scalp(q,.016)*np.clip(.93+.06*ne,.3,1); H_=H_*(1-s_[:,None])+hk*s_[:,None]
     if not fem and not kid:
-        bm=beardm(q,.016)*np.clip(.80+.10*ne,0,1)*((.74 if hero else .28) if cf.get('beard') else .10); H_=H_*(1-bm[:,None])+hk*bm[:,None]
+        bm=beardm(q,.030 if BD.get(K,'0') in '0s' else .024,True)*np.clip(.80+.10*ne,0,1)*(1 if BD.get(K,'0')=='e' else .62+.45*np.exp(-(x/.030)**2))*{'0':.05,'s':.20,'t':(.50 if K in ('jesus','solomon','nehemiah','peter') else .34) if hero else .30,'f':.60,'e':.66 if hero else .5}[BD.get(K,'0')]; H_=H_*(1-bm[:,None])+hk*bm[:,None]
     T[on]=np.clip(H_,0,1); T=np.clip(T,0,1); tex=g.img(Image.fromarray((T*255).astype('u1')),'skin',86 if hero else 82); mt=g.j['materials'][pr['material']]; mt['pbrMetallicRoughness']['baseColorTexture']={'index':tex}; mt['pbrMetallicRoughness']['roughnessFactor']=.58
     if K=='david':   # 머리띠를 좁아진 머리에 맞춘다
         for nd_,pp,nn_ in g.prims():
             Q=g.rd(pp['attributes']['POSITION']).astype(float); up=(Q[:,1]>E[1]+.02)&(np.abs(Q[:,0])<.2)
             if nn_=='leather' and up.any(): c_=(Q[up].min(0)+Q[up].max(0))/2; print('머리띠',up.sum(),np.ptp(Q[up],axis=0).round(3)); Q[up,0]=c_[0]+(Q[up,0]-c_[0])*.90; Q[up,2]=c_[2]+(Q[up,2]-c_[2])*.95; pp['attributes']['POSITION']=g.add(Q.astype('f4'),'VEC3')
+    # 예전 모델에 점마다 칠해 둔 수염·머리 그늘 지우기
+    if 'COLOR_0' in pr['attributes']:
+        c0=g.rd(pr['attributes']['COLOR_0']).astype(float); c0=c0/{'f':1,'H':65535,'B':255}.get(g.rd(pr['attributes']['COLOR_0']).dtype.char,1); qv=R(V2); fc=head&(qv[:,1]>-.17); print(K,'점 색',c0[fc][:,:3].min(0).round(2),c0[fc][:,:3].max(0).round(2)); C1=np.ones((len(c0),3)); C1[:]=c0[:,:3]; k=np.where(head,sm((qv[:,1]+.19)/.05),0)[:,None]; C1=C1*(1-k)+k*np.maximum(C1,.93); pr['attributes']['COLOR_0']=g.add(C1.astype('f4'),'VEC3')
     # --- 눈, 눈썹, 속눈썹
     drop=['hair','locks','beard','eyebrows','eyes','eyelashes','band']; g.drop(drop)
     par=[n for n in g.j['nodes']+g.j['scenes'] if g.j['nodes'].index(node) in n.get('children',n.get('nodes',[]))][0]; par=par.get('children',par.get('nodes'))
@@ -178,7 +186,7 @@ def run(K):
         d=hf.proxy(P1,kind,id) if kind!='eyes' else eye; F_=d['F']; Q=d['P'].copy(); fn=np.cross(Q[F_[:,1]]-Q[F_[:,0]],Q[F_[:,2]]-Q[F_[:,0]]); n=np.zeros_like(Q); [np.add.at(n,F_[:,i],fn) for i in range(3)]; n=nz(n); 
         if kind=='eyebrows': n=nz(n*.2+np.array([0,.35,1])); Q[:,2]+=.0008
         o=np.zeros((len(Q),4)); o[:,0]=HJ; w=np.zeros((len(Q),4)); w[:,0]=1; g.mesh(kind,Q,n,d['UV'],np.ones((len(Q),3)),o,w,F_,mat,skin,par)
-    ei=Image.open(hf.R+'eyes/brownlight.webp').convert('RGBA'); A=np.asarray(ei).astype(float); sat=(A[...,:3].max(-1)-A[...,:3].min(-1))/(A[...,:3].max(-1)+1); k=np.clip((sat-.15)/.25,0,1)[...,None]; A[...,:3]=A[...,:3]*(1-k)*np.array([.97,.95,.93])+A[...,:3]*k*np.array([1.20,1.0,.84]); put('eyes','high-poly',mm('eyes',g.img(Image.fromarray(A.astype('u1'),'RGBA'),'eyes',90),.12,blend=True))
+    ei=Image.open(hf.R+'eyes/brownlight.webp').convert('RGBA'); A=np.asarray(ei).astype(float); sat=(A[...,:3].max(-1)-A[...,:3].min(-1))/(A[...,:3].max(-1)+1); k=np.clip((sat-.15)/.25,0,1)[...,None]; A[...,:3]=A[...,:3]*(1-k)*np.array([.97,.95,.93])+A[...,:3]*k*np.array([1.02,.85,.71]); put('eyes','high-poly',mm('eyes',g.img(Image.fromarray(A.astype('u1'),'RGBA'),'eyes',90),.12,blend=True))
     bi={'fem':'eyebrow011'}.get('fem') if fem else 'eyebrow010'; bi='eyebrow001' if fem else 'eyebrow010'
     def tinted(fn,c,gm=1.): A=np.asarray(Image.open(hf.R+'textures/'+fn).convert('RGBA')).astype(float)/255; L=A[...,:3].mean(-1); mx=np.percentile(L[A[...,3]>.5],95) if (A[...,3]>.5).any() else 1; A[...,:3]=np.clip((L/mx)[...,None],0,1)*np.clip(np.array(c),0,1); return Image.fromarray((A*255).astype('u1'),'RGBA')
     def fadeA(im_,k): A=np.asarray(im_).astype(float); A[...,3]*=k; return Image.fromarray(A.astype('u1'),'RGBA')
@@ -237,17 +245,17 @@ def run(K):
         tri+=cards('hair' if fem or not hero else nm,r,d,ln,lay,(.0105 if hero else .016)*hs*rng.uniform(.8,1.25,n),8 if hero else 5,.0085*style[2]*rng.uniform(.7,1.3,n),.42 if fem else .30,face,.72,np.clip(.55+lay/.017*.45+rng.normal(0,.08,n),.35,1.1),tight=.8 if fem else .55,back=.012,flow=None if fem else np.abs(q[:,0])*38+q[:,2]*30+q[:,1]*20)
         if fem:   # 머릿수건 앞으로 보이는 앞머리
             k=(q[:,2]>.030)&(q[:,1]>.02); r2=r[k]; m_=len(r2); tri+=cards('locks',r2,d[k],np.full(m_,.075)*rng.uniform(.8,1.2,m_),np.full(m_,.0035),.010*hs*rng.uniform(.8,1.2,m_),5,np.full(m_,.0012),.12,face,.5,np.clip(rng.normal(.8,.1,m_),.5,1),tight=.8)
-    if cf.get('beard'):
-        l0,l1=cf['beard'][1:]; l0,l1=max(l0,.018),max(l1,.028); lg=l1>.05; n=(560 if hero else 230) if not lg else (640 if hero else 260); r=sample(lambda q:beardm(q)>.55,n,(.0052 if hero else .008)*hs); q=R(r); n=len(r); mu=(q[:,1]>-.066)&(np.abs(q[:,0])<.034); ck=(q[:,1]>-.066)&~mu; s=np.where(r[:,0]>=0,1,-1)[:,None]; c,nn=surf(r)
+    if BD.get(K,'0')=='e':
+        l0,l1=(.008,.015) if K=='jesus' else BL[BD[K]]; lg=BD[K]=='e'; n=(1000 if hero else 380) if not lg else (640 if hero else 260); r=sample(lambda q:beardm(q)>.55,n,(.0052 if lg else .0036 if hero else .0058)*hs if hero or not lg else .008*hs); q=R(r); n=len(r); mu=(q[:,1]>-.066)&(np.abs(q[:,0])<.034); ck=(q[:,1]>-.066)&~mu; s=np.where(r[:,0]>=0,1,-1)[:,None]; c,nn=surf(r)
         d=np.where(mu[:,None],X*s*1.0-Y*(.50+8*np.clip(np.abs(q[:,:1])-.012,0,.03))+nn*.12,-Y+X*s*-.10+nn*(.10 if lg else .10)+Z*(.18 if lg else .10))+rng.normal(0,.16,(n,3)); cen=np.exp(-(q[:,0]/.035)**2)
-        L=rng.uniform(l0,l1,n)*np.where(mu,0,np.where(ck,.45,.60+.40*cen))+np.where(mu,rng.uniform(.016,.026,n)*(1.35 if lg else 1),0); lay=np.where(mu,.0040,rng.uniform(.0015,.005,n))+(.010*cen*(~mu)*(l1/.1) if lg else 0)
+        L=rng.uniform(l0,l1,n)*np.where(mu,0,np.where(ck,.45,.60+.40*cen))+np.where(mu,rng.uniform(.016,.026,n)*{'t':.50,'f':.75,'e':1.}[BD[K]],0); lay=np.where(mu,.0040,rng.uniform(.0015,.005,n))+(.010*cen*(~mu)*(l1/.1) if lg else 0)
         q_=lambda p:(p[:,1]-E[1])/hs
         fz=sm((q[:,2]-.022)/.030)
-        if lg: L=np.where(mu,L,np.minimum(L,.020+.10*fz*(.45+.55*cen))*(.75+.25*fz))
+        if lg: L=np.where(mu,L,np.minimum(L,.012+.06*fz*(.35+.65*cen))*(.75+.25*fz))
         def chest(p): 
             if not lg: return p
-            y=(p[:,1]-nk[1]); p=p.copy(); tz=chz+.026+.10*np.clip(-y,0,.2); p[:,2]+=np.clip(tz-p[:,2],0,None)*sm((.05-y)/.06)*fz; lim=np.interp(q_(p),[-.30,-.20,-.13,-.10,-.06],[.020,.042,.060,.078,.12])*hs; over=np.abs(p[:,0])-lim; p[:,0]-=np.sign(p[:,0])*np.clip(over,0,None)*.85; return p
+            y=(p[:,1]-nk[1]); p=p.copy(); tz=chz+.026+.10*np.clip(-y,0,.2); p[:,2]+=np.clip(tz-p[:,2],0,None)*sm((.05-y)/.06)*fz*.12; lim=np.interp(q_(p),[-.30,-.20,-.13,-.10,-.06],[.020,.042,.060,.078,.12])*hs; over=np.abs(p[:,0])-lim; p[:,0]-=np.sign(p[:,0])*np.clip(over,0,None)*.85; return p
         chz=HV[(np.abs(HV[:,0])<.03)&(np.abs(HV[:,1]-nk[1])<.02),2].max()
-        tri+=cards('beard',r,d,L,lay,(.0046 if hero else .0080)*hs*rng.uniform(.8,1.25,n)*(1.35 if lg else 1),(6 if hero else 4) if lg else 3,(.0022 if not lg else .0036)*rng.uniform(.4,1.3,n)*(1-.7*np.exp(-((q[:,1]+.085)/.012)**2)*cen),.22 if lg else .05,chest,.75,np.clip(.80+rng.normal(0,.13,n),.5,1.1),back=.003,sh=.004)
+        tri+=cards('beard',r,d,L,lay,(.0046 if hero else .0080)*hs*rng.uniform(.8,1.25,n)*(1.2 if lg else {'t':.52,'f':.72}[BD[K]]),(6 if hero else 4) if lg else 2,(.0022 if not lg else .0036)*rng.uniform(.4,1.3,n)*(1-.7*np.exp(-((q[:,1]+.085)/.012)**2)*cen),.22 if lg else .05,chest,.75,np.clip((.80 if lg else 1.15)+rng.normal(0,.13,n)-(0 if lg else .0),.5,1.5),back=.003,sh=.004)
     g.save(G+'env/glb/%s.glb'%f if K!='david' else G+'game/models/david.glb'); print(K,'삼각형',tri,os.path.getsize(G+'env/glb/%s.glb'%f if K!='david' else G+'game/models/david.glb')//1000,'KB')
 for k in sys.argv[1:]: run(k)
