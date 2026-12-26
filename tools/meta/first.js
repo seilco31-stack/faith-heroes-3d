@@ -1,4 +1,5 @@
 const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const m=process.argv[3]==='m';const c=await b.newContext(m?{...devices['iPhone 13'],deviceScaleFactor:1}:{viewport:{width:900,height:520}});const p=await c.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>console.log('E',e.message));p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
-await p.goto(process.argv[2]);await p.waitForSelector('#lobby',{timeout:40000});await p.waitForTimeout(4000);await p.screenshot({path:'/tmp/st0.png'});
-await p.evaluate(()=>{[...document.querySelectorAll('#lobby button')].find(b=>/이야기 시작|이어/.test(b.textContent)).click()});await p.waitForTimeout(9000);await p.screenshot({path:'/tmp/st1.png'});
+for(const [u,f] of [['**/three.min.js','build/three.min.js'],['**/GLTFLoader.js','examples/js/loaders/GLTFLoader.js'],['**/SkeletonUtils.js','examples/js/utils/SkeletonUtils.js']]) await p.route(u,r=>r.fulfill({path:'/root/g3d/npm/node_modules/three/'+f,contentType:'text/javascript'}));
+await p.goto(process.argv[2]);await p.waitForSelector('#lobby',{timeout:40000});await p.waitForTimeout(4000);await p.screenshot({path:'/tmp/live0.png'});
+await p.evaluate(()=>{[...document.querySelectorAll('#lobby button')].find(b=>/이야기 시작|이어/.test(b.textContent)).click()});await p.waitForTimeout(9000);await p.screenshot({path:'/tmp/live1.png'});
 console.log(await p.evaluate(()=>[document.body.className,location.href]));await b.close()})()
