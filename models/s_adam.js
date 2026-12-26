@@ -2,7 +2,7 @@ window.SAGA={
  cl:{linen:[0xe4d8b8,1,0x8a9a5a],mantle:[0xb08a5a,6,0x6a4a2a],sash:0x6f7f45},
  P:{eve:['하와','w e8dcc0 - n p1','동산의 과일이 참 달아요.'],eve2:['하와','w a8855a - n p0 m8a6a48','아이들이 자라는 것을 보면 힘이 나요.','하와'],cain:['가인','m 8a5a3a - b','땅을 가는 일은 힘들지만 보람이 있습니다.'],abel:['아벨','m c9b99a -','양들이 저를 잘 따라요.'],seth:['셋','k c9b99a','아버지, 하나님 이야기를 또 해 주세요!']},
  A:{
-  eden:{n:'에덴 동산',k:'green',r:40,sp:[0,10],riv:24,snd:'river',disc:[[0,-6,10,'g']],set:'lifetree -4 -16 1.1; knowtree 6 -15 1; figtree -17 2; figtree 17 4; figtree 20 -9; bush -7 5; bush 9 9; bush 14 -3; palms -14 -11; palms 15 -21',pc:'olive flock olive wheat palms olive',pop:'lion 1 13 4 3; goat 3 -10 8 5; camel 1 -20 12 3; bird 5 2 5 4; hen 3 7 2 3',
+  eden:{n:'에덴 동산',k:'green',r:40,sp:[0,10],riv:24,snd:'river',disc:[[0,-6,10,'g']],set:'lifetree -4 -16 1.1; knowtree 6 -15 1; figtree -17 2; figtree 17 4; figtree 20 -9; bush -7 5; bush 9 9; bush 14 -3; palms -14 -11; palms 15 -21; sheep -20 -15 6',pc:'olive palms oak olive acacia oak',pop:'lion 1 13 4 3; goat 3 -10 8 5; camel 1 -20 12 3; bird 5 2 5 4; hen 3 7 2 3',
    npc:[['eve',2.4,-3,null,{c:'@eve'}],['eve',5,-10,2.6,{c:'#2,!fell',id:'eveb'}]]},
   land:{n:'에덴의 동쪽 땅',k:'dry',r:36,sp:[0,13],set:'tentbig -9 -5 1; wheat 13 -8; wheat 13 -14; altar 0 -20 .9 0 ?@altar; fire -4 1; rock 8 4 1; plough 9 -5; sheep 6 6 5; jar -6 0; heap 16 -3 .8',pc:'rocks acacia rocks acacia rocks',shop:[9,11],bed:[-9,-4],pop:'goat 3 -15 8 4; hen 3 -7 3 2',
    npc:[['eve2',-5,-1],['abel',4,3,null,{c:'#3,!gone'}],['cain',10,-3,null,{c:'#3,!gone'}],['seth',-3.4,.4,null,{c:'@seth'}]]}
@@ -34,8 +34,8 @@ window.SAGA={
 @1:1 cam:0,2,14,0,9,-30 h7 fx:light,.9 fx:glow,0,10,-30,40,1 ~holy:0:.6:6
 @1:4 cam:0,3,14,0,11,-20,0,4,14,3,12,-20 fx:none -glow fx:clouds,13 h10 ~wind:0:.4:8
 @1:5 cam:-20,5,32,4,0,14,-12,4,34,4,1,10 ~waves:0:.6:8
-@1:7 cam:0,2,16,0,12,-20 h21 fx:noclouds +star,-9,13,-30,.7 fx:glow,9,15,-34,9,.6 ~harp:.5:.5
-@1:9 h10 -star -glow fx:birds,12 cam:0,1.6,8,0,7,-6 ~wings:0:.7 ~birds:0:.7:7
+@1:7 cam:0,2,16,0,12,-20 h21 fx:noclouds fx:glow,6,14,-34,7,.8 ~harp:.5:.5
+@1:9 h10 -glow fx:birds,12 cam:0,1.6,8,0,7,-6 ~wings:0:.7 ~birds:0:.7:7
 @1:11 +lion,3,-4,1,20 +camel,-4,-5,1,40 +goat,1.4,-1,1,-10 +cow,-1.4,-7,1,10 +sheep,-2,0,1,90 cam:1,2.2,8,0,1,-4,-1,1.8,6,0,1,-4 ~cow:.8:.5 ~sheep:2:.5
 @1:13 cam:0,1,3,0,1.4,-3 fx:glow,0,2,-4,14,.9 ~holy:0:.6:6
 @1:14 -glow &me,0,0,0,lie me=up/.6 c:me t10 fx:petals ~harp:3:.5`,

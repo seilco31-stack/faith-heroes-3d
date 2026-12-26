@@ -5,7 +5,7 @@ R=~/repo3d; cd $R; git fetch -q; git checkout -q -B main origin/main 2>/dev/null
 python3 ~/g3d/mirror.py ~/g3d/rel/models models; python3 ~/g3d/mirror.py ~/g3d/rel/audio audio source.txt; mkdir -p img; python3 ~/g3d/mirror.py ~/g3d/rel/img img; cp ~/g3d/rel/index.html .
 cp ~/g3d/game/index.html tools/game.index.html; cp ~/g3d/*.sh ~/g3d/*.js ~/g3d/mkrel.py ~/g3d/sheet.py tools/ 2>/dev/null || true; cp ~/g3d/mk/*.py tools/
 cp ~/g3d/env/*.py ~/g3d/env/*.js ~/g3d/env/*.css tools/env/; mkdir -p tools/meta; cp ~/g3d/meta/* tools/meta/; [ -f ~/g3d/env/SAGA.md ] && cp ~/g3d/env/SAGA.md tools/env/; python3 ~/g3d/mirror.py ~/g3d/env/saga tools/env/saga
-cp ~/g3d/audio/*.py ~/g3d/audio/*.json tools/audio/; (cd ~/site2d && git rev-parse HEAD) > audio/source.txt
+cp ~/g3d/gait_full.py tools/; mkdir -p tools/gaitdata; cp ~/g3d/gaitdata/gait.json tools/gaitdata/; cp ~/g3d/audio/*.py ~/g3d/audio/*.json tools/audio/; (cd ~/site2d && git rev-parse HEAD) > audio/source.txt
 cp ~/g3d/README3d.md README.md; git add -A; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "$1
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

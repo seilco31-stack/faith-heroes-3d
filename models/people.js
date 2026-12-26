@@ -1,6 +1,6 @@
 /* 새 사람 모델: 재질 손질과 걷기·달리기·서 있기 동작 */
 function prep(m){m.traverse(function(o){if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.frustumCulled=false;var a=o.material;if(!a)return;
-  if(a.name==='hair'){a.transparent=false;a.alphaTest=.42;a.side=THREE.DoubleSide;a.depthWrite=true;}
+  if(/^(hair|locks|beard)$/.test(a.name)){a.transparent=false;a.alphaTest=.42;a.alphaToCoverage=true;a.side=THREE.DoubleSide;a.depthWrite=true;}
   if(/brow|lash/.test(a.name)){a.transparent=true;a.depthWrite=false;o.renderOrder=2;}
   if(a.name==='eyes'){a.transparent=true;a.depthWrite=false;o.castShadow=false;}
   if(/lash|brow/.test(a.name))o.castShadow=false;
@@ -14,14 +14,16 @@ function makeWalker(root){
   function rot(n,x,y,z){var b=B[n];if(!b)return;if(/ForeArm$/.test(n)){var hn=n.replace('ForeArm','Hand');B[hn].quaternion.copy(R[hn].l);}var w=R[n].w;q1.setFromAxisAngle(Z,z||0).multiply(q2.setFromAxisAngle(Y,y||0)).multiply(q2.setFromAxisAngle(X,x||0));
     q2.copy(w).invert().multiply(q1).multiply(w);b.quaternion.copy(R[n].l).multiply(q2);}
   var S=Math.sin,C=Math.cos;
-  /* 한 걸음을 여덟 순간으로 나눈 값. 0 발이 몸 밑을 지나 앞으로, 2 앞발 닿기, 4 몸 밑에 딛기, 6 뒷발로 밀기 */
-  var WK={F:[.24,.47,.47,.28,.03,-.24,-.40,-.16],K:[.98,.52,.09,.27,.13,.11,.38,.98],A:[-.08,-.10,.03,0,-.10,-.26,.16,.12]};
-  var RN={F:[.58,.96,.82,.50,.12,-.30,-.56,-.12],K:[1.95,1.55,.72,.42,.66,.46,.42,1.45],A:[.22,.05,-.08,.04,-.50,-.36,.34,.50]};
-  function key(a,p){var u=p/(Math.PI/4);u-=Math.floor(u/8)*8;var i=Math.floor(u),f=u-i,a0=a[(i+7)%8],a1=a[i%8],a2=a[(i+1)%8],a3=a[(i+2)%8];return a1+.5*f*(a2-a0+f*(2*a0-5*a1+4*a2-a3+f*(3*(a1-a2)+a3-a0)));}
+  /* 온몸 걸음 자료: 사람의 실제 걸음 기록(CMU 07, 08 걷기 · 09, 16, 35 달리기)에서 잰 각도의 푸리에 계수. gait_full.py 가 만든다.
+     F 허벅지, K 무릎, ab 다리 벌림, ft 발바닥 기울기(+발끝 아래), hy/hr 골반 돌림/기울임, cy/cr 가슴 돌림/기울임, tp 윗몸 숙임, bob 골반 높이(다리 길이 배), lat 골반 좌우 */
+  var GT=window.GAITT||(window.GAITT=(function(){var D={W:{F:[0.185,0.1189,0.4719,0.0975,0.0072,0.0207,-0.0464,-0.0104,0.0092,-0.0066,0.0023],K:[0.5312,0.3245,0.0662,0.257,-0.189,0.0622,-0.0984,-0.0168,0.0323,-0.0137,0.0119],ab:[-0.0345,0.104,0.0678,-0.0092,-0.0164,-0.0086,-0.0233],ft:[0.2375,0.3137,-0.5075,0.1096,-0.3784,0.0212,-0.0815,-0.0251,0.0531,-0.0232,0.036],hy:[0.0,0.0191,-0.1655,0.0,0.0,0.0107,-0.0125],hr:[0.0,-0.0561,-0.0651,0.0,0.0,0.0147,0.0225],cy:[0.0,0.0132,-0.0015,0.0,0.0,0.0219,-0.004],cr:[0.0,0.0138,-0.0258,0.0,0.0,-0.0062,-0.004],tp:[-0.0293,0.0,-0.0,-0.0001,-0.0043,0.0,-0.0],bob:[1.1649,0.0,-0.0,0.0204,0.0056,0.0,-0.0],lat:[-0.0,-0.0005,-0.0087,-0.0,-0.0,0.0005,0.001]},R:{F:[0.1654,0.2334,0.4862,0.1277,-0.0327,0.0004,0.0267,0.0038,0.0042,0.0097,-0.0089],K:[0.7415,0.5716,-0.0578,0.3627,-0.2039,-0.0272,0.047,-0.0145,0.0105,0.0086,-0.0214],ab:[-0.0466,0.1265,0.0566,0.0348,0.0006,0.0473,-0.0446],ft:[0.8459,0.4895,-0.8036,0.0449,-0.1072,0.0592,-0.0388,-0.0445,0.0005,0.0029,0.0081],hy:[0.0,-0.033,0.0456,0.0,0.0,-0.0048,0.0027],hr:[0.0,-0.0471,-0.0623,0.0,0.0,-0.0183,0.0242],cy:[0.0,0.0048,0.1921,0.0,0.0,-0.0039,0.0171],cr:[0.0,0.0418,-0.0084,0.0,0.0,0.0026,-0.0024],tp:[0.2957,0.0,-0.0,0.0354,-0.0166,0.0,-0.0],bob:[1.1796,0.0,-0.0,-0.0387,0.0319,0.0,-0.0],lat:[0.0,0.0005,0.0034,0.0,0.0,-0.0003,0.0026]}},N=96,o={};for(var m in D){o[m]={};for(var k in D[m]){var c=D[m][k],t=new Float32Array(N+1);for(var i=0;i<=N;i++){var v=c[0];for(var h=1;h*2<=c.length;h++)v+=c[2*h-1]*Math.cos(h*i/N*2*Math.PI)+(c[2*h]||0)*Math.sin(h*i/N*2*Math.PI);t[i]=v;}o[m][k]=t;}}return o;})());
+  function key(a,p){var u=p/(2*Math.PI);u=(u-Math.floor(u))*96;var i=u|0;return a[i]+(a[i+1]-a[i])*(u-i);}
   function rp(n){return new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().multiplyMatrices(inv,B[n].matrixWorld));}
   var pU=rp('LeftUpLeg'),pK=rp('LeftLeg'),pA=rp('LeftFoot'),pT=rp('LeftToeBase'),L1=pU.distanceTo(pK),L2=pK.distanceTo(pA),fh=pA.y,ft=Math.max(.08,pT.z-pA.z),k0=Math.atan2(pK.z-pU.z,pU.y-pK.y),k1=Math.atan2(pA.z-pK.z,pK.y-pA.y);
   function reach(F,K,A){var t=K-F+A;return L1*C(F+k0)+L2*C(F-K+k1)+Math.max(fh*C(t)+ft*S(t),fh*C(t)-.05*S(t));}
-  var R0=reach(0,0,0);
+  var R0=reach(0,0,0),LL=L1+L2;
+  function legRot(m,p){var F=key(GT[m].F,p),K=key(GT[m].K,p),t=key(GT[m].ft,p);if(m==='R'){F=.12+(F-.12)*1.38;K=.45+(K-.45)*1.14;}else F=.12+(F-.12)*1.1;F-=k0;K=Math.max(.02,K+k1-k0);return [F,K,t+F-K];}
+  var LIFT=(function(){var o=[],mn=9,i,p,a,b,h;for(i=0;i<=96;i++){p=i/96*2*Math.PI;a=legRot('R',p);b=legRot('R',p+Math.PI);h=key(GT.R.bob,p)*LL-Math.max(reach(a[0],a[1],a[2]),reach(b[0],b[1],b[2]));o.push(h);mn=Math.min(mn,h);}for(i=0;i<=96;i++)o[i]=Math.max(0,o[i]-mn-.02)*.8;return o;})();
   /* 팔: 사람의 실제 걸음 기록(CMU 동작 자료 07, 08 걷기 · 02, 35 달리기)에서 잰 각도. 걷기는 거의 편 팔이 어깨에서 흔들리고, 달리기는 팔꿈치를 직각쯤 접고 뒤로 당긴다 */
   var AR={};function basis(u,w){return new THREE.Matrix4().makeBasis(u,w,u.clone().cross(w));}
   function perp(a,u){return a.addScaledVector(u,-a.dot(u)).normalize();}
@@ -44,15 +46,17 @@ function makeWalker(root){
     ['Index','Middle','Ring','Pinky'].forEach(function(f,i){[[.30,.95],[.42,1.35],[.26,.80]].forEach(function(v,j){var a1=-k*(v[0]+.06*i+(v[1]-v[0])*run),b1=j?0:[.05,0,-.06,-.13][i],h=hd(s),L=Math.hypot(a1,b1);bend(s+'Hand'+f+(j+1),fa.copy(h.u).multiplyScalar(a1/L).addScaledVector(h.n,b1/L),L);});});
     bend(s+'HandThumb1',hd(s).n,.34+.14*run);bend(s+'HandThumb2',hd(s).u,k*(.12+.38*run));bend(s+'HandThumb3',hd(s).u,k*(.12+.43*run));}
   function pose(ph,sp,t){ /* ph 걸음 위상, sp 0 서 있기 · 1 걷기 · 2 달리기 */
-    t=t||0;var w=Math.min(1,sp),run=Math.max(0,sp-1),br=S(t*1.7)*(1-w),lean=.03*w+.07*run,rc=[];
-    [['Left',1],['Right',-1]].forEach(function(a){var s=a[0],k=a[1],p=ph+(k>0?0:Math.PI);
-      function v(n){return (key(WK[n],p)*(1-run)+key(RN[n],p)*run)*w;}
-      var F=v('F'),K=v('K')+.02,A=v('A'),fw=Math.max(0,-S(p));rc.push(reach(F,K,A));
-      rot(s+'UpLeg',-F-lean,0,-k*.045*(1-.4*w));rot(s+'Leg',K);rot(s+'Foot',A);rot(s+'ToeBase',-Math.max(0,Math.min(.6,K-F+A-.15))*w*Math.max(0,-S(p-.3)));
+    t=t||0;var w=Math.min(1,sp),run=Math.max(0,sp-1),br=S(t*1.7)*(1-w),lean=.03*w+.07*run,rc=[];run=run*run*(3-2*run);
+    function g(n){return (key(GT.W[n],ph)*(1-run)+key(GT.R[n],ph)*run)*w;}
+    [['Left',1],['Right',-1]].forEach(function(a){var s=a[0],k=a[1],p=ph+(k>0?0:Math.PI),A0=legRot('W',p),B0=legRot('R',p),
+      F=(A0[0]*(1-run)+B0[0]*run)*w,K=(A0[1]*(1-run)+B0[1]*run)*w+.02,A=(A0[2]*(1-run)+B0[2]*run)*w,ab=(key(GT.W.ab,p)*(1-run)+key(GT.R.ab,p)*run+.045)*w,ft=K-F+A;rc.push(reach(F,K,A));
+      A=Math.max(-.62,Math.min(.62,A));
+      rot(s+'UpLeg',-F-lean,0,k*(ab*.8-.045*(1-.4*w)));rot(s+'Leg',K);rot(s+'Foot',A);rot(s+'ToeBase',-Math.max(0,Math.min(.62,ft-.12))*w*Math.max(0,-S(p-.35)));
       rot(s+'Shoulder',0,-k*S(p)*.10*run,-k*.05);swing(s,k,p,w,run,br);});
-    rot('Hips',lean,S(ph)*(.09+.07*run)*w,C(ph)*(.035-.01*run)*w);rot('Spine',.01*w+.11*run+br*.006,-S(ph)*(.05+.05*run)*w);rot('Spine1',.05*run+br*.012,-S(ph)*(.07+.09*run)*w);rot('Spine2',-.01+br*.010,-S(ph)*(.06+.07*run)*w);
-    rot('Neck',-.02*w-.10*run,S(ph)*(.05+.06*run)*w);rot('Head',-.02-.10*run+br*.008,S(ph)*(.05+.03*run)*w+S(t*.45)*.10*(1-w));
-    var h=B.Hips,d=rc[0]-rc[1],m=(rc[0]+rc[1]+Math.sqrt(d*d+.0012))/2-.017-R0;h.position.copy(P0.Hips);h.position.y+=(m+run*(.075*Math.max(0,C(2*(ph-5.15)))-.012))*w+br*.002;
+    var hy=g('hy')*1.1,hr=g('hr'),cy=g('cy')*.8+S(ph)*.05*w,cr=g('cr')*.7,tw=(cy-hy)/3,tr=(cr-hr)/3;
+    rot('Hips',lean,hy,hr);rot('Spine',.01*w+.10*run+br*.006,tw,tr);rot('Spine1',.05*run+br*.012,tw,tr);rot('Spine2',-.01+br*.010,tw,tr);
+    rot('Neck',-.02*w-.10*run,-cy*.5,-cr*.5);rot('Head',-.02-.10*run+br*.008,-cy*.4+S(t*.45)*.10*(1-w),-cr*.4);
+    var h=B.Hips,d=rc[0]-rc[1],m=(rc[0]+rc[1]+Math.sqrt(d*d+.0012))/2-.017-R0;h.position.copy(P0.Hips);h.position.y+=(m+run*key(LIFT,ph))*w+br*.002;h.position.x-=C(ph)*.018*w*(1-.5*run);
   }
   /* ---- 손에 쥐기: 손이 갈 자리와 물건 방향을 주면 팔꿈치와 손목을 맞춘다 ---- */
   function V(x,y,z){return new THREE.Vector3(x,y,z);}
@@ -80,8 +84,8 @@ function makeWalker(root){
   return {pose:pose,B:B,rot:rot,grip:grip,at:at};
 }
 /* 걸음 빠르기에 맞는 위상 속도와 동작 단계 */
-window.gaitRate=gaitRate;function gaitRate(v){return 5.2+2.3*Math.min(1,v/1.7)+.42*Math.max(0,v-1.8);}
-function gaitSp(v){return v<.12?0:v<2.1?Math.min(1,v/1.7):1+Math.min(1,(v-2.1)/3);}
+window.gaitRate=gaitRate;function gaitRate(v){return v<=1.8?6.9*Math.pow(Math.max(.05,v)/1.7,.4):Math.min(11.8,7.05+1.75*(v-1.8));} /* 딛은 발이 땅에서 미끄러지지 않는 빠르기(gaitslip.js 로 잰다) */
+function gaitSp(v){return v<.12?0:v<2.1?Math.min(1,Math.pow(v/1.7,.6)):1+Math.min(1,(v-2.1)/1.9);}
 /* 무기 드는 자세. o:{kind,mesh,L(지팡이 아래 끝에서 쥔 곳까지)} */
 function makeHold(W,g){
   var V=function(x,y,z){return new THREE.Vector3(x,y,z);},UP=V(0,1,0),ml=function(a,b,t){return a+(b-a)*t;},sm=function(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);},q=new THREE.Quaternion(),ab=0,sway=0;
