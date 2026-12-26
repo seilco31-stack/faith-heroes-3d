@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>믿음의 영웅들 홍보영상</title>
+<!-- 2D 게임 홍보영상 공유용 페이지. 2D 게임 주소(/-/)는 메신저에서 깨질 수 있어 여기에 둔다. 영상 파일은 2D 저장소의 video/promo.mp4를 그대로 쓴다. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="성경 속 그 길을, 직접 걷다. 약 1분 37초 예고편">
+<meta property="og:type" content="website"><meta property="og:title" content="믿음의 영웅들 · 그들이 온다"><meta property="og:description" content="성경 속 그 길을, 직접 걷다. 약 1분 37초 예고편">
+<meta property="og:url" content="https://seilco31-stack.github.io/faith-heroes-3d/promo/"><meta property="og:image" content="https://seilco31-stack.github.io/faith-heroes-3d/promo/cover.jpg"><meta property="og:image:width" content="640"><meta property="og:image:height" content="360">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#000;color:#f6e7c4;font:700 17px/1.4 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+main{position:relative;width:min(100vw,177.78vh)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding-bottom:5%;font:inherit}
+button[hidden]{display:none}
+span{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:99px;background:#f0c266;color:#1d1000}
+@media(max-width:600px){span{padding:9px 20px;font-size:15px}}
+button:focus-visible span,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a{color:#f0c266;padding:12px 18px}
+@media(orientation:landscape) and (max-height:560px){a{display:none}}
+</style></head><body>
+<main><video id="v" src="../../-/video/promo.mp4?v=3" poster="cover.jpg" playsinline preload="metadata" aria-label="믿음의 영웅들 홍보영상"></video>
+<button id="p" type="button"><span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9L0 18z" fill="currentColor"/></svg>소리와 함께 재생</span></button></main>
+<a href="../../-/">게임 하러 가기</a>
+<script>{const v=document.getElementById('v'),p=document.getElementById('p');
+p.addEventListener('click',()=>{v.controls=true;p.hidden=true;v.play().catch(()=>{});});}</script>
+</body></html>
