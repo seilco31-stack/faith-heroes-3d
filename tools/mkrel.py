@@ -40,6 +40,7 @@ SOFTWARE.
 Lion, camel, goat, hen, birds, and the buildings, terrain and water of every land: made for this game
 ''')
 shutil.rmtree('rel/img',ignore_errors=True); shutil.copytree('game/img','rel/img')
+shutil.rmtree('rel/amb',ignore_errors=True); shutil.copytree('game/amb','rel/amb')
 shutil.rmtree('rel/music',ignore_errors=True); shutil.copytree('game/music','rel/music'); shutil.copy('/root/site2d/music/CREDITS.txt','rel/music/')
 shutil.rmtree('rel/audio',ignore_errors=True); shutil.copytree('game/audio','rel/audio')
 open('rel/audio/CREDITS.txt','w').write("""Voices: recorded for the 2D game (Typecast voices), cut line by line by tools/audio/sync.py

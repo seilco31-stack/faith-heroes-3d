@@ -6385,7 +6385,7 @@ var BGM=(function(){
   var _mt=musicTick; musicTick=function(){ if(lyreT>0||(on&&bad[want]>Date.now()&&!cur)) _mt(); else if(AU.ctx) AU.next=0; level(); };
   var b=document.createElement('button'); b.id='bgBtn'; b.className='btn mbtn'; function lab(){ b.textContent=on?'배경 음악: 켜짐':'배경 음악: 꺼짐'; } lab(); $('voBtn').after(b);
   b.addEventListener('click',function(){ on=!on; lab(); tick(); try{ localStorage.setItem('bible-music',on?'on':'off'); }catch(_){} });
-  return {duck:duck,kind:kind,log:log,mood:SCN,state:function(){ return {cur:cur&&cur.n,want:want,busy:busy,sc:sc,rest:rest,kind:kind(),v:bus&&bus._v}; }};
+  return {duck:duck,kind:kind,log:log,decode:decode,mood:SCN,state:function(){ return {cur:cur&&cur.n,want:want,busy:busy,sc:sc,rest:rest,kind:kind(),v:bus&&bus._v}; }};
 })();
 if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ return AU.ctx; }; }
 
@@ -6399,6 +6399,15 @@ if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ re
   var N='windsoft .45 7;fire .22 6;leaves .25;wings .15', M='rooster .4;dove .45;birds .5', P2={prison:'chain .25;drip .35;steps .2 3',den:'drip .35;growl .25;stones .2',court:'harp .3;steps .2 3;murmur .2 6',hall:'harp .3;steps .2 3;murmur .2 6'};
   Object.keys(A).forEach(function(k){ A[k]=sp(A[k]); }); Object.keys(P2).forEach(function(k){ P2[k]=sp(P2[k]); }); N=sp(N); M=sp(M);
   function sp(s){ return s.split(';').map(function(q){ q=q.split(' '); return [q[0],+q[1],+q[2]||0]; }); }
+  /* 늘 깔리는 배경 소리: amb/*.mp3 는 42초이고 뒤 2초가 앞과 같아서 40초마다 이으면 이음새가 없다 */
+  var BED={town:'town',green:'field',hill:'garden',dry:'desert',shore:'sea',city:'palace',wild:'desert',room:'camp'}, BEDW={prison:'cave',den:'den',cherith:'river',court:'palace',hall:'palace',eden:'garden',redsea:'sea'}, bed=null, want='', load='', wait=0;
+  function bedName(){ var k=BGM.kind(); if(BEDW[where]&&(where!=='cherith'||!isNight())) return BEDW[where]; if(k==='room') return BED.room; return isNight()&&k!=='shore'?'night':hour>=5&&hour<7&&k!=='shore'?'dawn':BED[k]||'field'; }
+  function bedTick(){ var c=AU.ctx; if(!c||c.state!=='running'||document.hidden||!started) return; var t=c.currentTime;
+    if(!CINE.on()) want=bedName(); if(bed){ var v=SND.ducked()?.2:CINE.on()?.3:.5; if(bed.v!==v){ bed.v=v; bed.g.gain.setTargetAtTime(v,t,1); } }
+    if(!want||load===want||bed&&bed.n===want||wait>Date.now()) return; var n=load=want;
+    fetch('amb/'+n+'.mp3?v=1').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(BGM.decode).then(function(b){ if(load!==n) return; load=''; if(want!==n) return; var c=AU.ctx, t=c.currentTime, s=c.createBufferSource(), g=c.createGain(); if(bed){ var o=bed; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0,t,1); o.s.stop(t+6); }
+      s.buffer=b; s.loop=true; s.loopStart=1; s.loopEnd=Math.min(41,b.duration); s.connect(g); g.connect(AU.master); g.gain.value=0; s.start(t); bed={n:n,s:s,g:g,v:-1}; },function(){ if(load===n) load=''; wait=Date.now()+20000; }); }
+  setInterval(bedTick,500); BGM.bed=function(){ return bed&&bed.n; };
   var t=5, last='';
   var _amb=ambTick; ambTick=function(dt){ _amb(dt); if(!AU.ctx||AU.muted||CINE.on()||dlg||!started) return; if((t-=dt)>0) return; t=4+Math.random()*8;
     var k=BGM.kind(), L=P2[where]||(k==='room'?A.room:isNight()?N:hour>=5&&hour<7?M:A[k])||A.town, q=L[Math.floor(Math.random()*L.length)]; if(q[0]===last&&L.length>1) q=L[(L.indexOf(q)+1)%L.length]; last=q[0];

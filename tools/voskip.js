@@ -31,5 +31,5 @@ while(g++<60&&scenes<3){let s=await st();
  if(s.d){const B=await box('#dlgBtns button'),k=B[0];if(k){lastBtn=[(k[0]+k[2])/2,(k[1]+k[3])/2];B.forEach(q=>{if(hit(q,I))ov.add('첫 건너뛰기~'+q[4])});if(touch)await tap(...lastBtn);else await p.keyboard.press('Space')}await run(330);continue}
  await p.evaluate(()=>{const c=__dev.camp(),P=__dev.W().P,r=c.type==='talk'&&__dev.W().npcs.find(r=>r.id===c.npc),t=r?[r.x,r.z]:null;if(c.area&&c.area!==c.where)__dev.warp(c.area);if(t){P.x=t[0]+.9;P.z=t[1]+.9}else if(c.at){P.x=c.at[0];P.z=c.at[1]}else if(c.pts&&c.pts.length){const q=c.pts[c.got?0:0];P.x=q[0];P.z=q[1]}});await run(400);
  const A=(await box('#actBtn'))[0];if(A){if(touch)await tap((A[0]+A[2])/2,(A[1]+A[3])/2);else await p.keyboard.press('KeyE')}await run(400)}
-no('건너뛰기와 대화 단추가 겹치지 않음'+[...ov],!ov.size);out.push('장면 '+scenes+' BGM '+await p.evaluate(()=>JSON.stringify(__dev.BGM.state())+__dev.BGM.log));
+no('건너뛰기와 대화 단추가 겹치지 않음'+[...ov],!ov.size);out.push('장면 '+scenes+' BGM '+await p.evaluate(()=>JSON.stringify(__dev.BGM.state())+__dev.BGM.bed()+' '+__dev.BGM.log));
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT});console.log((process.env.CHAR||'')+' '+process.argv.slice(2).join(' ')+'\n  '+out.join('\n  '));await b.close()})().catch(e=>{console.log('시험 멈춤',e.message.slice(0,300));process.exit(1)});
