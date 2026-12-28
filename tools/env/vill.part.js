@@ -74,10 +74,11 @@ var VL=null;
   function heroSrc(id,cb){ if(id===CHAR_ID&&src.hero) return cb(src.hero); if(id==='david'&&window.__davidSrc) return cb(window.__davidSrc); if(HS[id]) return cb(HS[id]); if(HWAIT[id]) return HWAIT[id].push(cb); HWAIT[id]=[cb];
     var sc=document.createElement('script'), dv=id==='david', V=dv?'DAVID_GLB':'HERO_GLB'; sc.src='models/'+(dv?'david':'h_'+id)+'.js'; function out(S){ var L=HWAIT[id]; delete HWAIT[id]; if(S){ HS[id]=S; HORD.push(id); if(HORD.length>(LOW?3:6)){ var old=HORD.shift(); HS[old].traverse(function(o){ if(o.isMesh){ o.geometry.dispose(); ['map','normalMap'].forEach(function(k){ if(o.material[k]) o.material[k].dispose(); }); } }); delete HS[old]; } } L.forEach(function(f){ f(S); }); }
     sc.onload=function(){ var b=atob(window[V]||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window[V]=null; if(!u.length) return out(null); new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ prep(gl.scene); if(dv){ var P0=THREE.SkeletonUtils.clone(gl.scene); fixDavid(gl.scene,makeWalker(gl.scene)); out(P0); } else { puff(gl.scene); drape(gl.scene); out(gl.scene); } },function(){ out(null); }); }; sc.onerror=function(){ out(null); }; document.head.appendChild(sc); }
-  VL.hero=function(id,sk,cb){ heroSrc(id,function(S){ if(!S) return cb(null); var m=THREE.SkeletonUtils.clone(S), g=new THREE.Group(); paint(m,id,wearOf(id,sk)); g.add(m); var W=makeWalker(m); bodyOf(m,W,id); if(sk&&sk.x) headGear(m,W,sk.x); cb({id:id,g:g,m:m,W:W}); }); };
+  VL.src=heroSrc;
+  VL.hero=function(id,sk,cb){ heroSrc(id,function(S){ if(!S) return cb(null); var m=THREE.SkeletonUtils.clone(S), g=new THREE.Group(); paint(m,id,wearOf(id,sk)); g.add(m); var W=makeWalker(m); bodyOf(m,W,id); FACE.apply(m,id,W); if(sk&&sk.x) headGear(m,W,sk.x); cb({id:id,g:g,m:m,W:W}); }); };
   VL.folk=function(o){ var f={o:o,g:new THREE.Group(),base:[]}; if(o.scale) f.g.scale.setScalar(o.scale); return build(f)?{g:f.g,m:f.real.m,W:f.real.W}:null; };
   /* 게임 속 주인공에게 고른 옷을 입힌다 */
-  VL.rewear=function(){ var sk=VL.skin(CHAR_ID); if(IS_DAVID){ var D=window.__david; if(!D) return; if(!D.o){ D.o={}; D.m.traverse(function(e){ if(e.isMesh&&e.material.name) D.o[e.uuid]=[e.material,e.visible]; }); } D.m.traverse(function(e){ var q=D.o[e.uuid]; if(q){ e.material=q[0]; e.visible=q[1]; } }); if(D.hg){ D.hg.parent.remove(D.hg); D.hg=null; } if(sk){ paint(D.m,'david',wearOf('david',sk)); if(sk.x) D.hg=headGear(D.m,D.W,sk.x); } }
+  VL.rewear=function(){ var sk=VL.skin(CHAR_ID); if(IS_DAVID){ var D=window.__david; if(!D) return; if(!D.o){ D.o={}; D.m.traverse(function(e){ if(e.isMesh&&e.material.name) D.o[e.uuid]=[e.material,e.visible]; }); } D.m.traverse(function(e){ var q=D.o[e.uuid]; if(q){ e.material=q[0]; e.visible=q[1]; } }); if(D.hg){ D.hg.parent.remove(D.hg); D.hg=null; } if(sk) paint(D.m,'david',wearOf('david',sk)); FACE.apply(D.m,'david',D.W); if(sk&&sk.x) D.hg=headGear(D.m,D.W,sk.x); }
     else if(player.real){ player.g.remove(player.real.m); player.real=null; } };
   function lowOf(e){ var g=e.geometry; if(!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.min.y; }
   function build(f){
@@ -91,7 +92,7 @@ var VL=null;
       e.material=a; if(HR){ if((n==='hair'&&HR.cover)||(/^(hair|locks)$/.test(n)&&HR.sk&&HR.sk.x&&(HR.sk.x.helm||HR.sk.x.nemes))||(/^headwear/.test(n)&&HR.sk&&HR.sk.x&&(HR.sk.x.crown||HR.sk.x.helm||HR.sk.x.nemes))) e.visible=false; e.userData.on=e.visible; if(/eye|brow/.test(n)) e.castShadow=false; return; }
       if(n==='cover') e.visible=cov!=null; else if(n==='cord') e.visible=cov!=null&&!fem; else if(n==='hair') e.visible=cov==null; else if(n==='beard') e.visible=!!o.beard&&(k==='old'||h%3===0); else if(n==='mantle') e.visible=o.mantle!=null;
       e.userData.on=e.visible; if(/eye|brow/.test(n)) e.castShadow=false; });
-    var W=makeWalker(m); if(HR) bodyOf(m,W,CHAR_ID); if(HR&&HR.sk&&HR.sk.x) headGear(m,W,HR.sk.x); f.base.forEach(function(c){ c.visible=false; }); f.g.add(m);
+    var W=makeWalker(m); if(HR) bodyOf(m,W,CHAR_ID); FACE.apply(m,HR?CHAR_ID:k,HR?W:null); if(HR&&HR.sk&&HR.sk.x) headGear(m,W,HR.sk.x); f.base.forEach(function(c){ c.visible=false; }); f.g.add(m);
     if(k==='boy') W.B.Head.scale.setScalar(1.05); else if(!HR) W.B.Spine1.scale.x=1+((h>>3)%9-4)*.008;
     if(RW&&f!==player&&!f.staffM&&!f.arms&&o.carry===undefined&&!o.id&&k!=='boy'&&(fem?h%5<2:h%7===0)) o.carry=fem&&h%5===0?'jar':'basket';
     f.real={W:W,m:m,k:k,h:h,hy:0,sp:0,ph:h%6,t:h%17,x:f.g.position.x,z:f.g.position.z}; return true;
