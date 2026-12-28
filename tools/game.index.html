@@ -176,7 +176,10 @@
     background:rgba(6,4,2,.88);transition:opacity .9s}
   #introText{max-width:330px;min-height:110px;text-align:center;white-space:pre-line;font-size:20px;line-height:1.8;color:#f3e6c4;opacity:0;transition:opacity .5s}
   #introText.on{opacity:1}
-  #introSkip{position:absolute;right:18px;bottom:22px}
+  #introSkip{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));opacity:0;pointer-events:none;transition:opacity .4s}
+  #introSkip.on{opacity:1;pointer-events:auto}
+  #tapGo{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(20,14,6,.62),rgba(8,5,2,.94));color:#fff;text-align:center;cursor:pointer;touch-action:manipulation}
+  #tapGo b{font-size:clamp(30px,6vw,52px);letter-spacing:.08em;color:#ffe2a0}#tapGo span{font-size:18px}#tapGo small{font-size:14px;opacity:.75}
   @keyframes fin{from{opacity:0}}
   /* 화면 영역: 왼쪽 위(상태) · 오른쪽 위(지도·메뉴) · 가운데(알림) · 아래(조작) */
   #hudL{position:fixed;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
@@ -363,6 +366,7 @@
 (function(){
 'use strict';
 var DEVMODE=location.hash==='#dev'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var QUIET=DEVMODE&&!/[?&]tap\b/.test(location.search);   /* 자동 시험은 여는 글을 건너뛴다. ?tap 이면 손님과 똑같이 */
 /* 맵 배치 고정: 세상을 짓는 동안에는 정해진 순서의 난수를 쓰고, 다 지은 뒤 원래 난수로 돌려놓는다 */
 var _nativeRandom=Math.random, _worldSeed=20261121;
 Math.random=function(){ _worldSeed|=0; _worldSeed=_worldSeed+0x6D2B79F5|0; var t=Math.imul(_worldSeed^_worldSeed>>>15,1|_worldSeed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
@@ -1218,8 +1222,18 @@ function floatText(t,cls){
   $('floats').appendChild(d); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },900);
 }
 function addBtn(parent,label,fn,primary){
-  var b=document.createElement('button'); b.textContent=label; b.className=primary?'btn pri':'btn'; b.addEventListener('click',fn); parent.appendChild(b); return b;
+  var b=document.createElement('button'); b.textContent=label; b.className=primary?'btn pri':'btn'; b._born=performance.now(); b.addEventListener('click',fn); parent.appendChild(b); return b;
 }
+/* 손을 떼는 순간 그 자리에 새로 뜬 단추가 함께 눌리지 않게, 누르기 시작한 그 단추만 눌린 것으로 친다 */
+(function(){
+  var from=null;
+  function btn(e){ return e.target&&e.target.closest?e.target.closest('button'):null; }
+  window.addEventListener('pointerdown',function(e){ from=btn(e); },true);
+  window.addEventListener('click',function(e){
+    if(!e.isTrusted||!e.detail) return; var b=btn(e); if(!b) return;
+    if(b!==from||(b._born&&performance.now()-b._born<250)){ e.stopImmediatePropagation(); e.preventDefault(); }
+  },true);
+})();
 
 /* --- 일: 물 긷기, 양 몰기, 잠 --- */
 function drawWater(){
@@ -1778,16 +1792,16 @@ function playIntro(done){
   var el=$('intro'), p=$('introText'), i=0, timer=null, over=false;
   var lines=CH.intro||['유다 땅, 베들레헴.','나는 다윗.\n이새의 여덟 아들 가운데 막내다.','형들이 집안의 일을 맡는 동안\n나는 들에서 아버지의 양을 친다.','아무도 눈여겨보지 않는 목동.\n그러나 주님은 사람의 중심을 보신다.'];
   el.style.display='flex'; el.style.opacity=1; uiOpen=true;
-  function end(){ if(over) return; over=true; clearTimeout(timer); el.style.opacity=0; setTimeout(function(){ el.style.display='none'; },900); uiOpen=false; done(); }
+  function end(){ if(over) return; over=true; clearTimeout(timer); $('introSkip').classList.remove('on'); el.style.opacity=0; setTimeout(function(){ el.style.display='none'; },900); uiOpen=false; done(); }
   function next(){
     if(i>=lines.length){ end(); return; }
     p.classList.remove('on');
     timer=setTimeout(function(){ if(over) return; p.textContent=lines[i++]; p.classList.add('on'); if(AU.ctx) pluck(293.66*ratio([0,2,4,7][i-1]||0),AU.ctx.currentTime,0.25); timer=setTimeout(next,3600); },550);
   }
-  $('introSkip').onclick=end; next();
+  var sk=$('introSkip'); sk.classList.remove('on'); setTimeout(function(){ if(!over) sk.classList.add('on'); },1000); sk.onclick=end; next();
 }
 function beginStory(){
-  if(!seen.intro&&!DEVMODE){ markSeen('intro');
+  if(!seen.intro&&!QUIET){ markSeen('intro');
     playIntro(function(){ showBanner('제1장 · 베들레헴의 목동'); showHint('금색 ! 표시가 있는 주민에게 다가가 말을 걸어 보세요',5); });
   }
 }
@@ -3129,7 +3143,7 @@ function renderChars(){
 function startGame(){
   $('start').style.display='none'; started=true; auInit();
   if(IS_DAVID) beginStory();
-  else if(!seen.intro&&!DEVMODE){ markSeen('intro'); playIntro(function(){ showBanner('제'+(camp.ch+1)+'장 · '+chap().n); var s=step(); if(s) showHint('목표 · '+s.o,6); }); }
+  else if(!seen.intro&&!QUIET){ markSeen('intro'); playIntro(function(){ showBanner('제'+(camp.ch+1)+'장 · '+chap().n); var s=step(); if(s) showHint('목표 · '+s.o,6); }); }
   else { var s=step(); if(s) setTimeout(function(){ showHint('목표 · '+s.o,5); },1200); }
   showHint(isTouch?'왼쪽 스틱으로 걷고, 오른쪽 스틱으로 둘러보세요':'WASD로 걷고, 마우스로 드래그해 둘러보세요 · Shift 달리기',5);
   layoutHud();
@@ -3142,7 +3156,18 @@ $('btnLoad').addEventListener('click',function(){
   bootInto(SEL,'continue');
 });
 renderChars();
-if(BOOT){ startGame(); window.addEventListener('pointerdown',function f(){ auInit(); window.removeEventListener('pointerdown',f); }); window.addEventListener('keydown',function f2(){ auInit(); window.removeEventListener('keydown',f2); }); }
+/* 인물을 바꾸면 화면을 새로 여는데, 브라우저는 한 번 누르기 전에는 소리를 막는다.
+   그대로 시작하면 첫 이야기의 목소리가 빠지므로, 소리가 막혀 있으면 한 번 누른 뒤에 시작한다 */
+function bootStart(){
+  if(QUIET){ startGame(); return; }
+  auInit(); setTimeout(function(){
+    if(!AU.ctx||AU.ctx.state==='running'){ startGame(); return; }
+    var d=document.createElement('div'); d.id='tapGo'; d.innerHTML='<b></b><span>화면을 누르면 이야기가 시작돼요</span><small>목소리와 음악이 함께 나와요</small>'; d.firstChild.textContent=CH.n||'다윗'; document.body.appendChild(d);
+    function go(e){ if(!d.parentNode) return; if(e.type==='keydown'){ if(e.repeat||/^(Shift|Control|Alt|Meta|Tab)/.test(e.key)) return; e.stopImmediatePropagation(); e.preventDefault(); } window.removeEventListener('keydown',go,true); d.remove(); startGame(); }
+    d.addEventListener('click',go); window.addEventListener('keydown',go,true);
+  },250);
+}
+if(BOOT) bootStart();
 if(window.__dev){
   window.__dev.camp=function(){ var s=step(), o={char:CHAR_ID,ch:camp.ch,st:camp.st,done:camp.done,lock:camp.lock,where:where,f:camp.f,got:camp.got.length,t:camp.t}; if(s){ o.type=s.t; o.npc=s.npc; o.area=sArea(s); o.o=s.o; o.ok=s.q?s.q.filter(function(q){ return q[1]; })[0][0]:(s.y||'알겠습니다'); if(s.at){ var w=sPos(s,s.at); o.at=[w.x,w.z]; } if(s.pts) o.pts=s.pts.map(function(p){ var w=sPos(s,p); return [w.x,w.z]; }); } return o; };
   window.__dev.killall=function(){ camp.en.forEach(function(e){ if(e.alive) damageEnemy(e,999); }); };
@@ -5299,13 +5324,16 @@ var CINE=(function(){
   var S=Math.sin, C=Math.cos, PI=Math.PI, cur=null, SC={}, fov0=0, pitF=false, PITD=3.2;
   var st=document.createElement('style'); st.textContent='#cine{position:fixed;inset:0;z-index:40;pointer-events:none;display:none}#cine i{position:absolute;left:0;right:0;height:0;background:#000;transition:height .45s ease}#cine .a{top:0}#cine .b{bottom:0}body.cine #cine{display:block}#cine.in i{height:11vh}'+
     '#cineSub{position:absolute;left:50%;bottom:calc(11vh + 14px);transform:translateX(-50%);width:min(760px,88vw);text-align:center;color:#fff;font-size:clamp(16px,2.1vw,23px);line-height:1.5;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8);word-break:keep-all}#cineSub b{color:#ffd98a;margin-right:.5em;font-weight:700}'+
-    '#cineSkip{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(11vh + 10px);pointer-events:auto;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:9px 16px;font-size:14px;min-height:40px}'+
+    '#cineSkip{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(11vh + 10px);pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:9px 16px;font-size:14px;min-height:40px}#cineSkip.on{pointer-events:auto;opacity:1}#cineSkip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,216,74,.55)}#cineSkip.hold:before{width:100%;transition:width .7s linear}'+
     '#cineBlack,#cineTint{position:absolute;inset:0;opacity:0;height:auto!important}#cineBlack{background:#000}#cine.dream #cineTint{opacity:1;background:radial-gradient(ellipse at center,rgba(255,244,214,0) 38%,rgba(222,232,255,.55) 72%,rgba(240,244,255,.95) 100%)}#cineTitle{position:absolute;left:0;right:0;top:38%;text-align:center;color:#fff;opacity:0;text-shadow:0 2px 8px #000,0 0 24px rgba(0,0,0,.7);font-size:clamp(28px,5vw,58px);font-weight:700;letter-spacing:.06em}#cineTitle small{display:block;font-size:max(14px,.36em);color:#ffd98a;letter-spacing:.3em;margin-bottom:.5em}body.cine>*:not(#view):not(canvas):not(#cine):not(#fade):not(#mid){visibility:hidden!important}body.cine #hint,body.cine #thought,body.cine #enemy{display:none!important}'+
     '#goalTag{position:fixed;left:0;top:0;z-index:4;pointer-events:none;display:none;color:#ffe9a8;font-size:13px;font-weight:700;text-align:center;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}#goalTag:before{content:"";display:block;width:11px;height:11px;margin:0 auto 5px;background:#ffd84a;border:2px solid #3a2a10;transform:rotate(45deg)}'+
     '#goalLine{position:fixed;left:50%;bottom:17vh;transform:translateX(-50%);z-index:4;pointer-events:none;opacity:0;transition:opacity .4s;color:#fff;font-size:clamp(16px,1.9vw,21px);text-align:center;width:min(640px,64vw);text-shadow:0 1px 3px #000,0 0 9px #000;word-break:keep-all}@media(orientation:portrait){#goalLine{bottom:36vh;width:84vw}}#goalLine.on{opacity:1}#goalLine b{color:#ffd84a}body.dlgopen #goalLine,body.dlgopen #goalTag,body.cine #goalLine,body.cine #goalTag{opacity:0!important}'; document.head.appendChild(st);
   var box=document.createElement('div'); box.id='cine'; box.innerHTML='<div id="cineTint"></div><div id="cineBlack"></div><div id="cineTitle"></div><i class="a"></i><i class="b"></i><div id="cineSub"></div><button id="cineSkip"></button>'; document.body.appendChild(box);
-  $('cineSkip').textContent=isTouch?'건너뛰기 »':'건너뛰기 (Space)'; $('cineSkip').addEventListener('click',function(){ skip(); });
-  window.addEventListener('keydown',function(e){ if(!cur) return; e.stopImmediatePropagation(); e.preventDefault(); if(!e.repeat&&(e.code==='Space'||e.code==='Escape')) skip(); },true);
+  $('cineSkip').textContent=isTouch?'건너뛰기 »':'건너뛰기 (Space 길게)'; $('cineSkip').addEventListener('click',function(){ this.blur(); skip(); });
+  /* 대화를 넘기던 Space 가 이어서 나온 장면까지 건너뛰지 않게, 장면은 0.7초 동안 눌러야 건너뛴다 */
+  var holdT=0; function unhold(){ clearTimeout(holdT); holdT=0; $('cineSkip').classList.remove('hold'); }
+  window.addEventListener('keyup',function(e){ if(e.code==='Space'||e.code==='Escape') unhold(); },true); window.addEventListener('blur',unhold);
+  window.addEventListener('keydown',function(e){ if(!cur) return; e.stopImmediatePropagation(); e.preventDefault(); if(!e.repeat&&!holdT&&cur.all>=1&&(e.code==='Space'||e.code==='Escape')){ $('cineSkip').classList.add('hold'); holdT=setTimeout(function(){ unhold(); skip(); },700); } },true);
   function sub(s){ var d=$('cineSub'); d.textContent=''; if(!s) return; if(s[0]){ var b=document.createElement('b'); b.textContent=s[0]; d.appendChild(b); } d.appendChild(document.createTextNode(s[1])); }
   function ease(k){ return k<=0?0:k>=1?1:k*k*(3-2*k); }
 
@@ -5342,9 +5370,9 @@ var CINE=(function(){
     uiOpen=true; document.body.classList.add('cine'); setTimeout(function(){ if(cur===c) box.classList.add('in'); },30); P.speed=0; next(c);
   }
   function title(t){ var d=$('cineTitle'); d.textContent=''; d.style.opacity=0; if(!t) return; var s=document.createElement('small'); s.textContent=t[0]; d.appendChild(s); d.appendChild(document.createTextNode(t[1])); }
-  function next(c){ c.i++; c.t=0; var h=c.shots[c.i]; if(!h){ finish(c); return; } sub(h.sub); title(h.title); box.classList.toggle('dream',!!h.dream); if(typeof SND!=='undefined'&&SND) SND.shot(c,h); if(h.black) $('cineBlack').style.opacity=1; if(h.on) h.on(c); }
-  function finish(c){ if(c.fin) return; c.fin=true; if(typeof SND!=='undefined'&&SND) SND.end(); sub(null); title(null); if(c.end) c.end(c); var s=c.s; c.hold=!!(s&&(s.go||s.fade)); if(!c.hold) stop(); c.done(); pitF=!cur&&inPit(); if(pitF) P.b=P.bv=-PITD; }
-  function skip(){ var c=cur; if(!c||c.fin||c.all<.5) return; finish(c); }
+  function next(c){ c.i++; c.t=0; c.hold0=0; var h=c.shots[c.i]; if(!h){ finish(c); return; } sub(h.sub); title(h.title); box.classList.toggle('dream',!!h.dream); if(typeof SND!=='undefined'&&SND) SND.shot(c,h); if(h.black) $('cineBlack').style.opacity=1; if(h.on) h.on(c); }
+  function finish(c){ if(c.fin) return; c.fin=true; unhold(); $('cineSkip').classList.remove('on'); if(typeof SND!=='undefined'&&SND) SND.end(); sub(null); title(null); if(c.end) c.end(c); var s=c.s; c.hold=!!(s&&(s.go||s.fade)); if(!c.hold) stop(); c.done(); pitF=!cur&&inPit(); if(pitF) P.b=P.bv=-PITD; }
+  function skip(){ var c=cur; if(!c||c.fin||c.all<1) return; finish(c); }
   function stop(){ var c=cur; if(!c) return; cur=null; c.L.forEach(function(a){ var f=a.f; f.cine=0; f.act=a.s[3]||null; if(f===player){ P.y=0; P.speed=0; return; } if(c.X.indexOf(f.g)>=0) return; if(!a.keep){ if(a.r){ a.r.x=a.s[0]; a.r.z=a.s[1]; a.r.face=a.r.home=a.s[2]; } f.g.position.set(a.s[0],groundY(a.s[0],a.s[1]),a.s[1]); f.g.rotation.y=a.s[2]; if(f.real){ f.real.x=a.s[0]; f.real.z=a.s[1]; } } });
     c.X.forEach(function(o){ scene.remove(o); if(makeFigure.all){ for(var i=makeFigure.all.length-1;i>=0;i--) if(makeFigure.all[i].g===o) makeFigure.all.splice(i,1); } }); c.undo.forEach(function(f){ f(); });
     if(c.home&&!(c.s&&c.s.go)){ where=c.home.w; inside=c.home.i; var p0=c.L[0]; if(!c.stay){ P.x=p0.s[0]; P.z=p0.s[1]; P.face=p0.s[2]; } } if(c.h0!=null){ hour=c.h0; applyTime(); } box.classList.remove('dream'); $('cineTint').style.opacity=''; $('cineTint').style.background=''; $('cineBlack').style.opacity=0;
@@ -5355,7 +5383,9 @@ var CINE=(function(){
   function inPit(){ if(CHAR_ID!=='joseph'||where!=='hebron') return false; var s=step(); return !!(s&&s.pit); }
   var hidPit=false;
   function pre(dt){
-    if(cur){ uiOpen=true; cur.all+=dt; if(!cur.fin){ cur.t+=dt; var h=cur.shots[cur.i]; if(h&&h.up) h.up(cur,Math.min(1,cur.t/h.t),cur.t,dt); if(h&&cur.t>=h.t) next(cur); } if(cur){ cur.L.forEach(function(a){ stepA(a,dt); }); cur.run.forEach(function(f){ f(dt,cur.all); }); if(cur.HD) cur.HD.forEach(function(f){ if(f.cineHid) f.g.visible=false; }); } return; }
+    if(cur){ uiOpen=true; cur.all+=dt; if(cur.all>=1&&!cur.fin&&!cur.sk){ cur.sk=1; $('cineSkip').classList.add('on'); } if(!cur.fin){ var h=cur.shots[cur.i]; cur.t+=dt;
+      /* 목소리를 아직 받는 중이면 읽을 시간을 남겨 두고 기다린다 (인터넷이 느릴 때) */
+      if(cur.hold0&&h) cur.t=Math.max(cur.t-dt,Math.min(cur.t,h.t-cur.hold0)); if(h&&h.up) h.up(cur,Math.min(1,cur.t/h.t),cur.t,dt); if(h&&cur.t>=h.t) next(cur); } if(cur){ cur.L.forEach(function(a){ stepA(a,dt); }); cur.run.forEach(function(f){ f(dt,cur.all); }); if(cur.HD) cur.HD.forEach(function(f){ if(f.cineHid) f.g.visible=false; }); } return; }
     pitF=inPit(); if(pitF){ var p=pitC(), dx=P.x-p[0], dz=P.z-p[1], d=Math.hypot(dx,dz); if(d>.75){ P.x=p[0]+dx/d*.75; P.z=p[1]+dz/d*.75; } P.speed=Math.min(P.speed,1.2); P.y=Math.min(P.y,.4); }
   }
   var a6=[0,0,0,0,0,0], v3=new THREE.Vector3(), curF=0;
@@ -6208,21 +6238,23 @@ if(DEVMODE&&window.__dev){ window.__dev.cine=function(){ return CINE.on(); }; wi
    audio/audio.json = {voice:{'인물:글자해시':[초, 판]}, sfx:{이름: 판}}. 2D 게임의 녹음을 tools/audio/sync.py 가 잘라 넣는다.
    대사 글자가 녹음과 똑같을 때만 목소리가 난다. 파일을 못 받으면 예전 합성음과 자막만으로 그대로 돌아간다. */
 var SND=(function(){
-  var man={voice:{},sfx:{}}, buf={}, st={}, order=[], cur=null, bus={}, live=[], voOn=true, sig='', log=[];
+  var man={voice:{},sfx:{}}, buf={}, st={}, tri={}, keep={}, order=[], cur=null, bus={}, live=[], voOn=true, sig='', log=[];
   try{ voOn=localStorage.getItem('bible-voice')!=='off'; }catch(_){}
   function key(t){ var x=0x811c9dc5, i, c; for(i=0;i<t.length;i++){ c=t.charCodeAt(i); x^=c; x=Math.imul(x,0x01000193)>>>0; } return CHAR_ID+':'+('0000000'+x.toString(16)).slice(-8); }
   function get(u){ return fetch(u).then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }); }
   /* 시험판은 파일 수를 줄이려고 소리를 인물별 묶음(audio/pack_*.json, base64)으로 올린다 */
   var PK={}; function packed(k,n){ PK[k]=PK[k]||fetch('audio/pack_'+k+'.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); return PK[k].then(function(o){ var b=atob(o[n]), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u.buffer; }); }
-  function out(k){ var c=AU.ctx; if(!c) return null; if(!bus[k]){ bus[k]=c.createGain(); bus[k].gain.value=k==='vo'?1:k==='amb'?.32:.75; bus[k].connect(AU.master); } return bus[k]; }
-  function duck(on){ var c=AU.ctx; if(!c||!AU.mus) return; var t=c.currentTime, k=on?.18:.7; function g(n,v){ if(n) n.gain.setTargetAtTime(v,t,k); } g(AU.mus,on?.16:.55); g(AU.sfx,on?.5:.8); g(AU.amb,on?.3:.6); g(bus.fx,on?.42:.75); g(bus.amb,on?.16:.32); }
+  function out(k){ var c=AU.ctx; if(!c) return null; if(!bus[k]){ bus[k]=c.createGain(); bus[k].gain.value=k==='vo'||k==='god'?1:k==='amb'?.32:.75; bus[k].connect(AU.master); if(k==='god'){ bus[k].disconnect(); bus[k].connect(out('vo')); var r=c.createConvolver(), w=c.createGain(), n=Math.floor(c.sampleRate*2.2), b=c.createBuffer(2,n,c.sampleRate), h,i,d; for(h=0;h<2;h++){ d=b.getChannelData(h); for(i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2); } r.buffer=b; w.gain.value=.34; bus[k].connect(r); r.connect(w); w.connect(out('vo')); } } return bus[k]; }
+  function duck(on){ var c=AU.ctx; if(!c||!AU.mus) return; var t=c.currentTime, k=on?.18:.7; function g(n,v){ if(n) n.gain.setTargetAtTime(v,t,k); } ducked=!!on; if(typeof BGM!=='undefined'&&BGM) BGM.duck(on); g(AU.mus,on?.16:.55); g(AU.sfx,on?.5:.8); g(AU.amb,on?.3:.6); g(bus.fx,on?.42:.75); g(bus.amb,on?.16:.32); } var ducked=false;
   /* 'v/해시' 는 목소리, 'f/이름' 은 효과음 */
   function load(id){
-    var v=id[0]==='v', n=id.slice(2), m=v?man.voice[n]:man.sfx[n]; if(!m||st[id]||!AU.ctx) return; st[id]=1;
+    var v=id[0]==='v', n=id.slice(2), m=v?man.voice[n]:man.sfx[n]; if(!m||st[id]||!AU.ctx) return; st[id]=1; var sg=sig;
     var p='audio/'+(v?'voice/'+n.replace(':','_'):'sfx/'+n)+'.mp3', ver=v?m[1]:m;
-    (man.pack?packed(v?CHAR_ID:'sfx',v?n.split(':')[1]:n):get(p+'?v='+ver).catch(function(){ return get(p); })).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; order.push(id); if(order.length>70){ var o=order.shift(); delete buf[o]; delete st[o]; } },function(){ st[id]=3; });
+    (man.pack?packed(v?CHAR_ID:'sfx',v?n.split(':')[1]:n):get(p+'?v='+ver).catch(function(){ return get(p); })).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; delete tri[id]; order.push(id); for(var i=0;order.length>80&&i<order.length;){ var o=order[i]; if(keep[o]||cur&&cur.id===o){ i++; continue; } order.splice(i,1); delete buf[o]; delete st[o]; } },
+      /* 못 받으면 조금 뒤에 다시 받는다. 네 번 다 안 되면 20초 쉬었다가 다음에 또 해 본다 */
+      function(){ if(sg!==sig||st[id]!==1) return; var n=tri[id]=(tri[id]||0)+1; if(n<5){ st[id]=4; setTimeout(function(){ if(st[id]===4){ delete st[id]; load(id); } },500*Math.pow(2,n-1)); } else { st[id]=3; setTimeout(function(){ if(st[id]===3){ delete st[id]; delete tri[id]; } },20000); } });
   }
-  function start(id,k,o){ o=o||{}; var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); g.connect(out(k)); s.start(t);
+  function start(id,k,o){ o=o||{}; var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); s.start(t);
     if(o.len){ if(o.len>d){ s.loop=true; s.loopStart=Math.min(.12,d*.1); s.loopEnd=d-.12; } g.gain.setValueAtTime(g.gain.value,t+Math.max(.05,o.len-.7)); g.gain.linearRampToValueAtTime(.0001,t+o.len); s.stop(t+o.len+.05); }
     var e={s:s,g:g,id:id}; live.push(e); s.onended=function(){ var i=live.indexOf(e); if(i>=0) live.splice(i,1); }; log.push(id); if(log.length>400) log.shift(); return e; }
   function fade(e,sec){ if(!e||e.off) return; e.off=1; var t=AU.ctx.currentTime; try{ e.g.gain.cancelScheduledValues(t); e.g.gain.setTargetAtTime(0,t,sec/3); e.s.stop(t+sec*1.6); }catch(_){} }
@@ -6233,8 +6265,8 @@ var SND=(function(){
   /* 줄과 줄 사이에 음악이 커졌다 작아졌다 하지 않게, 장면이나 대화가 다 끝나야 음악을 되돌린다 */
   function hush(sec,all){ if(cur){ clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; } rest(all); }
   function rest(all){ if(all||!(CINE.on()||dlg)) duck(false); }
-  function say(t,begin){ hush(); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
-    (function go(){ if(cur!==me) return; if(buf[id]){ duck(true); me.e=start(id,'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>40) cur=null; else me.w=setTimeout(go,80); })(); return true; }
+  function say(t,begin,who){ hush(); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; if(AU.ctx.state!=='running') wake(); var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
+    (function go(){ if(cur!==me) return; if(!st[id]) load(id); if(buf[id]){ duck(true); me.e=start(id,/하나님|여호와의 음성/.test(who||'')?'god':'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>190){ cur=null; if(begin) begin(0); } else me.w=setTimeout(go,80); })(); return true; }
 
   /* ---------- 효과음 ---------- */
   function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
@@ -6277,22 +6309,22 @@ var SND=(function(){
     d_goliath:'0 gale .6 .35 2;1 stonehit .9 1;2 thud .6 1;2 collapse 1.6 .5;2 quake 1.8 .5;3 cheer 0 1 6;3 run .4 .6;4 cheer .2 .35 6' };
   if(SG&&SG.CUE) for(var ck in SG.CUE) CUE[ck]=SG.CUE[ck];
   var shotCue=null, T={}; Object.keys(CUE).forEach(function(k){ T[k]=CUE[k].split(';').map(function(q){ q=q.split(' '); return {i:+q[0],n:q[1],at:+q[2],g:+q[3],len:+q[4]||0}; }); });
-  function scene(c){ sceneOff(); shotCue=null; (T[c.name]||[]).forEach(function(q){ load('f/'+q.n); }); pre(c.shots.map(function(h){ return h.sub&&h.sub[1]; }).filter(Boolean)); }
+  function scene(c){ sceneOff(); shotCue=null; (T[c.name]||[]).forEach(function(q){ load('f/'+q.n); }); keep={}; var L=c.shots.map(function(h){ return h.sub&&h.sub[1]; }).filter(Boolean); L.forEach(function(t){ if(dur(t)) keep['v/'+key(t)]=1; }); pre(L); }
   function sceneOff(){ live.forEach(function(e){ if(e.scene) fade(e,.9); }); }
   function shot(c,h){ if(!c.i) scene(c); else live.forEach(function(e){ if(e.scene) fade(e,.7); }); hush();
     var Q=(T[c.name]||[]).filter(function(q){ return q.i===c.i; }); shotCue=Q.length&&Q.some(function(q){ return man.sfx[q.n]; }); 
     if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf['f/'+q.n]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st['f/'+q.n]!==3&&n++<25) setTimeout(go,100); })(); });
-    var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); say(t,function(b){ h.t=Math.max(h.t,c.t+b+.45); }); }
+    var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); if(say(t,function(b){ if(c.shots[c.i]!==h) return; c.hold0=0; if(b) h.t=Math.max(h.t,c.t+b+.45); },h.sub[0])&&!(cur&&cur.e)&&AU.ctx.state==='running') c.hold0=d+.45; }
   function end(){ shotCue=null; hush(.4,1); sceneOff(); }
 
   /* ---------- 대화 ---------- */
-  var _rd=renderDlg, _od=openDialog, _cd=closeDialog; renderDlg=function(){ _rd(); if(dlg) say(String(dlg.pages[dlg.i])); };
+  var _rd=renderDlg, _od=openDialog, _cd=closeDialog; renderDlg=function(){ _rd(); if(dlg) say(String(dlg.pages[dlg.i]),null,$('dlgName').textContent); };
   openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25,1); };
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
   var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _s=SG&&Object.keys(SG.A).forEach(function(k){ if(SG.A[k].snd) LAND[k]=SG.A[k].snd; }), _amb=ambTick, _bl=bleat;
   bleat=function(v){ if(CINE.on()) return; var h=Math.random(); if(!fx(h<.75?'lamb':'sheep',{g:.4*v,rate:.88+Math.random()*.2})) _bl(v); };
-  function amb(n,g,len){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[id]){ load(id); return; } start(id,'amb',{g:g,len:len,rate:.94+Math.random()*.12}); }
+  function amb(n,g,len,pan){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[id]){ load(id); return; } start(id,'amb',{g:g,len:len,pan:pan,rate:.94+Math.random()*.12}); }
   ambTick=function(dt){ if(!AU.ctx) return; var real=man.sfx.birds, b=AU.bird, c=AU.cric; if(real){ AU.bird=AU.cric=9; } _amb(dt); if(!real) return; AU.bird=b; AU.cric=c; if(CINE.on()||AU.muted) return; var A=AREAS[where], room=A&&A.room||where==='hall'||where==='home'||where==='house', nk=1-dayK();
     if((tA-=dt)<=0){ tA=9+Math.random()*12; if(!room) amb(nk>.6?'crickets':'birds',nk>.6?.5:.55); } if((tB-=dt)<=0){ var n=LAND[where]; tB=n==='waves'||n==='river'?6.2:11+Math.random()*9; if(n) amb(n,n==='growl'?.6:.8,n==='waves'||n==='river'?7:0); else if(!room) amb('windsoft',.5); } };
 
@@ -6304,9 +6336,78 @@ var SND=(function(){
   $('sndBtn').addEventListener('click',function(){ if(AU.muted) hush(); });
   var b=document.createElement('button'); b.id='voBtn'; b.className='btn mbtn'; function lab(){ b.textContent=voOn?'성우 목소리: 켜짐':'성우 목소리: 꺼짐'; } lab(); $('sndBtn').after(b);
   b.addEventListener('click',function(){ voOn=!voOn; if(!voOn) hush(); lab(); try{ localStorage.setItem('bible-voice',voOn?'on':'off'); }catch(_){} });
-  return {shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
+  /* 화면을 가렸다 돌아오거나 전화가 오면 소리가 멈춘 채로 있다. 다음에 누를 때 다시 켠다 */
+  function wake(){ var c=AU.ctx; if(c&&c.state!=='running'&&c.state!=='closed') try{ var p=c.resume(); if(p&&p.catch) p.catch(function(){}); }catch(_){} }
+  ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){ window.addEventListener(n,wake,true); }); document.addEventListener('visibilitychange',function(){ if(!document.hidden) wake(); });
+  return {ducked:function(){ return ducked; },bus:out,amb:amb,shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
 })();
 if(DEVMODE&&window.__dev) window.__dev.SND=SND;
+/* ===== 배경 음악: 장면과 땅에 맞춰 녹음된 음악을 튼다 =====
+   music/*.mp3 = 2D 게임과 같은 24곡(FreePD, CC0). 장면마다 어느 곡인지는 env/mood.json (mood.py 가 만들고 mood_fix.json 이 바로잡는다).
+   땅에서는 한 곡이 끝나면 잠시 쉬며 바람과 새소리를 들려준다. 음악을 못 받으면 예전 합성음이 난다. */
+var BGM=(function(){
+  var MOOD={"abraham":{"i_abraham0":"pastoral","sarai":"prayer","depart":"journey","shechem":"holy","altar":"prayer","lot":"pastoral","land":"holy","i_abraham1":"joy","melch":"battle","stars":"night","feast":"joy","plead":"dread","isaac":"joy","i_abraham2":"pastoral","oath":"pastoral","tree":"pastoral","test":"dread","go":"lament","far":"desert","climb":"tense","jireh":"holy"},"adam":{"i_adam0":"eden","river4":"eden","garden":"eden","keep":"eden","names":"eden","sleep":"hymn2","good":"eden","i_adam1":"tense","fall":"lament2","hide":"dread","skins":"lament","i_adam2":"pastoral","offer":"prayer2","cain":"dread","seth":"joy"},"baptist":{"i_baptist0":"desert","zac":"holy2","mary":"holy","name":"joy","wait":"desert","i_baptist1":"desert","word":"desert","preach":"prayer","jesus":"holy","lamb":"hymn","i_baptist2":"holy","follow":"journey","joy":"hymn2","herod":"dread","ask":"prayer2","lampend":"lament"},"deborah":{"i_deborah0":"journey","judge":"pastoral","send":"journey","barak":"prayer","go":"battle","i_deborah1":"tense","chariots":"battle","kishon":"battle","jael":"tense2","i_deborah2":"victory","sing":"festival","mother":"pastoral","sunrise":"victory"},"elisha":{"i_elisha0":"pastoral","mantle":"pastoral","plough":"festival","jordan":"holy","part":"lament","salt":"holy2","i_elisha1":"journey","oil":"joy","room":"pastoral","son":"lament","wake":"prayer","bread":"hymn2","i_elisha2":"palace","dip":"hymn","axe":"prayer2","eyes":"holy","feast":"tense"},"esther":{"i_esther0":"palace","vashti":"palace","house":"palace","crown":"festival","record":"tense2","i_esther1":"dread","mourn":"lament","hatach":"tense2","fast":"prayer","sceptre":"tense","feast":"festival","i_esther2":"palace","accuse":"dread","plead":"prayer2","purim":"festival"},"gideon":{"i_gideon0":"lament","call":"holy","offer":"holy","baal":"night","i_gideon1":"march","fleece":"prayer2","home":"march","drink":"holy","spy":"night","i_gideon2":"prayer","night":"battle","chase":"march","rule":"hymn2"},"hannah":{"i_hannah0":"pastoral","meal":"lament2","pray":"prayer","peace":"hymn2","born":"joy","stay":"pastoral","go":"journey","give":"hymn","song":"hymn2","robe":"pastoral","wear":"pastoral","sons":"joy","word":"dread","call":"holy"},"hezekiah":{"i_hezekiah0":"palace","open":"joy","clean":"prayer2","offer":"festival","post":"journey","pass":"festival","i_hezekiah1":"march","build":"march","siege":"dread","isaiah":"prayer","letter":"tense","spread":"prayer","i_hezekiah2":"night","tears":"lament","fig":"hymn2","dial":"holy2","show":"palace","last":"lament2"},"isaac":{"i_isaac0":"pastoral","send":"journey","wellside":"prayer2","laban":"pastoral","meet":"joy","i_isaac1":"pastoral","pray":"prayer","twins":"joy","stew":"tense2","i_isaac2":"desert","leave":"journey","esek":"pastoral","sitnah":"pastoral","rehoboth":"joy","peace":"hymn2"},"jacob":{"i_jacob0":"pastoral","dress":"tense2","bless":"tense","leave":"lament2","i_jacob1":"journey","dream":"holy","vow":"prayer2","well":"pastoral","seven":"festival","galeed":"journey","i_jacob2":"tense","fear":"prayer","gifts":"tense2","wrestle":"night","esau":"joy","oak":"hymn"},"jeremiah":{"i_jeremiah0":"lament2","call":"holy","almond":"pastoral","cauldron":"dread","potter":"pastoral","i_jeremiah1":"tense2","preach":"dread","tears":"lament","write":"night","read":"prayer2","burn":"dread","again":"prayer","i_jeremiah2":"battle","pit":"lament","rope":"hymn2","field":"prayer2","deed":"pastoral","ebed":"hymn","hope":"hymn2"},"jesus":{"i_jesus0":"pastoral","bap":"holy","fast":"desert","temple":"tense2","win":"hymn","nath":"pastoral","fish":"sea","i_jesus1":"journey","sermon":"hymn2","heal":"hymn","faith":"prayer2","roof":"hymn2","loaves":"pastoral","storm":"storm","girl":"prayer","zac":"joy","entry":"festival","supper":"prayer2","pray":"lament","risen":"holy2","emmaus":"journey","thomas":"hymn","shore":"hymn2"},"jonah":{"i_jonah0":"sea","sail":"sea","storm":"storm","lots":"storm","cast":"storm","i_jonah1":"dread","cry":"prayer","deep":"lament2","land":"hymn","togo":"journey","i_jonah2":"palace","cry40":"dread","fast":"prayer","king":"lament2","gourd":"desert","end":"hymn2"},"mary":{"i_mary0":"pastoral","angel":"holy","leave":"prayer2","togo":"journey","magnif":"hymn","wed":"joy","i_mary1":"journey","birth":"holy2","magi":"night","simeon":"hymn2","flight":"tense2","i_mary2":"journey","search":"tense2","hour":"festival","wine":"festival","cross":"lament","upper":"prayer"},"nehemiah":{"i_nehemiah0":"palace","weep":"lament","wine":"palace","letter":"prayer2","night":"night","rise":"march","i_nehemiah1":"march","mock":"tense2","guard":"tense","usury":"lament2","finish":"victory","i_nehemiah2":"festival","read":"hymn","joy":"joy","booths":"festival","covenant":"prayer","dedicate":"festival"},"noah":{"i_noah0":"dread","call":"holy","build":"journey","scoff":"tense2","food":"pastoral","done":"prayer2","i_noah1":"storm","animals":"pastoral","flood":"storm","dove":"sea","out":"hymn","i_noah2":"hymn2","altar":"holy","rainbow":"holy2","vine":"pastoral","babel":"tense"},"paul":{"i_paul0":"tense","leave":"dread","light":"holy","anan":"hymn2","synag":"tense2","basket":"night","barn":"journey","i_paul1":"journey","send":"prayer","leap":"joy","stone":"tense","lydia":"pastoral","quake":"storm","house":"joy","i_paul2":"palace","agr":"palace","storm":"storm","boatcut":"storm","bread":"hymn2","snake":"tense2","letters":"hymn","home":"journey"},"peter":{"i_peter0":"sea","meet":"holy","teach":"sea","catch":"joy","walk":"storm","who":"hymn2","rock":"holy","i_peter1":"prayer2","wash":"prayer2","warn":"tense2","sword":"tense","coals":"night","deny":"tense","cock":"lament","tomb":"holy2","dawn":"sea","love":"hymn2","i_peter2":"holy","fire":"holy","preach":"victory","three":"joy","gate":"joy","sheet":"sea","corn":"hymn2","spirit":"holy","angel":"night","rhoda":"joy"},"ruth":{"i_ruth0":"lament2","road":"lament","vow":"hymn2","mara":"lament2","boaz":"pastoral","meal":"pastoral","epha":"pastoral","floor":"night","court":"palace","obed":"joy"},"samson":{"i_samson0":"joy","wonder":"holy","lion":"battle","honey":"pastoral","riddle":"festival","i_samson1":"tense","door":"tense2","foxes":"battle","bound":"tense","spring":"prayer","i_samson2":"night","gates":"night","ask":"tense2","shorn":"dread","mill":"lament","feast":"dread","last":"battle"},"samuel":{"i_samuel0":"night","call1":"night","call2":"holy","ark":"battle","fall":"lament","i_samuel1":"prayer2","mizpah":"prayer","thunder":"storm","stone":"victory","king":"tense2","i_samuel2":"lament2","obey":"dread","sons":"pastoral","anoint":"holy"},"saul":{"i_saul0":"pastoral","lost":"journey","silver":"pastoral","gate":"journey","oil":"holy2","spirit":"joy","king":"palace","i_saul1":"tense","call":"march","jabesh":"battle","renew":"victory","phil":"dread","offer":"tense","i_saul2":"dread","count":"dread","amalek":"battle","spare":"tense2","obey":"lament"},"solomon":{"i_solomon0":"palace","crown":"festival","offer":"prayer","dream":"holy","judge":"tense","i_solomon1":"pastoral","cedar":"journey","build":"march","bronze":"palace","ark":"holy","prayer":"hymn","cara":"desert","queen":"palace","fallen":"lament","tear":"lament2"},"joseph":{"i_joseph0":"pastoral","coat":"joy","i_joseph1":"desert","trust":"palace","flee":"tense","vine":"night","forgot":"lament2","i_joseph2":"palace","cows":"night","ruler":"festival","famine":"desert","reveal":"lament","embrace":"joy","pit":"lament","sold":"desert"},"moses":{"i_moses0":"desert","bush":"holy","holy":"holy","staffsnake":"tense2","i_moses1":"journey","aaron":"journey","journey":"journey","snakes":"tense","plagues":"dread","exodus":"journey","i_moses2":"battle","sea":"holy","close":"victory"},"joshua":{"i_joshua0":"march","commission":"holy2","rahab":"night","prepare":"march","i_joshua1":"journey","river":"holy","stones":"hymn2","i_joshua2":"march","captain":"holy","sixdays":"march","fall":"victory","rescue":"joy"},"elijah":{"i_elijah0":"palace","drought":"desert","ravens":"pastoral","dry":"desert","widow":"lament2","flour":"joy","i_elijah1":"dread","howlong":"tense","baal":"tense2","water":"prayer2","fire":"holy","i_elijah2":"desert","seven":"prayer","cloud":"journey","storm":"storm","calm":"hymn2"},"daniel":{"i_daniel0":"lament","resolve":"prayer2","tendays":"pastoral","wise":"palace","i_daniel1":"palace","plot":"tense2","pray1":"prayer","pray2":"hymn2","caught":"tense","i_daniel2":"night","night":"night","lifted":"joy","calm":"holy"},"david":{"i_david":"pastoral","d_lion":"battle","anoint":"holy2","d_saul":"palace","taunt":"dread","armour":"tense2","faceoff":"tense","d_goliath":"battle"}}, SCN=MOOD[CHAR_ID]||{}, V='1', LOUD=.5, LOW=.2, FADE=2.4;
+  var on=true, cur=null, bus=null, want='', busy='', bad={}, sc='', scT=0, fight=0, calm=9, rest=0, idx={}, talk=false, log=[];
+  try{ on=localStorage.getItem('bible-music')!=='off'; }catch(_){}
+  /* 땅의 종류마다 번갈아 트는 곡 */
+  var DAY={town:['pastoral','joy','hymn2'],green:['pastoral','hymn','eden'],hill:['journey','hymn2','pastoral'],dry:['desert','journey','prayer2'],shore:['sea','hymn','journey'],city:['palace','journey','hymn2'],wild:['desert','tense2'],room:['prayer2','hymn2']}, NIGHT=['night','prayer2','hymn2'];
+  var KIND={village:'town',home:'room',house:'room',hall:'city',valley:'dry',midian:'dry',redsea:'shore',hebron:'hill',estate:'city',court:'city',prison:'room',shittim:'dry',jericho:'dry',cherith:'green',carmel:'hill',babylon:'city',dhouse:'room',den:'wild',eden:'green'};
+  function kind(){ var S=SG&&SG.A[where], A=AREAS[where]; if(where==='village'&&P.z>27) return 'green'; return KIND[where]||(A&&A.room?'room':S&&S.k)||'town'; }
+  function out(){ var c=AU.ctx; if(!bus&&c){ bus=c.createGain(); bus.gain.value=LOUD; bus.connect(AU.master); } return bus; }
+  function duck(d){ talk=!!d; level(); }
+  function level(){ if(!bus) return; var v=lyreT>0?0:talk?LOW:CINE.on()?LOUD:LOUD*.8; if(bus._v===v) return; bus._v=v; bus.gain.setTargetAtTime(v,AU.ctx.currentTime,talk?.25:.8); }
+  /* 기억 공간을 아끼려고 32kHz 로 풀고, 한 번에 한두 곡만 들고 있는다 */
+  function decode(b){ var c=AU.ctx, O=window.OfflineAudioContext||window.webkitOfflineAudioContext, k=c; try{ if(O) k=new O(2,32,32000); }catch(_){} return new Promise(function(ok,no){ var b2=b.slice(0); k.decodeAudioData(b,ok,function(){ c.decodeAudioData(b2,ok,no); }); }); }
+  function voice(buf,sec){ var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime; s.buffer=buf; s.connect(g); g.connect(out()); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(1,t+sec); s.start(t); return {s:s,g:g,t0:t,d:buf.duration}; }
+  function drop(v,sec){ if(!v) return; var t=AU.ctx.currentTime; try{ v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0,t,sec/3); v.s.stop(t+sec*1.6); v.s.onended=function(){ v.g.disconnect(); }; }catch(_){} }
+  function off(sec){ if(cur){ drop(cur.v,sec||FADE); cur=null; } }
+  function go(n,loop){
+    if(cur&&cur.n===n){ cur.loop=loop; return; } if(busy===n||bad[n]>Date.now()) return; busy=n;
+    fetch('music/'+n+'.mp3?v='+V).then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(decode).then(function(b){ if(busy!==n) return; busy=''; if(want!==n||!on) return; off(); cur={n:n,b:b,loop:loop,v:voice(b,1.8)}; log.push(n); },function(){ if(busy===n) busy=''; bad[n]=Date.now()+20000; });
+  }
+  function pick(){ /* 지금 어울리는 곡과 되풀이할지 */
+    if(CINE.on()){ if(sc) return [sc,true]; } else if(sc&&(dlg||(scT-=.4)>0)) return [sc,true]; else sc='';
+    fight=inCombat?fight+.4:0; calm=inCombat?0:calm+.4; if(fight>.7||(cur&&cur.n==='battle'&&calm<4)) return ['battle',true];
+    var k=kind(), L=isNight()&&k!=='room'?NIGHT:DAY[k]||DAY.town, key=L.join(); if(L.indexOf(want)>=0&&(cur&&cur.n===want||busy===want)) return [want,false];
+    if(rest>0){ rest-=.4; return null; } var i=idx[key]=((idx[key]==null?-1:idx[key])+1)%L.length; return [L[i],false];
+  }
+  function tick(){
+    var c=AU.ctx; if(!c||c.state!=='running'||document.hidden) return; out(); level();
+    if(!on||AU.muted||!started){ want=''; off(1); return; }
+    if(cur&&c.currentTime-cur.v.t0>cur.v.d-3.6){ var o=cur.v; cur.sum=(cur.sum||0)+o.d; if(cur.loop||cur.sum<85){ cur.v=voice(cur.b,3); drop(o,3); } else { drop(o,3); cur=null; want=''; rest=22+Math.random()*20; } }
+    var p=pick(); if(!p){ want=''; off(); return; } if(p[0]!==want){ want=p[0]; if(p[1]) rest=0; } go(p[0],p[1]);
+  }
+  setInterval(tick,400);
+  var _shot=SND.shot, _end=SND.end;
+  SND.shot=function(c,h){ if(!c.i){ sc=SCN[c.name]||'journey'; tick(); } _shot(c,h); };
+  SND.end=function(){ scT=9; _end(); };
+  /* 예전 합성음은 수금을 탈 때, 또는 음악을 껐거나 못 받았을 때만 난다 */
+  var _mt=musicTick; musicTick=function(){ if(lyreT>0||(on&&bad[want]>Date.now()&&!cur)) _mt(); else if(AU.ctx) AU.next=0; level(); };
+  var b=document.createElement('button'); b.id='bgBtn'; b.className='btn mbtn'; function lab(){ b.textContent=on?'배경 음악: 켜짐':'배경 음악: 꺼짐'; } lab(); $('voBtn').after(b);
+  b.addEventListener('click',function(){ on=!on; lab(); tick(); try{ localStorage.setItem('bible-music',on?'on':'off'); }catch(_){} });
+  return {duck:duck,kind:kind,log:log,mood:SCN,state:function(){ return {cur:cur&&cur.n,want:want,busy:busy,sc:sc,rest:rest,kind:kind(),v:bus&&bus._v}; }};
+})();
+if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ return AU.ctx; }; }
+
+/* ---------- 땅마다 다른 주변 소리: 이쪽저쪽에서 가끔 하나씩 들린다 ---------- */
+(function(){
+  /* 이름 크기 (길이) */
+  var A={town:'murmur .35 7;hammer .3;donkey .3;dove .4;pots .3;kidlaugh .28;chop .28;cow .28;grain .3;loom .25;wings .3',
+    green:'leaves .45;dove .4;sheep .3;wings .35;cow .22;birds .5;windsoft .4 6',hill:'leaves .4;dove .35;crow .22;windsoft .5 7;wings .3;donkey .2',
+    dry:'wind .4 7;windsoft .5 7;camels .25;crow .22;donkey .2;stones .18',shore:'splash .3;oar .3;shipcreak .3;wings .35;net .3;windsoft .4 6',
+    city:'murmur .4 7;hammer .25;hoof .25 4;dove .4;harp .22;chariot .16 4;cheer .1;pots .25',wild:'wind .5 7;stones .25;crow .22;leaves .3',room:'fire .3 7;steps .16 3'};
+  var N='windsoft .45 7;fire .22 6;leaves .25;wings .15', M='rooster .4;dove .45;birds .5', P2={prison:'chain .25;drip .35;steps .2 3',den:'drip .35;growl .25;stones .2',court:'harp .3;steps .2 3;murmur .2 6',hall:'harp .3;steps .2 3;murmur .2 6'};
+  Object.keys(A).forEach(function(k){ A[k]=sp(A[k]); }); Object.keys(P2).forEach(function(k){ P2[k]=sp(P2[k]); }); N=sp(N); M=sp(M);
+  function sp(s){ return s.split(';').map(function(q){ q=q.split(' '); return [q[0],+q[1],+q[2]||0]; }); }
+  var t=5, last='';
+  var _amb=ambTick; ambTick=function(dt){ _amb(dt); if(!AU.ctx||AU.muted||CINE.on()||dlg||!started) return; if((t-=dt)>0) return; t=4+Math.random()*8;
+    var k=BGM.kind(), L=P2[where]||(k==='room'?A.room:isNight()?N:hour>=5&&hour<7?M:A[k])||A.town, q=L[Math.floor(Math.random()*L.length)]; if(q[0]===last&&L.length>1) q=L[(L.indexOf(q)+1)%L.length]; last=q[0];
+    if(where==='eden'&&CHAR_ID==='adam'&&/murmur|hammer|pots|kidlaugh|chop|loom/.test(q[0])) return;
+    SND.amb(q[0],q[1],q[2],(Math.random()*2-1)*.8); };
+  /* 발소리는 땅에 따라 다르게: 돌길은 또각, 모래는 사각, 풀은 부드럽게 */
+  var _sfx=sfx, G={town:[900,1.1,.085,.06],city:[1250,1.6,.085,.055],room:[700,1.4,.07,.06],dry:[2300,.5,.045,.13],wild:[1500,.6,.06,.11],shore:[2000,.5,.05,.14],green:[620,.6,.075,.09],hill:[820,.7,.08,.08]};
+  sfx=function(n,v){ if(n!=='step'||!AU.ctx) return _sfx(n,v); var g=G[BGM.kind()]||G.green, r=.85+Math.random()*.3, t=AU.ctx.currentTime, run=P.speed>4.2?1.35:1; noiseHit(t,g[3],g[0]*r,g[1],g[2]*r*run,'bandpass'); if(Math.random()<.6) noiseHit(t+.05+Math.random()*.02,g[3]*.7,g[0]*1.5*r,g[1],g[2]*.4*run,'bandpass'); };
+})();
 /* ===== 무대: 로비, 스킨 미리 보기, 미니게임, 카드 그림이 함께 쓰는 작은 3D 장면 =====
    본 세상(scene)과 따로인 THREE.Scene. STG.on 이면 화면에 본 세상 대신 이 장면을 그린다 */
 var STG=(function(){
