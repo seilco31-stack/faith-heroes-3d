@@ -55,7 +55,7 @@
 @1:8 fx:rain fx:dark,.4 fx:water,.8,1.1,3,.8 fx:bolt shake cam:13,4,16,0,3,0,11,3.6,14,0,3,0 ~storm:0:.9:9 ~thunder:.2:1 ~waves:0:.8:9 ~shipcreak:1:.7
 @1:11 sh@0,0,0 &crew,0,0,20,point crew@0,1.6,20,1.6 &man*5,-1,0,1.3,90,throw mans@-1,-.6,90,1.6 shake cam:3.4,4,7.4,0,2.6,.8,3.2,3.8,7,0,2.6,.8 ~shout:.1:.7 ~storm:0:.6:6
 @1:12 -crew +jar=j1,2.6,0,1,0,2.4 +sack=s1,2.4,1.6,1,0,2.4 j1>5.4,.6,-.6 s1>5.6,2,-.6 cam:7,4,8,1,2.2,0,6.6,3.8,7.4,1,2.2,0 fx:bolt ~thunder:.4:.9 ~splash:1.6:.9 ~storm:0:.7:7
-@1:25 mans=raise cam:-3,4.2,6.6,-.6,2.6,0 shake ~storm:0:.9:6 ~murmur:.4:.5
+@1:25 mans=raise cam:2.08,3.17,3.04,-0.71,2.8,1.09,1.8,3.16,2.84,-0.69,2.8,1.09 shake ~storm:0:.9:6 ~murmur:.4:.5
 @1:9 to:hold,-.6,-1.6 &me,0,0,0,lie me@0,0,0,.2 &cap,1.8,-.4,-90 cap^me shake cam:2.2,1.7,3.4,.7,.9,-.2,1.9,1.6,3,.7,.9,-.2 ~shipcreak:0:.9:9 ~sleep:.3:.4`,
   lots:`# area=sea at=0,0 clear=0 h=17.6
 & me .5 0 -40; crew -.9 1 120; cap 1.1 1.7 200; man*4 -.6 -1.6 1.1 0

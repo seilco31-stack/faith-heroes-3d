@@ -64,7 +64,7 @@ var CINE=(function(){
   function pre(dt){
     if(cur){ uiOpen=true; cur.all+=dt; if(cur.all>=1&&!cur.fin&&!cur.sk){ cur.sk=1; $('cineSkip').classList.add('on'); } if(!cur.fin){ var h=cur.shots[cur.i]; cur.t+=dt;
       /* 목소리를 아직 받는 중이면 읽을 시간을 남겨 두고 기다린다 (인터넷이 느릴 때) */
-      if(cur.hold0&&h) cur.t=Math.max(cur.t-dt,Math.min(cur.t,h.t-cur.hold0)); if(h&&h.up) h.up(cur,Math.min(1,cur.t/h.t),cur.t,dt); if(h&&cur.t>=h.t) next(cur); } if(cur){ cur.L.forEach(function(a){ stepA(a,dt); }); cur.run.forEach(function(f){ f(dt,cur.all); }); if(cur.HD) cur.HD.forEach(function(f){ if(f.cineHid) f.g.visible=false; }); } return; }
+      if(cur.hold0&&h) cur.t=Math.max(cur.t-dt,Math.min(cur.t,Math.max(.8,h.t-cur.hold0))); if(h&&h.up) h.up(cur,Math.min(1,cur.t/h.t),cur.t,dt); if(h&&cur.t>=h.t) next(cur); } if(cur){ cur.L.forEach(function(a){ stepA(a,dt); }); cur.run.forEach(function(f){ f(dt,cur.all); }); if(cur.HD) cur.HD.forEach(function(f){ if(f.cineHid) f.g.visible=false; }); } return; }
     pitF=inPit(); if(pitF){ var p=pitC(), dx=P.x-p[0], dz=P.z-p[1], d=Math.hypot(dx,dz); if(d>.75){ P.x=p[0]+dx/d*.75; P.z=p[1]+dz/d*.75; } P.speed=Math.min(P.speed,1.2); P.y=Math.min(P.y,.4); }
   }
   var a6=[0,0,0,0,0,0], v3=new THREE.Vector3(), curF=0;
@@ -122,7 +122,7 @@ var CINE=(function(){
 
   /* ---------- 이야기 엔진과 잇기 ---------- */
   var _cq=completeQuest; completeQuest=function(id){ if(qs[id]==='active'&&SC['d_'+id]&&!cur){ play('d_'+id,null,function(){ _cq(id); }); return; } _cq(id); };
-  var self={play:play,step:function(){ return IS_DAVID?null:step(); },bare:function(){ return !!(cur&&cur.bare); },skip:skip,stop:stop,pre:pre,cam:cam,guide:guide,route:drawRoute,S:SC,fxd:null,on:function(){ return !!cur; },ctx:function(){ return cur; },shot:function(){ return cur?cur.i:-1; }, pit:function(){ return pitF; }, free:function(){ return !cur&&!pitF; }, at:function(){ var h=cur&&cur.shots[cur.i]; return h?cur.i+Math.min(.999,cur.t/h.t):99; },pitY:function(x,z){ if(!pitF) return null; var p=pitC(); return Math.hypot(x-p[0],z-p[1])<1.8?-PITD:null; },PITD:PITD,ease:ease,
+  var self={play:play,step:function(){ return IS_DAVID?null:step(); },bare:function(){ return !!(cur&&cur.bare); },skip:skip,stop:stop,ctx:function(){ return cur; },pre:pre,cam:cam,guide:guide,route:drawRoute,S:SC,fxd:null,on:function(){ return !!cur; },ctx:function(){ return cur; },shot:function(){ return cur?cur.i:-1; }, pit:function(){ return pitF; }, free:function(){ return !cur&&!pitF; }, at:function(){ var h=cur&&cur.shots[cur.i]; return h?cur.i+Math.min(.999,cur.t/h.t):99; },pitY:function(x,z){ if(!pitF) return null; var p=pitC(); return Math.hypot(x-p[0],z-p[1])<1.8?-PITD:null; },PITD:PITD,ease:ease,
     auto:function(){ if(cur||uiOpen||!started||inCombat) return; if(IS_DAVID){ if(!seen.cine0&&SC.i_david&&where==='village'&&!Object.keys(qs).some(function(k){ return qs[k]==='done'; })){ markSeen('cine0'); play('i_david',null,function(){}); return; } if(CINE.dv) CINE.dv(); return; } if(camp.lock||camp.done) return; var s=step(), k='i_'+CHAR_ID+camp.ch; if(!s||!here(s)) return;
       if(camp.st===0&&SC[k]&&!camp.f._i){ camp.f._i=1; play(k,null,function(){ save(); }); return; } if(s.pre&&SC[s.pre]&&!camp.f['p_'+s.pre]){ camp.f['p_'+s.pre]=1; play(s.pre,null,function(){ save(); }); return; } if(s&&s.auto&&here(s)) finishStep(); }};
   var _fs=finishStep; finishStep=function(){ var s=step(); if(!s||camp.lock) return; if(s.cut&&SC[s.cut]&&!cur){ closeDialog(); camp.lock=true; play(s.cut,s,function(){ camp.lock=false; _fs(); }); return; } _fs(); };

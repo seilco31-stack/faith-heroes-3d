@@ -90,8 +90,8 @@
 @2:10 fs>-2.4,.6 me>-.2,1.3 cam:3.4,2.2,4.2,0,.8,0 ~slide:.2:.9 ~stone:1.4:.7 ~pour:3:.8
 @2:11 me@1.8,3.2,80 me=0 rachel^me c:me
 @2:12 me^rachel c:rachel
-@2:13 me=cover two:rachel ~harp:.2:.4
-@2:14 -s1 &laban,10,-5,0 laban>2.8,1.8 rachel@4.6,3.6,-100 cam:-.4,2,6,3,1.1,1.6 ~run:0:.7
+@2:13 me=cover two:rachel ~harp:.2:.4 cam:2.9,1.46,6.39,2,1.11,3.25,2.81,1.46,6.07,2,1.11,3.25
+@2:14 -s1 &laban,10,-5,0 laban>2.8,1.8 rachel@4.6,3.6,-100 cam:4.23,1.46,5.82,2,1.1,3.25,4.01,1.46,5.56,1.99,1.1,3.25 ~run:0:.7
 @2:15 laban=hug me=hug me@2.1,2.5,150 c:laban`,
   seven:`# at=6,-8 clear=11
 & me 0 0 90; laban 1.6 0 -90; rachel 3.6 2.4 -130; leah 5 -1 -100
@@ -147,7 +147,7 @@
 @3:25 c:esau
 @3:27 c:me
 @3:28 esau>4,18 mans>2,24 esau=0 me=wave cam:-2.2,2,-2.6,2,1.2,8 ~march:0:.4:6
-@3:30 to:jabbok,6,22 &me,0,2.8,180,raise &rachel,1.6,3.4,190,pray &leah,-1.6,3.4,170,pray &boy1,.8,4.4,180,pray &boy2,-.6,4.4,180,pray +altarfire,0,0,1 cam:4,2.2,6.4,0,1.2,.6 ~fire:0:.6:7`,
+@3:30 to:jabbok,6,22 &me,0,2.8,180,raise &rachel,1.6,3.4,190,pray &leah,-1.6,3.4,170,pray &boy1,.8,4.4,180,pray &boy2,-.6,4.4,180,pray +altarfire,0,0,1 cam:1.95,1.93,-0.11,0,1.21,2.68,1.75,1.89,0.17,0,1.2,2.67 ~fire:0:.6:7`,
   oak:`# at=13,22 clear=13
 & me 0 0 180 work; rachel -1.6 .8 130 give; leah 1.8 .8 220 give; serv -2.6 -.4 100 give; boy1 2.6 0 240 look
 : baal .5 -.4 .4 30; basket .1 -.9 .9

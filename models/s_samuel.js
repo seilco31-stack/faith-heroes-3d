@@ -68,7 +68,7 @@ window.SAGA={
 @1:18 eli=give cam:3.8,1.6,3.8,5.2,1.25,1.4
 @1:19 boy=give cam:7.2,1.7,4.6,4.5,1,1.5 ~heart:.2:.5
 @1:21 eli=raise cam:3.6,1.4,3.6,5.3,1.4,1.4 ~harp:.2:.5
-@1:22 -eli -boy to:shil,0,8 h10 &me,0,-1,0,raise &man*9,0,4,3,180,kneel cam:-4,2.6,8.6,0,1.3,0,-3,2.2,7.4,0,1.3,0 ~murmur:0:.4:4 ~harp:.4:.6`,
+@1:22 -eli -boy to:shil,0,8 h10 &me,0,-1,0,raise &man*9,0,4,3,180,kneel cam:-4.1,1.13,3.63,-1.78,0.8,5.73,-3.87,1.13,3.84,-1.78,0.79,5.74 ~murmur:0:.4:4 ~harp:.4:.6`,
   ark:`# at=8,12 clear=12
 & me 0 -1 20; dan -1.6 .8 160; elder 1.4 1.4 200; man*8 0 4 2.6 180
 @1:25 -elder -dan me=pray fx:glow,0,6,-4,12,.4 cam:-3,2,4,0,1.1,-.6,-2.6,1.8,3.4,0,1.2,-.6 ~holy:0:.4:7
@@ -104,7 +104,7 @@ window.SAGA={
 @2:13 fx:dust cam:0,3,-7,0,1.4,30,0,2.6,-6,0,1.2,30 &guard*14,0,24,7,180 guards>0,16 ~march:0:.8:6 ~chariot:.4:.5
 @2:14 isr=0 isr@1.4,1.4,200 isr=cover c:isr
 @2:15 isr^me me=raise c:me
-@2:16 me=0 me@.4,-1,180 me=raise +lamb,0,-3.2,1.2,90,1.2 isr@30,0,0 mans=kneel mans^180 cam:3.6,2.2,2.4,.2,1.2,-2 ~lamb:.2:.4 ~fire:0:.6:8 ~holy:2:.5
+@2:16 me=0 me@.4,-1,180 me=raise +lamb,0,-3.2,1.2,90,1.2 isr@30,0,0 mans=kneel mans^180 cam:2.35,1.61,-3.9,0.4,1.24,-1.12,2.15,1.6,-3.62,0.4,1.24,-1.11 ~lamb:.2:.4 ~fire:0:.6:8 ~holy:2:.5
 @2:17 fx:clouds,14,1 fx:dark,.4 fx:bolt shake to:miz,0,12 -lamb -me &guard*12,0,3,4,180,flee guards>>4,14 cam:-6,2.6,-5,0,2,5,-5,2.6,-4,1,1.6,8 ~thunder:0:1 ~quake:.4:.8 ~run:1:.8
 @2:18 -guards &isr,0,0,20,raise fx:bolt cam:1.6,1.2,2.4,0,1.6,0 ~thunder:.2:.9
 @2:19 fx:none fx:noclouds isr=point &man*10,0,1,3.4,0 mans>>1,16 isr>>0,14 cam:-6,2.6,8,0,1,2,-6,3,7,0,1,8 ~shout:0:.8 ~run:0:.8:6`,
@@ -113,22 +113,22 @@ window.SAGA={
 : pillarstone=st .2 -1.6 1.9 0 -1.1
 @2:20 a=work b=work me=point st>.2,-1.6,0/2.4 cam:-3.4,1.8,3.4,.2,1,-1.2,-2.8,1.6,2.8,.2,1,-1.2 ~stone:.2:.9 ~stone:1.6:.7 ~rope:0:.4
 @2:21 a=0 b=0 me=raise me^30 cam:1.8,1.4,2.8,.1,1.4,0 ~harp:.2:.7
-@2:22 mans=bow a=kneel b=kneel me=0 cam:4.4,1,3.4,.2,1.3,-1.4,4,.9,2.4,.2,1.5,-1.6 ~wind:0:.3:8
+@2:22 mans=bow a=kneel b=kneel me=0 cam:2.21,1.14,1.21,1.89,0.86,-1.32,2.18,1.13,0.95,1.89,0.86,-1.33 ~wind:0:.3:8
 @2:23 -a -b -mans me^0 h17 cam:-2.6,2.4,-5.4,0,1.3,3,-3.2,3,-6.4,0,1.3,4 ~birds:0:.5:8
 @2:24 to:beth,0,10 h9 &man*6,0,2,3,0,cheer &kid*4,1,5,2,180,dance &woman*4,-3,4,1.6,160,clap cam:4,2.2,9,0,1,2 ~cheer:.2:.5 ~kidlaugh:.6:.5
-@2:25 -mans -kids -womans to:rama,2,-2 h16 &me,0,.6,180,pray &man*5,0,3.6,2.4,180,pray cam:-4,2.2,5,0,1,-.8,-3.4,2,4.4,0,1,-1 ~fire:0:.4:8 ~harp:.3:.4`,
+@2:25 -mans -kids -womans to:rama,2,-2 h16 &me,0,.6,180,pray &man*5,0,3.6,2.4,180,pray cam:-1.95,1.61,-2.31,0,1.25,0.48,-1.76,1.61,-2.03,0,1.25,0.47 ~fire:0:.4:8 ~harp:.3:.4`,
   king:`# at=5,4 clear=12
 & me 0 -1 20; elder .6 1.6 200; man*8 0 4 2.6 180
 @2:26 cam:-4,2,-3,0,1.1,1.6 ~murmur:0:.4:5
-@2:31 -elder -mans to:rama,2,-1 h19 &me,0,.8,180,kneel fx:glow,0,6,-5,12,.5 cam:-2.8,2.6,3.8,0,1,-.6,-2.4,2.4,3.2,0,1.1,-.6 ~holy:0:.7:9
+@2:31 -elder -mans to:rama,2,-1 h19 &me,0,.8,180,kneel fx:glow,0,6,-5,12,.5 cam:-1.95,1.14,-2.11,0,0.78,0.67,-1.76,1.14,-1.84,0,0.77,0.67 ~holy:0:.7:9
 @2:32 fx:glow,0,6,-5,12,.01 to:rama,5,4 h10 &me,0,-1,20,point &elder,.6,1.6,200 &man*8,0,4,2.6,180 c:me
 @2:33 elder=point mans=raise c:elder ~murmur:.2:.7
 @2:34 me=look elder=0 mans=0 fx:glow,0,7,-5,14,.5 cam:2,1.2,2.4,0,1.5,-1,1.8,1,2.2,0,1.8,-1 ~holy:0:.6:4`,
   i_samuel2:`# at=2,-1 clear=12 h=20 title
 & me 0 1 180 slump
 @3:0 to:gil,0,2 h15 &saul,0,-1,0,point &man*6,-2,2,2.4,160 cam:4,2.2,6,0,1,0,3.4,2,5,.6,1,0 +sheep=s1,2,1,1,40 +sheep=s2,3,.2,1,-60 +sheep=s3,2.6,2,1,120 ~sheep:.2:.7 ~cow:1:.5
-@3:1 -saul -mans -s1 -s2 -s3 to:rama,2,-1 h21 &me,0,.8,180,cover fx:glow,0,6,-5,12,.4 cam:-2.8,2.4,3.6,0,1,-.6 ~holy:0:.7:7 ~wind:0:.4:7
-@3:2 me=0 me=kneel h5.4 cam:2.2,1.6,3,0,.8,.6,1.8,1.4,2.6,0,.8,.6 ~crickets:0:.4:4 ~rooster:4:.4`,
+@3:1 -saul -mans -s1 -s2 -s3 to:rama,2,-1 h21 &me,0,.8,180,cover fx:glow,0,6,-5,12,.4 cam:-1.95,1.5,-2.18,0,1.14,0.6,-1.76,1.5,-1.91,0,1.14,0.6 ~holy:0:.7:7 ~wind:0:.4:7
+@3:2 me=0 me=kneel h5.4 cam:1.7,1.13,-1.76,0,0.82,0.67,1.53,1.13,-1.52,0,0.81,0.68 ~crickets:0:.4:4 ~rooster:4:.4`,
   obey:`# at=0,-1 clear=12
 & me -.8 .8 120; saul .9 -.2 -50; man*5 3.4 -3 2 -30
 : sheep=s1 4 2 1 -80; sheep=s2 5 1 1 -40; sheep=s3 4.6 3 1 60
@@ -145,7 +145,7 @@ window.SAGA={
 @3:16 saul=give c:saul
 @3:17 -ln saul=0 to:gil,0,-6 &saul,.8,.4,180,kneel &me,-1,1,180 &man*8,0,4.4,3,180,kneel cam:-4,2.4,5,0,.9,-.6 ~fire:0:.4:5 ~murmur:0:.3
 @3:18 -saul -mans to:rama,0,8 h18 &me,0,0,180,slump me>0,-6 cam:3,2,5,0,1,-2,3.4,2.2,5.6,0,1,-4 ~steps:0:.4:7 ~wind:0:.5:8
-@3:19 to:rama,2,-1 h20 &me,0,.8,180,cover me=kneel cam:-2.4,1.8,3.2,0,.8,.4 ~wind:0:.4:5`,
+@3:19 to:rama,2,-1 h20 &me,0,.8,180,cover me=kneel cam:-1.95,1.14,-2.12,0,0.77,0.67,-1.76,1.13,-1.84,0,0.77,0.68 ~wind:0:.4:5`,
   sons:`# at=0,-3 clear=12
 & me -3 .4 60; jesse -1.8 -1.2 40; elia 3 .6 -90; man2 4.2 .9 -90; man4 5.4 1.2 -90; man5 6.6 1.4 -90; man7 7.6 2 -100; man8 8.4 2.8 -110; man9 9 3.6 -120
 @3:28 me=raise cam:-4,2.4,6,1,1,.4,-3,2.2,6,2,1,.6 ~harp:.2:.4 ~fire:0:.3

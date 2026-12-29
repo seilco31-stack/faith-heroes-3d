@@ -1,0 +1,3 @@
+#!/bin/bash
+# 기도 손 모양 고르기: hands.sh "팔x,팔z,아래팔x,아래팔y" ...
+cd ~/g3d; i=0; rm -f /tmp/hn_*.png; for v in "$@"; do IFS=, read a z f y <<< "$v"; NOVO=1 CHAR=noah timeout 100 node g3.js /tmp/hn_$i '?new' 420 420 "(()=>{const D=__dev;D.CINE.stop();D.CINE.play('call',D.CINE.step(),function(){});sim(4);window.__HP=[$a,$z,$f,$y];return 1})()" "(()=>{let g=0;while(g++<300&&__dev.CINE.at()<.5)sim(1)})()" shot & i=$((i+1)); [ $((i%4)) = 0 ] && wait; done; wait; python3 sheet.py /tmp/hn.jpg 4 $(ls -v /tmp/hn_*.png)

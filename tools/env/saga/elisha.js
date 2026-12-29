@@ -49,7 +49,7 @@
 : plough=pl 0 -1.2 1 0; cow=w1 -.7 -3.4 1 180; cow=w2 .7 -3.4 1 180; cow=w3 5 -4 1 180; cow=w4 6.4 -4 1 180
 @1:2 cam:-5,2.4,5,0,1,-1.4,-4,2.2,4.2,0,1,-1.4 ~cow:.4:.6 ~birds:0:.5:8
 @1:3 me=0 me=cover c:me ~cow:1:.4
-@1:4 &elij,12,-10,-60 elij>5,-3 cam:-1.8,1.7,2.6,3,1.2,-4,-1.4,1.7,2.2,3,1.2,-3 ~wind:0:.5:6 ~steps:0:.4:6`,
+@1:4 &elij,12,-10,-60 elij>5,-3 cam:-2.5,1.44,-1.21,-0.47,1.18,0.21,-2.3,1.44,-1.07,-0.47,1.18,0.21 ~wind:0:.5:6 ~steps:0:.4:6`,
   mantle:`# at=4,4 clear=13
 & me 0 0 30 work; elij 3.4 -2 -60
 : plough=pl .3 1.2 1 0; cow=w1 -.4 3.4 1 0; cow=w2 1 3.4 1 0; robe=ro 2.6 -1.6 .9 0 1.2
@@ -75,7 +75,7 @@
 @1:32 h18 me@2.6,-19.6,-90 elij@-2.6,-20.4,90 me=flee elij=look fx:sparks,0,-20,6 +chariotfire=cf,0,-34,1.2,0 cf>0,-21 +horse=hf,14,-40,1,0 -hf cam:7,2.6,-12,0,1.4,-22,6.4,2.4,-13,0,1.4,-21 shake ~bigfire:0:.9:7 ~hoof:.2:.8 ~gale:1:.7
 @1:33 -elij me=raise cf>-1,-26,16 fx:dust fx:glow,-1,10,-24,16,.7 cam:4.4,1.5,-15,0,3,-22,4.4,1.4,-15,0,10,-24 ~gale:0:1:6 ~bigfire:0:.6 ~holy:1:.6
 @1:34 -cf -glow me=raise c:me ~wind:0:.5
-@1:35 me=cover +robe=ro,.6,-21,1,30,8 ro>.6,-20.8,.1 cam:3.4,1.8,-16.6,1.6,1,-20.4 ~wind:0:.6:7 ~tear:2:.5`,
+@1:35 me=cover +robe=ro,.6,-21,1,30,8 ro>.6,-20.8,.1 cam:-0.21,1.46,-17.77,2.4,1.11,-19.6,0.05,1.45,-17.95,2.4,1.11,-19.6 ~wind:0:.6:7 ~tear:2:.5`,
   part:`# at=0,8 clear=13 hide=river
 & me .2 -17.6 0
 : river=ra -30 -12 1; river=rb 30 -12 1; robe=ro .5 -17.4 .8 20 .1
@@ -131,7 +131,7 @@
   bread:`# at=0,3 clear=12
 & me -1 0 20; geh .6 -.4 0; baal 2 .4 -60; man*14 0 4 3.6 180 sitg
 : breads=b1 0 .6 1.2; sack 1.4 .9 1
-@2:57 me=raise cam:-4,2.2,-3,0,.8,2.4,-3.4,2,-2.6,0,.8,2.4 ~murmur:0:.5:7
+@2:57 me=raise cam:0.99,1.54,0.91,-0.95,1.31,0.13,0.8,1.54,0.83,-0.95,1.31,0.13 ~murmur:0:.5:7
 @2:59 me=0 geh@1,3,0 geh=give mans=eat +breads=b2,-1.4,3.4,1.2 +breads=b3,1.6,4.6,1.2 +bigbaskets,2.4,1.6,.8 cam:4,2.6,8.6,0,.6,3,3.2,2.2,7.6,0,.6,3 ~eat:.2:.7 ~murmur:0:.6:7 ~cheer:2.4:.3`,
   i_elisha2:`# at=0,10 clear=13 title
 & me 60 0 0
@@ -169,7 +169,7 @@
 @3:47 me^lad lad^me lad=kneel c:me ~harp:.2:.6`,
   feast:`# at=0,-3 clear=13
 & me 0 0 180; guard*12 0 -10 3.4 0
-@3:48 me=pray guards>0,-4 fx:light,.3 guards=cover/.6 cam:4.4,2.4,3.4,0,1,-4,4,2.2,2.8,0,1,-3 ~march:0:.7:4 ~holy:3:.6
+@3:48 me=pray guards>0,-4 fx:light,.3 guards=cover/.6 cam:2.52,1.57,-2.39,0,1.2,-0.12,2.27,1.56,-2.16,0,1.21,-0.11 ~march:0:.7:4 ~holy:3:.6
 @3:49 me=0 me=point c:me
 @3:50 -guards -me fx:none to:vil,0,2 &guard*12,0,0,3,180,look &man*6,-5,4,1.6,120 &man5=m9,5,3,220,point cam:-4,3,-5,0,.9,1,-3.4,2.8,-4.4,0,.9,1 ~murmur:0:.5:8 ~gate:.2:.7
 @3:51 &king,3.4,-1.4,-60,point &me,1.6,-1.4,90 c:king

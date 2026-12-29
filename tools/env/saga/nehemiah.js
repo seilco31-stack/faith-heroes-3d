@@ -42,10 +42,10 @@
   weep:`# area=jer at=0,2 clear=12 h=18.4
 & man*7 0 0 2.6 0 slump; woman*4 3 1 1.5 0 hug
 @1:3 fx:smoke,-4,1,-10,1.6 cam:-5,3,7,0,1.2,-4,-4,2.6,6,0,1.2,-5 ~wind:0:.8:6
-- t4 -mans -womans fx:none to:sus,-6,8 h19.6 &me,0,0,180,kneel cam:2.6,1.6,3,0,.8,0,2.2,1.5,2.4,0,.8,0 ~crickets:0:.5:6
+- t4 -mans -womans fx:none to:sus,-6,8 h19.6 &me,0,0,180,kneel cam:1.95,1.13,-2.91,0,0.76,-0.12,1.75,1.12,-2.63,0,0.76,-0.13 ~crickets:0:.5:6
 @1:4 me=0 me=raise fx:glow,0,6,-4,9,.35 c:me ~harp:0:.5:9
 @1:5 me=0 me=cover cam:-2.4,1.8,-2.2,0,1.2,0,-2,1.7,-1.8,0,1.25,0 ~wind:0:.3:9
-@1:6 me=0 me=pray cam:3,2.4,3.4,0,1.1,0,2.4,2.6,2.8,0,1.4,-1 ~holy:0:.4:9
+@1:6 me=0 me=pray cam:1.95,1.6,-2.9,0,1.24,-0.12,1.75,1.6,-2.63,0,1.23,-0.12 ~holy:0:.4:9
 @1:7 me=raise c:me ~harp:0:.5:8
 @1:8 to:thr,0,0 h12 fx:none -me &me,0,2,180,held +cup=cu,0,1.6,1.4,0,1.16 cam:2.4,1.8,-.6,0,1.3,2,2,1.7,-.2,0,1.3,2 ~steps:0:.4:3`,
   wine:`# at=0,-2 clear=9 h=12
@@ -72,7 +72,7 @@
   rise:`# at=2,14 clear=13 h=9
 & me 0 -2 0; man*12 0 3 3.4 180; woman*6 -5 2 2 150; pri2 3.4 0 -120
 @1:25 me=point cam:-3.2,1.9,3.8,0,1.5,-2,-2.6,1.8,2.8,0,1.55,-2 ~murmur:0:.3 ~wind:0:.3
-@1:27 me=0 me=raise mans=raise womans=raise cam:3.6,2.1,-4.4,0,1.2,2.4,3.2,2,-4,0,1.2,2.4 ~cheer:0:.9
+@1:27 me=0 me=raise mans=raise womans=raise cam:1.46,1.58,0.21,0,1.31,-1.88,1.32,1.58,0,0,1.3,-1.87 ~cheer:0:.9
 @1:28 &sanb,7,-1,-90 &tob,8,.4,-100,point &pers,8.4,-1.6,-80 mans=0 womans=0 sanb=raise cam:4,1.8,1.4,7.6,1.3,-.4,4.4,1.7,1.1,7.8,1.35,-.4 ~laugh:.2:.9
 @1:29 sanb=0 sanb=point c:sanb
 @1:30 me=0 me^sanb me=point c:me ~harp:.2:.4
@@ -136,18 +136,18 @@
 @3:14 h8 -s1 -s2 -kid2 -kid3 mans=0 womans=0 me=look to:sq,0,0 &ezr,0,-6,0,held ezr@0,-6,0,.45 &man*10,0,1,3,180 &woman*6,-4,1.4,2,160 &me,2.6,-3,-160 cam:-2.6,2,-.6,0,1.7,-6,-2.2,1.9,-1.6,0,1.75,-6 ~murmur:0:.2 ~birds:0:.4:8`,
   covenant:`# at=0,0 clear=13 h=16.4
 & levi -1.4 -4.6 10; levi=l2 1.4 -4.6 -10; man*14 0 1.6 4 180 kneel; woman*8 -6 1.6 2.2 170 kneel; me 0 -1.4 180 kneel
-@3:15 fx:dust,0,.4,1,1 cam:-5,2.8,5,0,.9,0,-4.4,2.6,4.4,0,.9,0 ~wind:0:.6:9
+@3:15 fx:dust,0,.4,1,1 cam:-2.31,1.13,1.42,-1.85,0.9,3.47,-2.27,1.13,1.62,-1.85,0.91,3.46 ~wind:0:.6:9
 @3:17 levi=raise c:levi ~holy:0:.4:9
 @3:18 l2=raise cam:2.6,1.9,-1.4,0,1.5,-4.6,2.2,1.8,-1.9,0,1.55,-4.6 ~harp:0:.5:9
 @3:20 fx:none levi=0 l2=0 mans=0 me=0 +table=tb,0,-3.6,1 +scroll=sc,0,-3.5,1,0,.86 +letter=lt,.6,-3.5,1.4,0,.86 me@0,-2.6,180 me=work cam:-1.6,2.1,-5.6,0,1,-3.4,-1.3,1.9,-5.2,0,1,-3.4 ~seal:.6:.9 ~seal:2.2:.8 ~scroll:0:.5
-@3:21 me=0 me=raise c:me ~harp:0:.4:9
+@3:21 me=0 me=raise c:me ~harp:0:.4:9 cam:-1.91,1.57,-3.84,0,1.33,-2.74,-1.72,1.57,-3.73,0,1.33,-2.74
 @3:23 -tb -sc -lt me=0 me^0 mans=raise womans=raise cam:5,3.4,9,0,1.4,-5,4,4.4,11,0,1.8,-6 ~cheer:.4:.7 ~harp:0:.5:9`,
   dedicate:`# at=0,-6 clear=0 h=9
 & levi -6 -6 0 held; man*7=ca -9 -6 1 90; man*7=cb 9 -6 1 -90; me 0 2 180; ezr -1.4 2.2 180; woman*8 -5 4 2.4 180 dance; man*8 5 4 2.4 180 cheer; kid2 -1 5 180 dance; kid3 1.4 5 180 dance
 : harp=h1 -4 1 1.2 0 0
 @3:24 -levi -h1 &levi,-1,.6,60,held +harp=h2,-.6,.8,1,30,1 &pri1,1,.4,-60,raise cam:-3,1.9,3.4,0,1.2,.4,-2.4,1.8,2.8,0,1.2,.4 ~harp:0:.7:9 ~tamb:.6:.6 ~trumpets:1.4:.6
 @3:25 -levi -pri1 -h2 ca@-9,-6,90,6.95 cb@9,-6,-90,6.95 ca=raise cb=raise cam:0,3,8,0,5.6,-6,0,3.4,10,0,5.6,-6 ~shofar:0:.6 ~trumpets:.4:.9 ~steps:0:.4:7 ~harp:1:.6
-@3:26 -ca -cb me=raise ezr=raise fx:glow,0,9,-10,18,.5 cam:-4,2,8,0,2.2,-5,-3.4,1.9,7,0,2.8,-6 ~trumpets:0:.7 ~harp:0:.7:9 ~holy:1:.5
+@3:26 -ca -cb me=raise ezr=raise fx:glow,0,9,-10,18,.5 cam:-1.95,1.59,-0.92,0,1.23,1.86,-1.76,1.59,-0.64,0,1.23,1.88 ~trumpets:0:.7 ~harp:0:.7:9 ~holy:1:.5
 @3:27 me^0 me=clap mans=dance cam:5,2.2,9,0,1.2,3,4,3.4,12,0,1.6,0 ~cheer:0:.9:8 ~tamb:.2:.8 ~kidlaugh:1:.7 ~harp:0:.6:9`
  },
  Q:[[['느헤미야는 왕 앞에서 무슨 일을 하던 사람인가요?','술 관원','군대 장관','서기관'],['왕이 소원을 물었을 때 느헤미야가 먼저 한 일은 무엇인가요?','하나님께 묵도했다','금을 달라고 했다','아무 말도 하지 않았다']],

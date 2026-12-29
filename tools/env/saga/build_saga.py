@@ -1,6 +1,6 @@
 # 대본 파일 saga/<이름>.js 의 '@장:줄(/a-b)' 를 2D 대본 글자로 바꿔 game/models/s_<이름>.js 로 만들고, 인물 목록과 녹음 짝(audio/saga_lines.json)을 만든다
 import json,re,glob,os,sys
-ACTS=set('. hug cover eat sitg sit pour sling throw trump shade pushd point give pull raise pray kneel bow lie look talk wave work cheer clap dance drop flee grab held bound slump up spin fall gaze'.split())
+ACTS=set('. clasp hug cover eat sitg sit pour sling throw trump shade pushd point give pull raise pray kneel bow lie look talk wave work cheer clap dance drop flee grab held bound slump up spin fall gaze'.split())
 _t=open('saga.part.js').read()+open('saga_land.part.js').read()
 PROPS=set(re.findall(r'(\w+):function\(g',_t))|set(re.findall(r'^  (\w+):(?:function|palmAt|bedAt)',_t,re.M))|set('palm rock bush stall bed fire lamp pillar throne sheep wheat flock well cart granary columns garden fountain pool obelisk statue camp olive oak acacia rocks palms jar donkey horse wolf cow cowthin snake camel goat lion bird ram hen dove'.split())
 def _saga():

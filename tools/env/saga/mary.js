@@ -58,7 +58,7 @@
 @1:6 me=0 me=look c:me ~harp:0:.3`,
   leave:`# at=0,0 clear=4 h=12
 & me -.3 .6 160 pray; angel 1.2 -1.6 -30
-@1:9 fx:glow,1.2,2.4,-2,3.4,.8 angel>3.4,-3 cam:-2.4,1.6,2.8,.4,1.1,-.6,-2.6,1.7,3,.2,1.1,-.4 ~holy:0:.6:5
+@1:9 fx:glow,1.2,2.4,-2,3.4,.8 angel>3.4,-3 cam:-1.11,1.36,-2.7,-0.26,1.01,0.49,-1.03,1.36,-2.38,-0.26,1.01,0.48 ~holy:0:.6:5
 - t3 -angel fx:none c:me ~harp:0:.6`,
   togo:`# area=naz at=0,2 clear=12 h=9
 & me 0 0 200
@@ -99,13 +99,13 @@
 @2:9 -me -jos to:field,0,2 h21 &shp,-1.2,.4,60,sitg &shp=sb,1.1,1,-60,sitg &man4,.2,2,180 +sheep=a1,3,-1,1 +sheep=a2,4,.6,1,40 +sheep=a3,-3.4,-1.6,1,80 +sheep=a4,2,-3,1,10 &angel,0,-4,0,raise angel@0,-4,0,2.6 fx:glow,0,6,-5,12,1 man4=cover cam:-3.6,2,5.6,0,1.8,-1,-3,1.8,4.8,0,2.2,-2 ~sheep:0:.4 ~holy:.4:.9:8
 @2:10 angel=0 angel=give shp=0 shp=kneel sb=0 sb=kneel cam:1.6,2.4,1,0,3.8,-4,1.3,2.4,.4,0,3.9,-4 ~holy:0:.5:9
 @2:11 cam:-2.2,1.5,-1.8,0,1,1,-1.8,1.5,-1.4,0,1,1 ~holy:0:.5:9 ~harp:.4:.5
-@2:12 &angel*9=ch,0,-7,4.6,0,raise ch@0,-7,0,4 man4=0 man4=raise cam:0,1.8,6,0,4,-6,0,1.6,7,0,4.6,-6 ~holy:0:1:9 ~trumpets:.4:.4
+@2:12 &angel*9=ch,0,-7,4.6,0,raise ch@0,-7,0,4 man4=0 man4=raise cam:-0.67,1.59,-0.53,0.2,1.31,1.87,-0.59,1.58,-0.29,0.2,1.31,1.88 ~holy:0:1:9 ~trumpets:.4:.4
 @2:13 cam:0,2.6,2,0,4.8,-7,0,2.4,3.4,0,5,-7 ~holy:0:.9:9 ~harp:0:.8:9 ~cheer:1:.3
 @2:14 -ch -angel fx:glow,0,9,-10,8,.3 shp=0 sb=0 man4=0 shp=point cam:-2.8,1.8,3.4,-.4,1.3,.6,-2.4,1.7,2.8,-.4,1.35,.6 ~sheep:.4:.5 ~run:2:.4`,
   magi:`# area=beth at=-10,-8 clear=0 h=18.3
 & me -.5 .9 120 kneel; jos .9 .9 -100; shp -1.8 2.6 160 kneel; man4 0 3 180 kneel; kid3 1.6 2.8 200 kneel
 : manger=mg .2 .4 1; lampsmall=lm 1.5 .1 1.6 0 .9; sheep=s1 -2.6 3.4 1 100; lamb=l1 2.4 2.2 1 -100
-@2:17 fx:glow,0,2.5,-1.6,4,.7 cam:-3,2,5.6,0,.9,.6,-2.4,1.8,4.4,0,.9,.6 ~harp:0:.7:9 ~lamb:.6:.3
+@2:17 fx:glow,0,2.5,-1.6,4,.7 ~harp:0:.7:9 ~lamb:.6:.3 c:me
 @2:18 -me -jos -shp -man4 -kid3 -mg -lm -s1 -l1 to:temp,0,14 h17.6 &wis,0,0,180 &wis2,-1.6,1,180 &wis3,1.6,1,180 +camel=c1,-3,3,1,180 +camel=c2,3,3.4,1,180 wis>0,-6 wis2>-1.6,-5 wis3>1.6,-5 c1>-3,-3 c2>3,-3 cam:-5,2.4,-7,0,1.4,0,-5,2.3,-9,0,1.4,-4 ~camels:.2:.8 ~steps:0:.4:7
 @2:19 wis=point c:wis ~murmur:0:.4
 @2:20 -wis -wis2 -wis3 -c1 -c2 to:pal,0,0 h12 &herd,0,-3.6,0,sit herd@0,-3.7,0,.5 &tea,1.4,-1.4,-150,held &man5,-1.4,-1.2,150 +scroll=sc,1.2,-1.8,1,30,1.1 cam:-2.6,2,2,0,1.3,-2.6,-2.1,1.9,1.4,0,1.35,-2.8 ~scroll:.4:.5 ~murmur:0:.5
@@ -175,7 +175,7 @@
 & me 0 -.6 0; pet 1.6 -.4 -20; joh -1.5 -.4 20; man*8 0 2.2 2.4 180; woman*4 -3.4 1 1.2 120
 @3:31 to:gol,-10,8 h9 -me -pet -joh -mans -womans &man*11,0,0,2.4,180,gaze fx:glow,0,10,-6,14,.9 fx:clouds,16,.7 cam:-3,1.6,5,0,2.6,-1,-3,1.4,5.6,0,4.4,-3 ~holy:0:.9:9 ~harp:.4:.6
 @3:32 -mans fx:none to:up,0,0 h13 &me,0,-.6,0,look &pet,1.6,-.4,-20 &joh,-1.5,-.4,20 &man*8,0,2.2,2.4,180 &woman*4,-3.4,1,1.2,120 cam:3.6,2,4,0,1.1,.4,3.2,1.9,3.4,0,1.15,.4 ~murmur:0:.4 ~door:.2:.4
-@3:33 me=0 me=kneel pet=kneel joh=kneel mans=kneel womans=kneel cam:-3.6,2.2,3.6,0,.9,.4,-3,2,3,0,.9,.4 fx:glow,0,3,-1,6,.5 ~harp:0:.6:9 ~holy:.6:.4
+@3:33 me=0 me=kneel pet=kneel joh=kneel mans=kneel womans=kneel cam:1.82,0.87,0.57,0,0.64,-0.48,1.64,0.86,0.47,0,0.65,-0.48 fx:glow,0,3,-1,6,.5 ~harp:0:.6:9 ~holy:.6:.4
 @3:34 me=0 me=raise c:me ~harp:0:.7:9 ~holy:0:.4:9`
  },
  Q:[[['마리아에게 하나님의 말씀을 전한 천사는 누구인가요?','가브리엘','미가엘','이름을 알 수 없다'],['임마누엘은 무슨 뜻인가요?','하나님이 우리와 함께 계시다','하나님은 강하시다','평안하여라']],

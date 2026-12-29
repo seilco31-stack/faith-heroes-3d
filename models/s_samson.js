@@ -97,7 +97,7 @@ window.SAGA={
 @2:20 me=bound judah@-1.0,.6,60 judah=pull cam:2.8,1.6,2.8,0,1.1,0 ~rope:.2:.9 ~steps:2:.5
 @2:21 judah>-6,8 mans@-7,8 &guard*12,8,0,3,-90 guards>>4,0 me=raise/.6 cam:-3.2,1.7,3.6,1,1.2,0 fx:glow,0,4,0,8,.6 ~shout:0:.9 ~run:0:.6 ~snap:3.4:1 ~holy:3:.5
 @2:22 +bones=jb,.7,.4,.8 me=work cam:1.8,1.2,2.2,.3,.6,.2 ~bones:.6:.7
-@2:23 me=raise jb!me guards=flee guards>>16,8 fx:dust cam:-3.6,1.5,-3,1,1.2,.4,-3,1.5,-4.4,3,1.2,1 quake ~clash:.2:.7 ~shout:.5:.7 ~run:.6:.9 ~thud:1:.7
+@2:23 me=raise jb!me guards=flee guards>>16,8 fx:dust cam:2.22,1.8,-1.46,0.13,1.52,0,2.01,1.79,-1.32,0.14,1.52,0 quake ~clash:.2:.7 ~shout:.5:.7 ~run:.6:.9 ~thud:1:.7
 @2:24 c:me quiet
 @2:25 -jb me=throw cam:3,1.8,3.4,0,1.1,0 ~thud:1:.5`,
   spring:`# at=2,2 clear=11 hide=boulder,well
@@ -124,7 +124,7 @@ window.SAGA={
 @3:7 me@-40,0,0 lord@1.4,1.4,200 lord=give deli^lord +coins,2,.8,1 c:lord ~coins:.6:.8
 @3:10 lord@60,0,0 h21 me@0,0,90 me=bound deli=point deli^me +lampstand=ls,-1.4,1.2,1 me=raise/.6 cam:2.4,1.7,3.2,.5,1.1,.2 ~rope:0:.6 ~shout:2.4:.4 ~snap:4:1
 @3:9 me=0 deli=cover c:deli
-@3:12 me=bound me=raise/.5 cam:-2.4,1.7,3.2,.5,1.1,.2 ~rope:.2:.7 ~snap:3:.9 ~loom:4:.6`,
+@3:12 me=bound me=raise/.5 cam:1.82,1.81,2.94,0.12,1.44,0,1.66,1.8,2.65,0.13,1.44,0 ~rope:.2:.7 ~snap:3:.9 ~loom:4:.6`,
   shorn:`# at=-12,3 clear=10 h=22
 & me 0 0 90 slump; deli 1.2 .3 -90
 : lampstand -1.6 1.2 1; mat .4 1.6 1

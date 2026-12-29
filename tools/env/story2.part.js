@@ -27,7 +27,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='joshua') (function(){
     sh(4.2,[32.6,1.5,8.6,31.2,1.0,6.6,32.2,1.5,8.2,31.2,1.1,6.6],['','라합은 창문에서 줄로 그들을 달아 내렸다. 정탐꾼들은 그 창문에 붉은 줄을 매어 두면 그 집 식구를 살려 주겠다고 약속하였다.'],function(){ B.r.visible=false; B.R.cord.visible=true; c.put(B.s[0],30.3,7.6,2.2); c.act(B.s[0],'point'); c.act(B.w,null); K.chord(K.WARM,.18); },{fo:.5})
   ],end:function(){ }}; };
   S.prepare=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(4.2,[2.6,1.7,-1.2,0,1.3,4.5,2.0,1.6,-.6,0,1.3,4.5],['여호수아','진 가운데로 두루 다니며 백성에게 명령하라. 양식을 준비하라. 사흘 안에 너희가 이 요단을 건너 여호와께서 주시는 땅을 차지하러 들어갈 것이다.'],function(){ c.clear(0,5,6); c.put(p,0,1.6,0); c.act(p,'raise'); B.m=K.many(c,[[-1.6,4.8],[-.4,5.4],[1,5],[2.1,5.8],[-2.6,6.2],[.2,6.8],[1.6,7.2],[-1.2,7.4]],mob); B.m.forEach(function(a){ turn(a,p); }); },{up:function(q,k){ if(k>.6) K.acts(B.m,'cheer'); }}),
+    sh(4.2,[2,1.68,4.6,0,1.3,1.7,1.7,1.66,4.1,0,1.32,1.7],['여호수아','진 가운데로 두루 다니며 백성에게 명령하라. 양식을 준비하라. 사흘 안에 너희가 이 요단을 건너 여호와께서 주시는 땅을 차지하러 들어갈 것이다.'],function(){ c.clear(0,5,6); c.put(p,0,1.6,0); c.act(p,'raise'); B.m=K.many(c,[[-1.6,4.8],[-.4,5.4],[1,5],[2.1,5.8],[-2.6,6.2],[.2,6.8],[1.6,7.2],[-1.2,7.4]],mob); B.m.forEach(function(a){ turn(a,p); }); },{up:function(q,k){ if(k>.6) K.acts(B.m,'cheer'); }}),
     sh(4.2,[-7,2.4,13,1,1,6,-5.8,2.2,12,1,1,6],['','이튿날 아침, 언약궤를 멘 제사장들이 진 가운데로 나왔다.'],function(){ K.acts(B.m,null); c.act(p,null); B.m.forEach(function(a,i){ if(i%3===0) c.act(a,'work'); else c.go(a,[[a.x-c.A.x+(i%2?5:-5),a.z-c.A.z-1]],1.2); }); B.a=[K.beast(c,'camel',4.6,8,-1.9,1,{pack:1}),K.horse(c,-3.4,3.2,1.2)]; },{fi:.4,up:function(q,k){ c.hour(9+k*9); }})
   ],end:function(){ c.act(p,null); }}; };
 
@@ -153,7 +153,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='daniel') (function(){
     sh(4.8,[2.5,1.7,-8.6,-.3,1.25,-11.4,2.0,1.65,-8.9,-.3,1.25,-11.4],['총리','다리오 왕이여, 만수무강하소서! 앞으로 삼십 일 동안 왕 외에 어떤 신이나 사람에게 무엇을 구하는 자는 사자 굴에 던져 넣으라는 금령을 세우소서.'],function(){ c.clear(0,-11,4); B.k=K.cast(c,'darius',0,-12,0); c.put(B.o[0],-.3,-10.7,PI); c.put(B.o[1],-1.3,-10.3,PI-.2); c.put(B.o[2],-2.1,-10.6,PI-.4); c.act(B.o[1],null); c.act(B.o[0],'give'); scroll(c,B.o[0]); }),
     sh(3.4,F(function(){ return B.k; },{d:1.8}),['','다리오 왕이 그 조서에 도장을 찍었다. 메대와 바사의 규례는 고칠 수 없다.'],function(){ c.act(B.k,'give'); c.act(B.o[0],'bow'); K.chord(K.SAD,.18); })
   ],end:function(){}}; };
-  function win(c,t,h,who){ var p=c.ps; return sh(t,[1.9,1.5,-.2,0,1.05,-2.4,1.5,1.35,-.5,0,1.1,-2.4],who,function(){ c.hour(h); c.put(p,0,-2.2,PI); c.act(p,'kneel'); }); }
+  function win(c,t,h,who){ var p=c.ps; return sh(t,[1.75,1.3,-2.95,0,.92,-2.2,1.35,1.2,-3.0,0,.95,-2.25],who,function(){ c.hour(h); c.put(p,0,-2.2,PI); c.act(p,'kneel'); }); }
   S.pray1=function(c){ return {shots:[win(c,4.4,7,['','다니엘은 그 조서에 도장이 찍힌 것을 알고도 집으로 돌아갔다.'])],end:function(){ c.act(c.ps,null); }}; };
   S.pray2=function(c){ return {shots:[win(c,4.0,12.5,['','다니엘은 하루에 세 번씩 무릎을 꿇고 전에 하던 대로 그의 하나님께 기도하며 감사하였다.'])],end:function(){ c.act(c.ps,null); }}; };
   /* 단 6:11-17 붙잡혀 굴에 던져지다 */

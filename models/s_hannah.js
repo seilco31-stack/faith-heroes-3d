@@ -45,7 +45,7 @@ window.SAGA={
 & me 0 .8 180 kneel; eli 4.2 0 -80 sit
 @1:8 me=cover cam:-1.6,1.4,-1.6,0,.9,.8,-1.3,1.3,-1.2,0,.95,.8 ~heart:.2:.5 ~wind:0:.3:6
 @1:9 me=pray me=kneel quiet cam:1.3,1.3,-1.2,0,.95,.8,1.0,1.2,-.9,0,1.0,.8 ~harp:.2:.6
-@1:10 eli^me cam:5.6,1.7,2.4,1,1,.6 ~wind:0:.3:4
+@1:10 eli^me ~wind:0:.3:4 c:me
 @1:11 cam:-.8,1.2,-.6,0,1.05,.8
 @1:12 eli=0 eli>1.8,.8 c:eli ~steps:0:.5:3`,
   peace:`# at=0,-5 clear=11 h=18.8
@@ -53,7 +53,7 @@ window.SAGA={
 @1:16 eli=raise c:eli ~harp:.2:.6
 @1:17 me=bow c:me
 @1:20 me=0 to:shil,0,8 h7 &me,0,0,0,eat &elk,1.4,.6,-90,eat +mat,.6,.4,1.4 +breads,.6,.4,1 cam:-2.4,1.7,3.6,.4,1.0,.2 ~birds:0:.6:6
-@1:22 -mat -breads me=kneel elk=kneel me^180 elk^180 cam:-3,2.2,4.6,.6,1,-2 ~harp:0:.4`,
+@1:22 -mat -breads me=kneel elk=kneel me^180 elk^180 cam:-1.95,0.95,-2.93,0,0.59,-0.14,-1.76,0.95,-2.65,0,0.59,-0.13 ~harp:0:.4`,
   born:`# at=0,8 clear=11
 & me .6 0 0; elk -.8 0 0
 : donkey=d1 -1.8 -.8 1 0
@@ -105,7 +105,7 @@ window.SAGA={
 @3:12 me^0 cam:-1.8,1.4,2.6,.2,.8,.2 ~wind:0:.3:6`,
   word:`# at=4,-3 clear=11 h=18
 & eli 0 -1 0 slump; hop 2.4 1 -120; phi 3 -.2 -100; me 60 0 0
-@3:13 to:shil,0,1.6 h13 &hop,1.6,1,220,grab &phi,-1.4,1.2,160,grab &man4,.4,2.8,180,cover &man5,-.8,3.2,180,cover +basket,0,1.5,1.4 cam:4,2.2,5,0,1,.6 ~murmur:0:.6:7
+@3:13 to:shil,0,1.6 h13 &hop,1.6,1,220,grab &phi,-1.4,1.2,160,grab &man4,.4,2.8,180,cover &man5,-.8,3.2,180,cover +basket,0,1.5,1.4 cam:2.61,1.48,1.32,0.4,1.21,2.6,2.39,1.48,1.45,0.4,1.21,2.6 ~murmur:0:.6:7
 @3:14 to:shil,4,-3 &eli,0,-1,20,point &hop,1.4,1.2,200 &phi,2.2,.6,220 c:eli
 @3:15 eli=cover c:eli
 @3:16 hop^60 phi^60 hop>8,5 phi>9,4 cam:-2.6,1.8,2.6,1.6,1.1,.6 ~steps:0:.5:4 ~laugh:.6:.3
@@ -122,7 +122,7 @@ window.SAGA={
 @3:27 eli=0 sam=0 sam@3.4,1.6,100 eli^sam c:eli
 @3:29 sam=give c:sam ~heart:.2:.5
 @3:30 eli=raise c:eli
-@3:31 to:shil,0,8 h10 &man3=grown,0,-1,0 &man*9,0,4,3,180 grown=raise mans=kneel fx:glow,0,6,-6,12,.4 cam:-4,2.6,8.6,0,1.3,0,-3,2.2,7.4,0,1.3,0 ~murmur:0:.4:4 ~harp:.4:.6`
+@3:31 to:shil,0,8 h10 &man3=grown,0,-1,0 &man*9,0,4,3,180 grown=raise mans=kneel fx:glow,0,6,-6,12,.4 cam:-4.11,1.13,3.63,-1.78,0.8,5.73,-3.87,1.13,3.84,-1.78,0.79,5.74 ~murmur:0:.4:4 ~harp:.4:.6`
  },
  Q:[[['한나가 하나님께 구한 것은 무엇인가요?','아들','금','집'],['엘리는 기도하는 한나를 어떻게 오해했나요?','술에 취했다고 생각했다','잠들었다고 생각했다','노래한다고 생각했다']],
   [['한나는 젖을 뗀 사무엘을 어디로 데려갔나요?','실로의 여호와의 집','애굽','바닷가'],['한나는 약속을 어떻게 했나요?','하나님께 드린 약속을 지켰다','잊어버렸다','미루기만 했다']],

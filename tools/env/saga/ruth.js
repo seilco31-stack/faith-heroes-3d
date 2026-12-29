@@ -44,7 +44,7 @@
 @1:9 c:orpa
 @1:10 nao=give c:nao
 @1:11 nao=cover c:nao
-@1:12 nao=hug orpa=hug orpa@8.2,3.2,200 orpa>0,2/.5 me=cover cam:12,2.0,6.4,8.4,1.1,2.8,12.4,2.0,7,7,1.1,2.8 ~wind:0:.4:6 ~steps:3:.4:4`,
+@1:12 nao=hug orpa=hug orpa@8.2,3.2,200 orpa>0,2/.5 me=cover cam:8.13,1.65,-0.29,9.22,0.92,2.92,8.24,1.61,0.03,9.22,0.92,2.92 ~wind:0:.4:6 ~steps:3:.4:4`,
   vow:`# at=-12,8 clear=12
 & me 1.6 .2 -90; nao 0 0 90
 @1:15 me=give me@.9,.1,-90 c:me ~harp:.2:.6

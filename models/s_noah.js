@@ -2,9 +2,9 @@ window.SAGA={
  cl:{linen:[0xa58a62,1,0x4a3a22],mantle:[0x5f6b48,2,0x2c3420,0xc9a35a],sash:0x4a3320},
  P:{wife:['노아의 아내','g 7a5a6a d8c8a8','당신 곁에서 돕겠어요.'],shem:['셈','m 6f7f55 - b a5a3a22','아버지, 무엇이든 시키세요.'],ham:['함','m 8a5a3a - b','나무가 정말 큽니다.'],japheth:['야벳','m 7a8fa6 -','역청 냄새가 코를 찌르네요!'],mocker:['구경꾼','m a6694a 9a3d2f b m5a3a4a','산 위에 배라니, 하하!'],worker:['일꾼','m b89a5a -','벽돌을 더 가져와라!']},
  A:{
-  yard:{n:'방주를 짓는 언덕',k:'hill',r:42,sp:[0,20],set:'arkframe -4 -16 1 90 ?#1; ark -4 -16 1 90 ?#2-; tentbig 16 6 1; logs 12 -6 1 20 ?#1; planks 9 -4 1 ?#1; pitch 6 -5 1 ?#1; scaffold 8 -16 1 ?#1; house -24 12 5 5 3 0; house -29 4 5 6 3 1; fire 10 8',pc:'oak rocks oak wheat oak rocks',shop:[-16,16],bed:[16,6],pop:'goat 3 -16 6 4; hen 4 12 12 3; camel 1 24 -4 3',
+  yard:{n:'방주를 짓는 언덕',k:'hill',r:42,sp:[0,20],set:'arkframe -4 -16 1 90 ?#1; ark -4 -16 1 -90 ?#2-; tentbig 16 6 1; logs 12 -6 1 20 ?#1; planks 9 -4 1 ?#1; pitch 6 -5 1 ?#1; scaffold 8 -16 1 ?#1; house -24 12 5 5 3 0; house -29 4 5 6 3 1; fire 10 8',pc:'oak rocks oak wheat oak rocks',shop:[-16,16],bed:[16,6],pop:'goat 3 -16 6 4; hen 4 12 12 3; camel 1 24 -4 3',
    npc:[['wife',12,4],['shem',5,-5,null,{c:'#1-2'}],['ham',9,-8,null,{c:'#1',act:'work'}],['japheth',1,-8,null,{c:'#1',act:'work'}],['mocker',-12,9,null,{c:'#1'}]]},
-  ararat:{n:'아라랏 산',k:'green',r:38,sp:[0,12],set:'ark -6 -22 1 90; altar 4 -4 1 0 ?@altar; tentbig 16 4 1; rock -14 2 1.4; rock 18 -10 1.6; bush 6 10; bush -9 9',pc:'rocks olive rocks olive rocks',bed:[16,5],pop:'goat 4 -12 6 6; bird 6 6 6 5; camel 2 14 -10 4',
+  ararat:{n:'아라랏 산',k:'green',r:38,sp:[0,12],set:'ark -6 -22 1 -90; altar 4 -4 1 0 ?@altar; tentbig 16 4 1; rock -14 2 1.4; rock 18 -10 1.6; bush 6 10; bush -9 9',pc:'rocks olive rocks olive rocks',bed:[16,5],pop:'goat 4 -12 6 6; bird 6 6 6 5; camel 2 14 -10 4',
    npc:[['shem',6,2,null,{id:'shem2'}],['wife',11,2,null,{id:'wife2'}],['japheth',-3,3,null,{id:'jap2'}]]},
   shinar:{n:'시날 평지',k:'sand',r:42,sp:[0,20],set:'tower 0 -20 5; house -20 4 5 5 3 0; house 22 6 5 6 3 1; stall 12 12; fire -8 6',pc:'palms cart palms rocks palms',crowd:[[-6,4],[7,2],[4,9],[-10,10],[10,-4]],pop:'camel 2 -18 14 4; hen 3 14 16 3',
    npc:[['worker',2,2,null,{act:'work'}]]}
@@ -34,13 +34,13 @@ window.SAGA={
   i_noah0:`# at=-20,14 clear=8 title
 & man*7 0 0 4; wife 9 -3 -90
 @1:0 cam:14,8,14,-2,1,-4,11,7,12,-2,1,-4 mans=point ~murmur:0:.5:7 ~shout:1.5:.4 ~wind:3:.3:6
-@1:1 to:yard,-4,4 &me,0,0,180,pray cam:2.6,2.2,5.6,0,1.4,-3,2.2,2,4.8,0,1.4,-3 h7 ~harp:.5:.4
-@1:4 c:me me=0`,
+@1:1 to:yard,-4,4 &me,0,0,20,clasp cam:1.5,1.75,3.1,0,1.4,0,1.0,1.6,2.0,0,1.45,0 h7 ~harp:.5:.4
+@1:4 c:me me=gaze`,
   call:`# at=4,2 clear=14
 & me 0 0 180 kneel
-@1:9 cam:1.6,2.8,-3,0,.8,0,1.3,2.5,-2.4,0,.8,0 fx:glow,0,5,3,14,.6 ~holy:0:.6:8 ~thunderfar:.5:.5
-@1:10 cam:3,1.6,3.6,-1,3,-12,3.4,2,4.2,-1,3,-12
-@1:12 cam:-1.2,1.0,-1.9,0,.9,0
+@1:9 cam:1.3,1.25,-2.7,0,.95,0,.9,1.1,-1.9,0,1.0,0 fx:glow,0,5,3,14,.6 ~holy:0:.6:8 ~thunderfar:.5:.5
+@1:10 cam:1.5,1.9,3.9,-.8,1.9,-12,1.9,2.2,4.6,-.8,2.1,-12
+@1:12 me=gaze cam:-1.0,1.45,-2.1,0,1.4,0,-.7,1.45,-1.6,0,1.45,0
 @1:13 me=0 quiet c:me`,
   build:`# at=0,-10 clear=16
 & me 2.4 0 200 work; shem .2 .6 180 work; ham 4.4 -.2 200 work; japheth -3 .4 160 work
@@ -56,56 +56,57 @@ window.SAGA={
 @1:17 cam:2.4,2.4,-4.4,0,1.3,1,2.0,2.2,-3.8,0,1.3,1 fx:glow,0,5,4,12,.5 ~holy:0:.4:6
 @1:18`,
   done:`# at=0,-6 clear=16 hide=arkframe,scaffold,logs,planks
-: ark -4 -10 1 90
-& me 1 3 180 raise; wife 2.4 3.4 190; shem -.6 3.4 170 cheer; ham -2 3.2 170 cheer; japheth 3.8 3.0 190 cheer
+: ark -4 -10 1 -90
+& me 1 3 20 raise; wife 2.4 3.4 10; shem -.6 3.4 170 cheer; ham -2 3.2 170 cheer; japheth 3.8 3.0 190 cheer
 @1:25 cam:15,8,19,-3,3,-8,12,6.4,17,-3,3,-8 h17 ~cheer:.4:.4 ~harp:2:.4
-@1:26 cam:-.5,1.3,8,0,3,-8,-.4,1.4,7,0,3,-8`,
-  i_noah1:`# at=0,-2 clear=20 title
-& me 3 -2 180 look; shem 4.4 -1.6 180
-: bird=b1 -9 4 1.6 120; bird=b2 -8 5 1.6 120; goat=g1 -10 2 1 100; goat=g2 -11 2.6 1 100
-@2:0 cam:12,7,17,-3,2.6,-10,10,6,15,-3,2.6,-10 g1>-2,-3 g2>-3,-2.6 b1>-1,-2 b2>0,-1.5 fx:birds,8 ~wings:0:.6 ~lamb:1:.4 ~birds:0:.5:7`,
-  animals:`# at=-2,-6 clear=26
-& me 4 2 -90 point; wife 5.2 2.4 -90
-: lion=l1 -12 5 1 110; lion=l2 -14 5.6 1 110; camel=c1 -10 3 1 110; camel=c2 -13.4 3 1 110; cow=w1 -8 5.4 1 110; cow=w2 -10 6.6 1 110; sheep=s1 -5 4 1 110; sheep=s2 -6 4.8 1 110; donkey=d1 -7 2 1 110; donkey=d2 -9 1 1 110; hen=h1 -3 5 1 110; hen=h2 -3.6 5.8 1 110
-@2:4 l1>1,0 l2>0,1 c1>1.6,-1.6 c2>-1,-1 w1>2,1.6 w2>.6,3 s1>3.4,.6 s2>2.8,1.6 d1>3,-1.6 d2>1,-2.6 h1>3.4,3 h2>2.6,3.6 cam:9,3.6,10,-3,1.4,1,7.6,3.0,9,-2,1.4,0 fx:birds,10 ~hoof:0:.4:8 ~cow:1:.6 ~sheep:2.4:.5 ~lion:4:.5 ~wings:.3:.5
-@2:3 cam:2.2,2.4,-1.4,4.2,1.4,2.2 fx:glow,4,4.5,4,12,.5 ~holy:0:.5:6
-@2:6 c:me ~camels:.5:.5`,
+@1:26 me=clasp wife=clasp cam:2.2,1.7,7.2,1.4,1.6,2,1.8,1.65,6.4,1.4,1.65,2`,
+  i_noah1:`# at=0,-2 clear=24 title
+& me -2.4 -2.6 -60 look; shem -1.0 -3.0 -60
+@2:0 fx:ramp,-6,-5.53,-10.47,1.85 parade:1.15,2.6,17;goat,sheep,deer+stag,donkey,camel;-26,14|-16,7|-9,1|-6,-3.5|-6,-5.6;out cam:7,4.6,12,-8,1.6,-2,4,3.4,10,-9,1.6,-2 fx:birds,8 ~wings:0:.6 ~lamb:1:.4 ~birds:0:.5:7 ~hoof:0:.3:7`,
+  animals:`# at=-2,-6 clear=30
+& me .2 -.4 -60 point; wife 1.5 -.2 -70
+@2:4 fx:ramp,-4,-1.53,-6.47,1.85 parade:1.15,2.8,27;sheep,goat,donkey,cow,horse,lion,stag+deer,camel,elephant,fox,hen,sheep,goat,deer,sheep;-34,15|-22,9|-12,5|-6,2.6|-4,-.4|-4,-6.4|-4,-8.6;in cam:2.6,2.8,8.8,-8,1.2,2.4,1.4,2.4,7.8,-8,1.2,2.4 fx:birds,10 ~hoof:0:.5:8 ~cow:1:.6 ~sheep:2.4:.5 ~lion:4:.5 ~wings:.3:.5
+- t5 cam:-7.4,.75,6.6,-9.6,.9,3.9,-6.4,.7,6.4,-9.0,.9,3.4 ~hoof:0:.6:5 ~camels:1:.4
+- t5 cam:.6,2.6,1.2,-4,2.0,-4.4,-.2,2.8,1.8,-4,2.2,-5 ~hoof:0:.5:5 ~sheep:1:.4 ~wood:.6:.3
+@2:3 me=gaze wife=gaze cam:-2.0,1.6,1.9,.7,1.35,-.4,-1.6,1.55,1.5,.7,1.4,-.4 fx:glow,1,4.5,4,12,.5 ~holy:0:.5:6
+@2:6 me=0 me^150 cam:1.5,1.6,-2.6,.2,1.45,-.4,1.35,1.55,-2.2,.2,1.45,-.4 ~camels:.5:.5
+- t6 me^-60 cam:8,3.4,11,-6,1.6,0,6.4,3.0,10,-6,1.7,-1 ~hoof:0:.5:6 ~wings:0:.4 ~lion:3:.35`,
   flood:`# at=-2,-8 clear=30
-& me 5 3 200; wife 6 4 200; shem 4 4.4 200; ham 7 5 200; japheth 3 5.4 200; woman1 5 6 200; woman2 6.6 6.4 200; woman4 4 6.6 200
-@2:7 me>1.6,-1 wife>2.4,0 shem>.8,.6 ham>3,1 japheth>0,1.6 woman1>1.6,2 woman2>2.8,2.4 woman4>.6,3 cam:8,4,11,-1,2,-5,6.6,3.4,9.4,-1,2,-5 fx:clouds,11,1 h17 ~steps:0:.6:6 ~thunderfar:1:.6
-@2:8 -me -wife -shem -ham -japheth -woman1 -woman2 -woman4 fx:dark,.35 fx:rain cam:4,2.4,7,-1,2.6,-6,3,2.2,5,-1,2.6,-6 ~gate:.2:1 ~thunder:2:.9 ~rain:.6:.8:9
+& me -4 3.6 180; wife -3.2 4.8 180; shem -4.6 6.0 180; ham -3.4 7.2 180; japheth -4.6 8.4 180; woman1 -3.4 9.4 180; woman2 -4.6 10.6 180; woman4 -3.4 11.8 180
+@2:7 fx:ramp,-4,.47,-4.47,1.85 me>-4,-6.8 wife>-3.4,-5.2 shem>-4.5,-3.6 ham>-3.5,-2 japheth>-4.5,-.4 woman1>-3.5,.9 woman2>-4.5,2.4 woman4>-3.5,3.8 cam:2.6,2.6,7.5,-4,1.9,-1,1.4,2.8,6.4,-4,2.2,-3 fx:clouds,11,1 h17 ~steps:0:.6:6 ~thunderfar:1:.6
+@2:8 -me -wife -shem -ham -japheth -woman1 -woman2 -woman4 fx:shut fx:dark,.3 fx:rain cam:1.6,2.6,7.5,-4,2.6,-4,.4,2.4,6,-4,2.8,-4 ~gate:2.2:1 ~wood:.5:.6 ~thunder:4:.9 ~rain:.6:.8:9
 @2:9 cam:16,5,18,-3,3,-8,18,7,22,-3,3,-8 fx:bolt shake fx:water,-2.6,1.2,7,.3 ~thunder:0:1 ~rain:0:.9:9 ~gale:0:.6:9
 @2:11 cam:22,5,20,-2,3,-8,25,7,16,-2,3,-8 fx:water,1.0,2.3,6,.5 fx:dark,.3 ~storm:0:.8:9 ~waves:0:.8:9 ~shipcreak:1:.8
-@2:10 to:yard,16,6 cam:0,1.6,3.4,0,1,0 &me,0,0,0,pray &wife,1,.3,-20,pray &shem,-1,.2,20,pray fx:nowater fx:norain fx:dark,.35 +lampstand,.6,1.1 ~shipcreak:0:.8 ~rain:0:.3:8`,
+@2:10 to:yard,2,14 +arkroom,0,0 &me,0,-.6,0,clasp &wife,1.3,-.9,-14,clasp &shem,-1.3,-.9,14,clasp &ham,-2.6,-1.6,22,clasp &japheth,2.6,-1.6,-22,clasp fx:nowater fx:norain fx:dark,.12 fx:lamp,1.9,1.6,.5,1.8 +lampstand,2.1,.3 cam:.5,1.65,3.1,0,1.35,-.8,.25,1.6,2.1,0,1.42,-.8 ~shipcreak:0:.8 ~rain:0:.3:8`,
   dove:`# at=-2,-8 clear=30
 : ark=boat2 200 200 .1
-@2:13 fx:water,2.6,2.1,6,.25 cam:24,8,20,-2,3,-8,20,6,20,-2,3,-8 fx:clouds,13 h9 ~wind:0:.7:9 ~waves:0:.5:8
-@2:14 +dove=dv,2,-3,1.6,0,6 dv>14,10,9 cam:7,6.6,3,2,6,-3,5,7,0,14,9,10 ~dove:.2:.7 ~wings:1:.7
-@2:15 dv@16,14,-130,9 dv>2,-3,6.4 cam:6,7,1,2,6.4,-3 ~wings:0:.7 ~dove:3:.6
-@2:17 h18 dv@14,12,-130,9 +branch=br,2,-2.6,3,0,6.3 dv>2,-3,6.4 cam:3.8,6.8,-.6,2,6.35,-2.8,3.4,6.7,-1,2,6.35,-2.8 ~wings:0:.6 ~harp:3:.5
-@2:18 h8 -br dv>40,30,20 cam:4,7,-1,14,9,10,4,7,-1,24,14,20 ~wings:.2:.7
-@2:20 -dv to:ararat,-4,-12 cam:18,9,20,-3,2.4,-10,14,7,17,-3,2.4,-10 ~birds:0:.6:7`,
-  out:`# at=-2,-12 clear=30 hide=x
-& me 2 1 0; wife 3.2 .4 0; shem .8 .4 0; ham 0 -.6 0; japheth 4 -.8 0
-: lion=l1 -2 0 1 20; goat=g1 -3 -1 1 20; camel=c1 -4 -2 1 20; sheep=s1 5 -1 1 -10; donkey=d1 6 -2 1 -10; cow=w1 -5 0 1 30; hen=h1 1 -2 1 0
-@2:27 me>2,9 wife>3.4,8.6 shem>.6,8.4 ham>-1,8 japheth>4.8,8 l1>-6,8 g1>-3,9 c1>-9,8 s1>7,9 d1>10,7 w1>-11,10 cam:8,5,17,-1,1.6,-2,7,4,18,-1,1.6,2 fx:birds,14 ~cheer:.5:.4 ~hoof:0:.4:8 ~wings:0:.6 ~lamb:2:.4
-@2:26 me=raise wife=pray cam:2.4,1.5,11.6,2,1.4,8`,
+@2:13 fx:shut,1 fx:water,2.6,2.1,6,.25 cam:24,8,20,-2,3,-8,20,6,20,-2,3,-8 fx:clouds,13 h9 ~wind:0:.7:9 ~waves:0:.5:8
+@2:14 &me,2,-3.2,20,raise me@2,-3.2,20,6.2 +dove=dv,2.55,-2.6,1.9,60,8.35 dv>-6,-14,13/.35 cam:4.6,8.3,1.6,2,7.7,-3.2,4.1,8.1,.8,2,7.75,-3.2 ~dove:2:.7 ~wings:0:.7
+@2:15 me=give dv@-3,-10,20,10.5 dv>2.3,-2.65,7.85 cam:.2,8.1,1.0,2,7.6,-3.2,.5,8.0,.5,2,7.65,-3.2 ~wings:0:.7 ~dove:3:.6
+@2:17 h18 me=raise -dv +dovebr=db,5.2,-6.5,1.7,-50,9.6 db>1.5,-2.6,8.75 cam:4.4,8.3,.6,2,7.75,-3.2,3.9,8.2,0,2,7.8,-3.2 ~wings:0:.6 ~harp:3:.5
+@2:18 h8 -db +dove=dw,2.5,-2.7,1.9,40,8.4 me=gaze dw>8,-16,14/.25 cam:.4,8.0,-.4,2.2,7.8,-3.2,.2,8.2,.2,3,8.1,-3 ~wings:.2:.7
+@2:20 -me -dw to:ararat,-4,-12 cam:18,9,20,-3,2.4,-10,14,7,17,-3,2.4,-10 ~birds:0:.6:7`,
+  out:`# at=-2,-12 clear=30
+& me 0 5.0 20; wife 1.4 4.6 10; shem -1.0 6.2 20; ham 2.8 5.4 0; japheth 3.8 4.2 0
+@2:27 fx:ramp,-6,-1.53,-6.47,1.85 me>3,9 wife>4.4,8.6 shem>1.6,8.8 ham>5.8,8.6 japheth>7,8 parade:1.15,2.6,7;sheep,goat,stag+deer,lion,camel,donkey,elephant,cow,fox,horse;-6,-8.6|-6,-6.4|-6,-1.5|-6,3;out cam:7.5,2.9,15.5,-3.5,1.0,-1,6,2.5,15,-4,1.0,-1 fx:birds,14 ~cheer:.5:.4 ~hoof:0:.5:8 ~wings:0:.6 ~lamb:2:.4
+- t5.5 cam:-1.8,1.0,4.6,-6,1.4,-1.4,-1.4,1.2,5.4,-6.2,1.3,-.4 ~hoof:0:.6:5 ~sheep:1:.4 ~lion:3:.4
+@2:26 me^10 wife^10 me=clasp wife=clasp cam:3.9,1.7,12.4,3.6,1.45,8.8,3.8,1.65,11.6,3.6,1.45,8.8`,
   i_noah2:`# at=2,2 clear=12 title
 & me 0 0 180; wife 1.4 .4 180; shem -1.4 .4 180
 @3:2 cam:12,8,16,-3,3,-14,9,6,14,-3,3,-14 h10 ~birds:0:.6:7 ~windsoft:0:.4:7`,
   altar:`# at=4,-4 clear=14 hide=altar
 : altarfire 0 0 1
-& me 0 3.0 180 raise; wife 1.6 3.4 190 pray; shem -1.6 3.4 170 pray; ham -3 3.6 160 pray; japheth 3 3.8 200 pray
-@3:0 cam:4.2,2.4,6.8,0,1.4,.6,3.4,2.2,5.8,0,1.6,.6 fx:smoke,0,0,1.4 ~fire:0:.7:9 ~ignite:.2:.6
-@3:1 cam:0,1.1,-3.2,0,1.6,3 fx:glow,0,6,6,14,.5 ~holy:0:.5:8
-@3:3 cam:-3.6,2.2,5.6,0,1.2,2
-@3:5 c:me me=bow`,
+& me 0 3.0 180 kneel; wife 1.6 3.4 190 clasp; shem -1.6 3.4 170 clasp; ham -3 3.6 160 clasp; japheth 3 3.8 200 clasp
+@3:0 cam:5.2,2.4,.4,0,1.2,2,4.6,2.2,.6,0,1.2,2.2 fx:smoke,0,0,1.4 ~fire:0:.7:9 ~ignite:.2:.6
+@3:1 cam:1.9,1.35,.9,0,.98,3,1.55,1.25,1.2,0,1.0,3 fx:glow,0,6,6,14,.5 ~holy:0:.5:8
+@3:3 me=clasp cam:-3.4,1.9,.2,0,1.25,3.3,-2.8,1.8,.7,0,1.3,3.3
+@3:5 me=gaze cam:1.3,1.6,.9,0,1.42,3,1.1,1.55,1.3,0,1.45,3`,
   rainbow:`# at=2,6 clear=14
 & me 0 0 180 look; wife 1.3 .3 180 look; shem -1.3 .3 180 look; ham -2.5 .6 170 look; japheth 2.5 .7 190 look
-@3:8 cam:1.6,1.3,-3,0,1.2,0 fx:clouds,14 h16 ~holy:0:.5:8
-@3:10 +rainbow,0,-46,1.6,0,-8 cam:1.4,1.5,6.4,0,7,-20,.8,1.7,7.4,0,9,-20 me=raise ~harp:.2:.6 ~holy:1:.4:7
-@3:11 cam:0,1.6,3,0,6,-20
-@3:14 c:me me=raise shem=look`,
+@3:8 cam:1.6,1.5,-3,0,1.35,0,1.3,1.5,-2.5,0,1.38,0 fx:clouds,14 h16 ~holy:0:.5:8
+@3:10 +rainbow,0,-46,1.6,0,-8 cam:1.4,1.5,6.4,0,7,-20,.8,1.7,7.4,0,9,-20 ~harp:.2:.6 ~holy:1:.4:7
+@3:11 me=clasp wife=clasp shem=clasp cam:-1.7,1.55,-3.2,0,1.35,.2,-1.3,1.5,-2.6,0,1.38,.2
+@3:14 me=0 me^150 shem^90 cam:1.0,1.55,-2.2,0,1.42,0,.85,1.5,-1.8,0,1.45,0`,
   vine:`# at=0,9 clear=12
 & me 0 0 0 work; shem -2 .6 20 work; ham 2.2 .4 -20 work
 : grapes 0 1.6 .8

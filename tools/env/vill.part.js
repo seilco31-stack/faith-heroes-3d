@@ -108,7 +108,7 @@ var VL=null;
     else if(a==='flee'){ W.rot('RightArm',-1.6,0,.1); W.rot('LeftArm',-1.6,0,-.1); }
     else if(a==='gaze'){ W.rot('Neck',-.16+S(t*.6)*.02); W.rot('Head',-.24+S(t*.5)*.03,S(t*.31)*.10); }
     else if(a==='lie'){ y=.12; }
-    else if(a==='kneel'||a==='bow'){ var bw=a==='bow'?1:0; y=-.43; W.rot('LeftUpLeg',-.12-.75*bw); W.rot('RightUpLeg',-.12-.75*bw); W.rot('LeftLeg',1.62+.35*bw); W.rot('RightLeg',1.62+.35*bw); W.rot('LeftFoot',.9); W.rot('RightFoot',.9); if(bw){ y=-.62; W.rot('Spine',.80); W.rot('Spine1',.56); W.rot('LeftArm',-1.62,0,-.16); W.rot('RightArm',-1.62,0,.16); W.rot('LeftForeArm',-.30); W.rot('RightForeArm',-.30); W.rot('Neck',.1); W.rot('Head',.12); } else { W.rot('LeftArm',-.42,0,-.72); W.rot('RightArm',-.42,0,.72); W.rot('LeftForeArm',-1.15,-1.02); W.rot('RightForeArm',-1.15,1.02); W.rot('Head',.28+S(t*.8)*.04); W.rot('Neck',.12); } }
+    else if(a==='kneel'||a==='bow'){ var bw=a==='bow'?1:0; y=-.43; W.rot('LeftUpLeg',-.12-.75*bw); W.rot('RightUpLeg',-.12-.75*bw); W.rot('LeftLeg',1.62+.35*bw); W.rot('RightLeg',1.62+.35*bw); W.rot('LeftFoot',.9); W.rot('RightFoot',.9); if(bw){ y=-.62; W.rot('Spine',.80); W.rot('Spine1',.56); W.rot('LeftArm',-1.62,0,-.16); W.rot('RightArm',-1.62,0,.16); W.rot('LeftForeArm',-.30); W.rot('RightForeArm',-.30); W.rot('Neck',.1); W.rot('Head',.12); } else { W.rot('LeftArm',-.08,-.24,-.56); W.rot('RightArm',-.08,.24,.56); W.rot('LeftForeArm',-.47,-1.25,.03); W.rot('RightForeArm',-.47,1.25,-.03); W.rot('Head',.12+S(t*.8)*.03); W.rot('Neck',.05); } }
     else if(a==='grab'){ W.rot('RightArm',-1.02+S(t*5)*.05,0,.42); W.rot('LeftArm',-1.02+S(t*5+1)*.05,0,-.42); W.rot('RightForeArm',-.42,.25); W.rot('LeftForeArm',-.42,-.25); W.rot('Spine',.12); }
     else if(a==='held'){ W.rot('Spine',-.10+S(t*4.1)*.05,S(t*3.3)*.16,S(t*2.7)*.07); W.rot('RightArm',.42+S(t*5)*.10,0,.30); W.rot('LeftArm',.42+S(t*4.4)*.10,0,-.30); W.rot('RightForeArm',-.55); W.rot('LeftForeArm',-.55); W.rot('Head',-.06,S(t*3.6)*.32); }
     else if(a==='bound'){ W.rot('RightArm',-.20,0,.74); W.rot('LeftArm',-.20,0,-.74); W.rot('RightForeArm',-.86,1.02); W.rot('LeftForeArm',-.86,-1.02); W.rot('Head',.30); W.rot('Neck',.14); W.rot('Spine',.10); }
@@ -130,7 +130,9 @@ var VL=null;
     else if(a==='give'){ W.rot('RightArm',-.92,0,.38); W.rot('RightForeArm',-.42+S(t*1.7)*.05); W.rot('Head',.16); }
     else if(a==='pull'){ var pl=S(t*4.4); W.rot('Spine',.16-.14*pl); W.rot('RightArm',-.95+.32*pl,0,.42); W.rot('LeftArm',-.95-.32*pl,0,-.42); W.rot('RightForeArm',-.62-.3*pl,.2); W.rot('LeftForeArm',-.62+.3*pl,-.2); W.rot('LeftUpLeg',-.42); W.rot('LeftLeg',.42); W.rot('RightUpLeg',.22); W.rot('RightLeg',.18); W.rot('Head',.25); y=-.05; }
     else if(a==='raise'){ W.rot('RightArm',-2.45,0,.18); W.rot('RightForeArm',-.22); W.rot('LeftArm',-.35,0,-.62); W.rot('LeftForeArm',-.4); W.rot('Head',-.16); }
-    else if(a==='pray'){ W.rot('RightArm',-1.75,0,-.25); W.rot('LeftArm',-1.75,0,.25); W.rot('RightForeArm',-.55); W.rot('LeftForeArm',-.55); W.rot('Neck',-.18); W.rot('Head',-.30); }
+    else if(a==='pray'){ W.rot('RightArm',-1.75,0,-.25); W.rot('LeftArm',-1.75,0,.25); W.rot('RightForeArm',-.55); W.rot('LeftForeArm',-.55); W.rot('Neck',-.08); W.rot('Head',-.13+S(t*.6)*.02); }
+    /* 두 손을 가슴 앞에 모으고 서서 드리는 기도 */
+    else if(a==='clasp'){ W.rot('LeftArm',-.08,-.24,-.56); W.rot('RightArm',-.08,.24,.56); W.rot('LeftForeArm',-.47,-1.25,.03); W.rot('RightForeArm',-.47,1.25,-.03); W.rot('Head',.10+S(t*.7)*.03); W.rot('Neck',.05); }
     return y; };
   function drive(f,dt){ var S=Math.sin;
     var r=f.real, W=r.W, p=f.g.position, d=Math.hypot(p.x-r.x,p.z-r.z), s=dt>0?d/dt:0, sc=f.g.scale.x; r.x=p.x; r.z=p.z; if(s>14) s=0;

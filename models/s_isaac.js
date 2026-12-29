@@ -39,7 +39,7 @@ window.SAGA={
 @1:1 abr=point two:eli
 @1:2
 @1:3
-@1:4 eli=kneel wide`,
+@1:4 eli=kneel wide cam:-1.39,1.19,2.92,1.27,0.82,0.81,-1.13,1.18,2.71,1.28,0.82,0.81`,
   wellside:`# at=-2,-8 clear=12
 & eli 0 0 90; me -2 1.4 60 wave
 : camel=c1 -1.6 -1.4 1 90; camel=c2 -4.4 -1.8 1 90; camel=c3 -7 -1 1 90
@@ -62,7 +62,7 @@ window.SAGA={
   meet:`# at=-6,18 clear=18
 & me 0 0 90 pray; reb 22 -6 -90; eli 21 -4.6 -90; nurse 23.6 -5 -90
 : camel=c1 23 -7 1 -90; camel=c2 25.6 -6 1 -90; camel=c3 28 -7.4 1 -90
-@1:31 h18 reb>10,-2 eli>9.4,-.6 nurse>12,-1.4 c1>12,-3.4 c2>14.6,-3 c3>17,-4 me=look/.6 cam:-3.4,1.9,2.6,10,1.4,-2,-2.6,1.8,2.2,10,1.4,-2 ~crickets:0:.4:9 ~camels:1:.5
+@1:31 h18 reb>10,-2 eli>9.4,-.6 nurse>12,-1.4 c1>12,-3.4 c2>14.6,-3 c3>17,-4 me=look/.6 cam:2.92,1.6,1.95,0.13,1.23,0,2.64,1.59,1.75,0.11,1.25,-0.01 ~crickets:0:.4:9 ~camels:1:.5
 @1:32 reb=point c:reb
 @1:33 eli^me c:eli
 @1:34 me>7.6,-1.6 reb=cover reb^me eli^me two:reb me=0 ~steps:0:.4:4
@@ -122,8 +122,8 @@ window.SAGA={
 & me 0 2.6 180 work; serv -1.9 .8 100 cheer; reb 2.4 2.4 -120 clap; man3 1.9 -.8 -90 cheer
 @3:15 cam:5,2.8,6,0,.9,.6,4.2,2.5,5.2,0,.9,.6 ~dig:0:.6 ~splash:2:.8 ~cheer:3:.6
 @3:16 me=raise c:me
-@3:17 h20 me=kneel cam:1.8,2.4,5.2,0,.8,2.6 fx:glow,0,6,-3,12,.6 ~holy:0:.6:8
-@3:18 h8 -glow to:gerar,-8,-18 &me,0,2.8,180,raise &reb,1.5,3.2,190,pray &serv,-1.6,3.2,170,pray +altarfire,0,0,1 cam:3.8,2.2,6,0,1.3,.6 ~fire:0:.6:7`,
+@3:17 h20 me=kneel fx:glow,0,6,-3,12,.6 ~holy:0:.6:8 c:me
+@3:18 h8 -glow to:gerar,-8,-18 &me,0,2.8,180,raise &reb,1.5,3.2,190,pray &serv,-1.6,3.2,170,pray +altarfire,0,0,1 cam:1.95,1.59,-0.12,0,1.23,2.67,1.75,1.59,0.16,0,1.23,2.68 ~fire:0:.6:7`,
   peace:`# at=1,-9 clear=12
 & me 0 0 90; abim 1.6 0 -90 give; guard*3 4 1 1.5 -90; serv -10 6 60
 : table .8 1.6 .7

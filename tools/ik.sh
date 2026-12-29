@@ -1,0 +1,1 @@
+cd ~/g3d; NOVO=1 CHAR=noah timeout 110 node g3.js /tmp/ik '?new' 200 200 "(()=>{const D=__dev;D.CINE.stop();D.CINE.play('call',D.CINE.step(),function(){});sim(4);return 1})()" "(()=>{const W=window.__W;const k=[];for(const q in W)k.push(q+':'+typeof W[q]);const o=W.rot.toString();return JSON.stringify({k,o:o.slice(0,600)})})()"
