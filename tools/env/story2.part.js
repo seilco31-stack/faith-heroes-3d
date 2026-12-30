@@ -179,7 +179,7 @@ if(CINE&&RW&&VL&&CHAR_ID==='daniel') (function(){
     sh(3.2,[2.6,1.5,2.8,0,.9,.2,2.2,1.4,2.4,0,.9,.2],['','캄캄한 굴 속. 어둠 너머에서 사자들의 숨소리가 들린다.'],function(){ c.to('den'); c.put(p,0,.6,PI); c.act(p,null); c.tint('radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 85%)',1); sfx('roar'); },{fi:.5})
   ],end:function(){ p.y=0; c.act(p,null); }}; };
   S.night=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(6.2,[2.5,1.35,2.6,-.1,.55,-.8,1.8,1.1,1.9,-.1,.6,-.8],['','새벽이 밝아 온다.'],function(){ c.bare=1; c.put(p,0,-.8,.35); c.act(p,'sitg'); B.l=[K.beast(c,'lion',-1.35,-1.1,1.2),K.beast(c,'lion',1.35,-1.5,-.9)]; B.l.forEach(function(o){ o.act='lie'; }); B.g=K.glow(c,0,1.4,-1.2,6,0xffdf9a,.30); K.chord(K.WARM,.18); }),
+    sh(6.2,[2.5,1.35,2.6,-.1,.55,-.8,1.8,1.1,1.9,-.1,.6,-.8],['','새벽이 밝아 온다.'],function(){ c.bare=1; c.put(p,0,-.8,.35); c.act(p,'kneel'); B.l=[K.beast(c,'lion',-1.35,-1.1,1.2),K.beast(c,'lion',1.35,-1.5,-.9)]; B.l.forEach(function(o){ o.act='lie'; }); B.g=K.glow(c,0,1.4,-1.2,6,0xffdf9a,.30); K.chord(K.WARM,.18); }),
     sh(4.4,[7.4,2.0,11.4,2.4,1.1,14.8,6.4,1.8,11.8,1.8,1.1,14.8],['','굴 어귀의 돌이 굴려지는 소리가 난다.'],function(){ c.to('babylon'); c.hour(6.1); c.clear(0,15,8); B.g.visible=false; B.q=pitSet(c,0,15); B.k=c.add({name:'다리오 왕',tunic:0x6a2f3a,sash:0xe2b63a,hair:0x2a1c12,beard:true,mantle:0x3f5f8a,carry:''},8,14.6,-PI/2); addCrown(B.k.f.g); c.go(B.k,[[2.0,15]],3.6,-PI/2); },{fi:.5,fo:.5,up:function(q,k){ if(!B.k.way.length) c.act(B.k,'talk'); }})
   ],end:function(){ c.act(p,null); }}; };
   S.lifted=function(c){ var p=c.ps, B=c.bag; return {shots:[

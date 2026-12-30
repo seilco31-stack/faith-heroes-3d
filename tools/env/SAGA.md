@@ -34,3 +34,8 @@
 - 짐승 다리는 실제로 움직인 거리만큼 걷는다(K.stride). 따로 할 일 없음.
 - 기도 자세: `clasp`(서서 두 손 모음), `kneel`(무릎 꿇고 두 손 모음), `pray`(두 팔 듦). `bow` 는 얼굴이 가려지니 꼭 엎드려야 할 때만.
 - 얼굴 검사: `bash fchk.sh 이름…` 다음 `python3 fcr.py 이름…`. 기도하는데 뒷모습뿐인 컷을 찾아 준다. `fcapply.py` 가 앞쪽 카메라를 대본에 넣고 `fcp.sh`·`sheetp.py` 로 사진 확인. 십자가·언약궤처럼 봐야 할 것이 있으면 그대로 둔다.
+
+## 무릎·앉기·눕기와 바닥 (12-30)
+- VL.lift(vill.part.js)가 kneel·bow·sitg·eat·slump·lie 때 발밑의 양탄자·돗자리·침상 높이를 재서 올린다. 새 바닥 소품은 그냥 두면 되고, 물속에서는 kneel을 쓰지 말 것(머리까지 잠김).
+- 자세 확인: kn.sh 인물 [동작] (앞·옆·뒤 세 장). 모든 무릎 컷: fcp.sh + sheetk.py.
+- 사자: models/lion.js (mk/lion.py → mk/lionpack.py). CREDITS의 Animal Animator 표시를 지우지 말 것.
