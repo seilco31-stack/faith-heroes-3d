@@ -57,7 +57,7 @@
   bap:`# area=jor at=0,0 clear=12 h=10
 & me .5 0 -90; john -.5 0 90 give; man*8 2 7 2.6 180
 @1:5 me@.5,0,-90,-.6 john@-.5,0,90,-.6 me@.5,0,-90,-.5/.25 me=raise/.25 fx:glow,.3,7,-3,12,1 +dove=dv,2.4,-1.6,1,-60,5 dv>.5,0,1.7 cam:-3,1.5,3.4,.2,1.05,0,-2.6,1.3,3,.2,1.3,0 ~splash:.3:.7 ~holy:.4:.9:9 ~river:0:.4:9
-@1:6 john=0 john=kneel cam:-2.42,1.05,1.95,0.36,0.68,0,-2.14,1.04,1.76,0.38,0.68,0 ~holy:0:.9:8 ~harp:.2:.5
+@1:6 john=0 john=clasp cam:-2.42,1.05,1.95,0.36,0.68,0,-2.14,1.04,1.76,0.38,0.68,0 ~holy:0:.9:8 ~harp:.2:.5
 @1:7 -dv -john -mans fx:none to:wil,0,8 &me,0,2,180 me=0 me>0,-8 cam:-3.4,2.2,6,0,1.3,1,-3.4,2.4,5,0,1.3,-5 ~wind:0:.8:8 ~steps:0:.4:6`,
   fast:`# area=wil at=0,0 clear=8 h=19
 & me 0 0 180 kneel
@@ -152,7 +152,7 @@
 @2:54 jai=0 jai@1,-2,180 wom=give cam:-2.8,1.4,2.8,-.4,.9,.5,-2.3,1.3,2.3,-.4,.9,.5 fx:glow,-.4,1.2,.5,2.4,.8 ~holy:.6:.7
 @2:55 fx:none me^wom wom=kneel c:me ~harp:0:.5
 @2:56 &man5=ms,1.4,-4.6,0 ms>1.2,-3 jai=cover cam:-1.8,1.8,.4,1,1.3,-2.6,-1.4,1.7,-.2,1,1.3,-2.6 ~run:0:.5:2 ~wind:0:.4
-@2:57 me=0 me^jai me=give c:me ~harp:0:.4
+@2:57 me=0 me^jai me=give cam:-1.3,1.55,-1.7,0,1.3,0 ~harp:0:.4
 @2:58 -mans -womans -wom -ms -jai to:rm,0,0 h13 &me,-.4,1.6,200 me=0 me=look &girl,.2,-.9,0,lie girl@.2,-.9,0,.5 &jai,1.5,.6,-140,slump &woman3=mo,1.3,1.4,-150,cover &pet,-1.7,1.5,140 +bed=bd,.2,-.9,1 cam:-2.2,1.8,2.6,.1,.9,-.3,-1.8,1.7,2.1,.1,.9,-.3 ~murmur:0:.3
 @2:59 me@-.7,-.4,120 me=give jai=0 mo=0 fx:glow,.2,2.4,-.9,3.4,.6 cam:1.8,1.7,1.6,-.1,.9,-.7,1.5,1.6,1.2,-.1,.9,-.7 ~holy:.4:.6:9 ~harp:0:.4
 @2:60 -bd girl@.4,.4,20,0 girl=0 girl=dance jai=raise mo=hug me=0 cam:-2.4,1.7,2.4,.4,1,.3,-2,1.6,2,.4,1,.3 ~cheer:.6:.4 ~kidlaugh:.8:.5 ~harp:0:.6:9`,

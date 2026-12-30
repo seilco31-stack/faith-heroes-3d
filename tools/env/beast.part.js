@@ -45,7 +45,23 @@ var BST=null;
         B[l.n+'1'].rotation.x=r1-abs[l.par]; B[l.n+'2'].rotation.x=r2-r1; B[l.n+'3'].rotation.x=th-r2; B[l.n+'4'].rotation.x=-th*(le>.4?1:.35)*1.0+(q>=du?th*.9*mv:0); if(le>.4) B[l.n+'4'].rotation.x=-th*(k==='lion'?1:.1); }); };
     function bird(dt,s,act){ var t=R.t, fl=act==='fly', mv=Math.min(1,s/.3); R.ph+=dt*(1+s*9); var pk=R.eat*(.5+.5*S(t*(6+S(t))))*(S(t*.9)>-.2?1:0); B.root.rotation.x=fl?-.12:pk*.55; B.neck.rotation.x=pk*1.1; B.neck.position.copy(B.neck.userData.p); B.neck.position.z+=S(R.ph*6)*.012*mv; B.head.rotation.set(pk*.3,(Math.round(S(t*.8)*2)/2)*.8*(1-R.eat)*(1-mv),0); B.t1.rotation.x=fl?-.1:S(t*2)*.04; B.root.position.copy(B.root.userData.p); B.root.position.y+=Math.abs(S(R.ph*6))*.008*mv; if(R.wg) R.wg.forEach(function(w,i){ w.visible=fl; w.rotation.z=(i?-1:1)*(S(t*26)*.85+.15); }); }
     if(!SP.leg){ var wgG=LIB.wing||(LIB.wing=(function(){ var P1=[0,0,.06, .12,.01,.075, .25,0,.03, .30,0,-.05, .16,0,-.075, 0,0,-.08], gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(P1,3)); gg.setAttribute('color',new THREE.Float32BufferAttribute(P1.map(function(){ return .8; }),3)); gg.setIndex([0,1,5,1,4,5,1,2,4,2,3,4]); gg.computeVertexNormals(); return gg; })()); R.wg=[1,-1].map(function(e){ var w=mesh(wgG,SP['w'+(o.color||0)]||(SP['w'+(o.color||0)]=new THREE.MeshLambertMaterial({color:o.color||0x8a5a30,side:THREE.DoubleSide,vertexColors:true})),e*.03,k==='hen'?.25:.14,0,g); w.scale.set(e*(k==='hen'?1.2:1),1,k==='hen'?1.3:1); w.visible=false; return w; }); }
+    if(k==='lion'){ LIONS.push(R); if(LSRC) realLion(R); else lionLoad(); }
     return R; }
+  /* --- 진짜 사자: Animal Animator 의 모델(출처 표시)을 가볍게 줄인 것. 받아 오는 동안만 예전 사자가 보인다 --- */
+  var LIONS=[], LSRC=null, LREQ=0;
+  function lionLoad(){ if(LREQ||!THREE.GLTFLoader||!THREE.SkeletonUtils) return; LREQ=1; var sc=document.createElement('script'); sc.src='models/lion.js?v=1'; sc.onload=function(){ var b=atob(window.LION_GLB||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window.LION_GLB=null; if(!u.length) return;
+      new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ gl.scene.traverse(function(o){ if(!o.isMesh) return; var m=o.material; o.frustumCulled=false; o.receiveShadow=true; o.castShadow=!/cards/.test(m.name||'')||!LOW; m.metalness=0; m.roughness=/eye/.test(m.name)?.15:.86; if(m.map){ m.map.anisotropy=4; } if(/cards|fur/.test(m.name||'')){ m.alphaTest=.3; m.transparent=false; m.side=THREE.DoubleSide; if(LOW){ var ix=o.geometry.index; if(/fur/.test(m.name)) o.visible=false; else if(ix) o.geometry.setDrawRange(0,Math.floor(ix.count*.55/3)*3); } } else m.side=THREE.FrontSide; if(m.clearcoat!=null) m.clearcoat=0; });
+        LSRC={scene:gl.scene,clips:gl.animations}; LIONS.forEach(function(R){ try{ realLion(R); }catch(e){ if(DEVMODE) console.log('WARN 사자 '+e.message); } }); },function(){}); }; document.head.appendChild(sc); }
+  function realLion(R){ if(R.real) return; var g=R.g, root=THREE.SkeletonUtils.clone(LSRC.scene), mx=new THREE.AnimationMixer(root), A={}, cur=null, BN={}; g.children.forEach(function(c){ c.visible=false; }); g.add(root); R.real=root; root.traverse(function(o){ if(o.isBone) BN[o.name]=o; });
+    LSRC.clips.forEach(function(c){ A[c.name]=mx.clipAction(c); }); R.t=Q(0,6);
+    function play(n,f){ if(cur===n||!A[n]) return; var a=A[n], p=cur&&A[cur]; cur=n; a.reset(); a.setLoop(THREE.LoopRepeat,Infinity); a.play(); if(p) a.crossFadeFrom(p,f||.3,false); }
+    play('Idle_Breathe'); A.Idle_Breathe.time=R.t; var q=new THREE.Quaternion(), ax=new THREE.Vector3(1,0,0);
+    function bend(n,x,w){ var b=BN[n]; if(b){ q.setFromAxisAngle(ax,x*w); b.quaternion.multiply(q); } }
+    R.pose=function(dt,sp,act){ R.sp+=(sp-R.sp)*Math.min(1,dt*7); R.t+=dt; var s=R.sp; R.lie+=((act==='lie'?1:0)-R.lie)*Math.min(1,dt*1.6); R.lk+=((act==='roar'?1:0)-R.lk)*Math.min(1,dt*6);
+      var n=R.lk>.4&&s<.4?'Roar':s>3.2?'Run_Gallop':s>.1?'Walk':'Idle_Breathe'; play(n,n==='Roar'?.15:.3); if(n==='Walk') A.Walk.timeScale=Math.max(.45,Math.min(2.2,s/1.06)); if(n==='Run_Gallop') A.Run_Gallop.timeScale=Math.max(.6,Math.min(1.5,s/6));
+      mx.update(dt); var le=R.lie*R.lie*(3-2*R.lie), LP=window.__LP||LIEP; if(le>.001){ root.position.y=-LP[0]*le; for(var i=1;i<LP.length;i+=2){ bend(LP[i]+'L',LP[i+1],le); bend(LP[i]+'R',LP[i+1],le); } bend('head',LP_HEAD,le); } else root.position.y=0; };
+  }
+  var LIEP=[.53,'upperarm',.6,'forearm',-1.6,'thigh',-1.4,'shin',.9,'foot',-.35], LP_HEAD=-.12;
   /* --- 사자(적·굴) --- */
   function lionFor(e){ var R=e.bst=make('lion'); e.g.children.forEach(function(c){ if(c!==e.mark) c.visible=false; }); R.g.scale.setScalar(1.06/e.g.scale.x); e.g.add(R.g); R.lx=e.x; R.lz=e.z; }
   /* --- 풀 뜯고 거니는 짐승들 --- */

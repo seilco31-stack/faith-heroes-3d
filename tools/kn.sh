@@ -1,0 +1,3 @@
+cd ~/g3d # 한 동작을 앞·옆·뒤에서: kn.sh 인물 [동작] → /tmp/kn_인물{0,1,2}.png
+c=$1; a=${2:-kneel}; A=(); for cam in "1.7,.9,1.7,0,.55,0" "2.4,.7,0,0,.55,0" "-1.7,.9,-1.7,0,.55,0"; do A+=("(()=>{const D=__dev;if(D.cine())D.CINE.stop();D.CINE.S.__k=function(c){const p=c.ps;return{shots:[{t:9,fov:40,still:1,cam:[$cam],sub:null,on:function(){c.clear&&c.clear(0,6,5);c.put(p,0,6,0);c.act(p,'$a')}}],end:function(){}}};D.CINE.S.__k=(f=>function(c){const r=f(c);r.shots[0].cam=[$cam].map((v,i)=>i%3==2?v+6:v);return r})(D.CINE.S.__k);D.CINE.play('__k',null,function(){});sim(25);return 1})()" shot); done
+CHAR=$c NOVO=1 timeout 100 node g3.js /tmp/kn_$c '?new' 420 420 "window.__KN=${KN:-null};1" "${A[@]}" 2>&1 | grep "^E\|WARN" | head -3

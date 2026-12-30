@@ -75,7 +75,7 @@ if(CINE) (function(){
 
   /* 다니엘: 사자들이 잠잠해진다 */
   S.calm=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    {t:3.8,fov:46,cam:[1.6,.9,-2.9,0,.95,-.5],to:[1.3,.85,-2.6,0,.95,-.5],sub:null,on:function(){ c.put(p,0,-.5,PI); c.act(p,'kneel'); }},
+    {t:3.8,fov:46,cam:[1.6,.9,-2.9,0,.95,-.5],to:[1.3,.85,-2.6,0,.95,-.5],sub:null,on:function(){ c.put(p,0,-.5,PI); c.act(p,'kneel'); /* 사자는 다니엘 뒤와 옆에: 앞을 가리지 않게 */ var i=0, Lp=[[-1.9,1.5],[2.5,1.2],[.5,3.2]]; enemies.forEach(function(e){ if(e.kind!=='lion'||Math.hypot(e.x-c.A.x,e.z-c.A.z)>14||i>2) return; e.x=e.tx=c.A.x+Lp[i][0]; e.z=e.tz=c.A.z+Lp[i][1]; e.wait=9; e.g.position.x=e.x; e.g.position.z=e.z; i++; }); }},
     {t:5.2,fov:46,cam:[2.3,1.05,-3.9,0,.62,-.64],to:[2.0,1.0,-3.4,0,.64,-.64],sub:['','그때 하나님께서 천사를 보내셨다.'],on:function(){ c.fx(); B.g=c.prop(new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffdf9a,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,transparent:true,opacity:0,fog:false}))); B.g.scale.set(8,8,1); B.g.position.set(c.A.x,1.6,c.A.z-1.6); B.l=c.prop(new THREE.PointLight(0xffdf9a,0,12,2)); B.l.position.set(c.A.x,3,c.A.z-.6); },up:function(q,k){ B.g.material.opacity=.42*Math.min(1,k*3); B.l.intensity=1.6*Math.min(1,k*3); }}
    ],end:function(){}}; };
 })();

@@ -1,3 +1,4 @@
+Lion (black-maned lion, rigged and animated): 3D model by Animal Animator (https://animalanimator.com) - creative attribution required; reduced and recoloured for this game
 3D models by Quaternius (https://quaternius.com) - CC0 1.0: sheep, wolf, donkey, stag, deer, fox, trees, rocks
 Ground, stone, wood, cloth, sky, olive tree, rocks, plants, food, pottery, furniture: Poly Haven (https://polyhaven.com) - CC0 1.0, reduced for this game
 David, Joseph, Moses, Joshua, Elijah, Daniel, the other Bible heroes and townspeople: built from MakeHuman / MPFB data (CC0 1.0, makehumancommunity.org) as packed by humanforge (MIT code: github.com/abdulrehman043/humanforge); tunic base from humanforge (MIT, (c) 2026 humanforge contributors); belts, sandals, bag, curls, beards, head covers, cloaks made for this game
