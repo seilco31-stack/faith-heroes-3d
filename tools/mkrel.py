@@ -44,7 +44,7 @@ shutil.rmtree('rel/img',ignore_errors=True); shutil.copytree('game/img','rel/img
 shutil.rmtree('rel/amb',ignore_errors=True); shutil.copytree('game/amb','rel/amb')
 shutil.rmtree('rel/music',ignore_errors=True); shutil.copytree('game/music','rel/music'); shutil.copy('/root/site2d/music/CREDITS.txt','rel/music/')
 shutil.rmtree('rel/audio',ignore_errors=True); shutil.copytree('game/audio','rel/audio')
-open('rel/audio/CREDITS.txt','w').write("""Voices: recorded for the 2D game (Typecast voices), cut line by line by tools/audio/sync.py
+open('rel/audio/CREDITS.txt','w').write("""Voices: recorded for the 2D game (AI voices made with Google Gemini TTS), cut line by line by tools/audio/sync.py
 Sound effects: made for the 2D game from CC0 recordings (github.com/Robj1925/free-sfx-library, and the CC0 clips of github.com/karolpiczak/ESC-50)
 """)
 # 시험판(아티팩트)용 묶음: relp/ = index.html + audio/audio.json + 인물별 pack_*.json
