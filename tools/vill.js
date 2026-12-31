@@ -1,0 +1,1 @@
+(()=>{const w=__dev.W(),S=__dev.SND,o=[];w.npcs.forEach(r=>{if(!r.camp&&!r.id)(r.lines||[]).forEach(t=>{if(/[가-힣]/.test(t)&&!S.dur(t))o.push([r.name,t])})});return JSON.stringify([w.npcs.filter(r=>!r.camp).length,o])})()

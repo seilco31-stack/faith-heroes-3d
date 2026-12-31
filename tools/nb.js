@@ -1,0 +1,1 @@
+(async()=>{const w=__dev.W(),S=__dev.SND,o={};const wait=ms=>new Promise(r=>setTimeout(r,ms));if(__dev.cine())__dev.CINE.stop();for(const n of ['나그네','장 보러 온 여인','심부름하는 아이']){const r=w.npcs.find(r=>r.name===n);if(!r){o[n]='없음';continue}for(const t of r.lines){__dev.dlg(r,[t]);await wait(500);o[n+'|'+t.slice(0,9)]=S.state().cur;__dev.dlg()}}return JSON.stringify(o)})()

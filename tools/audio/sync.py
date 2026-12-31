@@ -75,6 +75,9 @@ for n in FX:
     h=sha(b)
     if st['sfx'].get(n)!=h or not os.path.exists(path): open(path,'wb').write(b); changed.append(n)
     man['sfx'][n]=h[:6]; new['sfx'][n]=h
+OWN=load(HERE+'/own.json',{})                                # 3D 에만 있는 글은 따로 녹음해 audio/voice 에 넣어 두었다(own.py). 2D 에 같은 줄이 생기면 2D 것을 쓴다
+for k,v in OWN.items():
+    if k not in man['voice'] and os.path.exists(OUT+'/voice/'+k.replace(':','_')+'.mp3'): man['voice'][k]=v; new['voice'][k]='own:'+v[1]
 for d in ('voice','sfx'):
     keep={k.replace(':','_')+'.mp3' for k in man[d]}
     for f in os.listdir(OUT+'/'+d):

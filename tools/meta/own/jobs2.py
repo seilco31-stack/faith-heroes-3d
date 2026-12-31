@@ -1,0 +1,15 @@
+import json,re
+src=open('jobs.py').read(); exec(src.split("for h,L in A.items():")[0].replace("A['david']=","_=")); V=json.load(open('/tmp/vill.json'))
+n0=json.load(open('jobs.json')); WK={'물 긷는 여인':('f','commercial-11','길에서 만난 상냥한 여인.'),'장 보러 온 여인':('f','commercial-11','길에서 만난 상냥한 여인.'),'나그네':('','csagent-4','길 가던 이웃. 스스럼없다.'),'짐 진 일꾼':('','csagent-4','길 가던 이웃. 스스럼없다.'),'심부름하는 아이':('k','commercial-12','여덟 살쯤 된 남자아이의 맑고 높은 목소리. 심부름 가는 길.')}
+X={'하나냐':('commercial-10','다니엘의 벗. 젊고 다정하다.'),'미사엘':('storyteller-3','다니엘의 벗. 젊고 씩씩하다.'),'아사랴':('concierge-10','다니엘의 벗. 젊고 곧다.'),'바알의 선지자':('podcaster-10','바알을 섬기는 선지자. 거만하다.'),'바알의 제사장':('podcaster-10','바알을 섬기는 제사장. 거만하다.'),'아세라의 선지자':('training-11','아세라를 섬기는 선지자. 거만하다.'),'나팔을 든 제사장':('training-12','엄숙한 제사장.'),'이스라엘 병사':('concierge-6','씩씩한 병사.'),'방패를 멘 병사':('csagent-8','우직한 병사.'),'장막 앞 어머니':('assistant-7','다정한 어머니.'),'어린 목동':('commercial-12','열 살쯤 된 남자아이의 맑고 높은 목소리.'),'제사장 엘르아살':('assistant-12','대제사장. 점잖고 무게 있다.'),'르우벤 지파 용사':('techagent-11','듬직한 용사.'),'만나를 거두는 여인':('commercial-11','차분한 여인.'),'라합의 창을 보는 병사':('storyteller-3','젊은 병사.'),'바벨론 학자':('tutor-11','콧대 높은 학자.'),'왕궁 경비병':('csagent-8','무뚝뚝한 경비병.'),'바벨론 상인':('csagent-6','넉살 좋은 상인.'),'머뭇거리는 농부':('concierge-9','결정을 못 하고 머뭇거리는 농부.'),'물동이를 진 소녀':('concierge-4','열두 살쯤 된 여자아이의 맑은 목소리.'),'이스르엘의 상인':('csagent-6','넉살 좋은 상인.'),'늙은 목자':('concierge-3','느릿한 노인.'),'궁금한 소년':('commercial-12','열 살쯤 된 남자아이의 맑고 높은 목소리. 호기심이 많다.'),'바알을 섬기던 청년':('commercial-8','부끄러워하는 청년.'),'밭을 잃은 여인':('training-1','가뭄에 지친 여인.'),'과부의 아들':('commercial-12','일곱 살쯤 된 남자아이의 맑고 높은 목소리.'),'나무하는 노인':('concierge-3','느릿한 노인.'),'누나 미리암':('tutor-8','모세의 누나. 밝고 당차다.'),'훌':('assistant-12','믿음직한 어른.'),'양 떼를 모는 목자':('csagent-6','느긋한 목자.'),'아기를 안은 어머니':('assistant-7','지쳤지만 다정한 어머니.'),'늙은 백성':('csagent-12','오래 종살이한 노인.'),'젊은 여호수아':('techagent-5','굳세고 담대한 젊은이.'),'장막을 걷는 여인':('commercial-11','부지런한 여인.'),'두려워하는 청년':('commercial-8','겁먹은 청년.'),'아내 십보라':('storyteller-9','모세의 아내. 차분하고 속 깊다.'),'아들 게르솜':('commercial-12','일곱 살쯤 된 남자아이의 맑고 높은 목소리.'),'미디안 목자':('csagent-6','느긋한 목자.'),'형 르우벤':('techagent-3','맏형. 신중하다.'),'형 시므온':('techagent-11','거친 형. 퉁명스럽다.'),'형 레위':('csagent-8','퉁명스러운 형.'),'형 단':('csagent-11','비꼬는 형.'),'보디발의 종':('concierge-10','싹싹한 젊은 종.'),'물 긷는 여종':('storyteller-11','젊은 여종. 상냥하다.'),'애굽 곡식 상인':('tutor-11','셈 빠른 상인.'),'동생 베냐민':('commercial-12','일곱 살쯤 된 남자아이의 맑고 높은 목소리. 형을 좋아한다.'),'갈렙':('csagent-6','늙어서도 기운찬 용사. 호탕하다.'),'오바댜':('podcaster-8','여호와를 경외하는 궁내 대신. 조심스럽다.')}
+for h,o in V.items():
+    for w,t in o:
+        if w in WK: g,v,s=WK[w]; tag='\x01'+g if g else ''
+        else:
+            tag=''; f=X.get(w) or find(h,w)
+            if not f: print('없음',w,t); continue
+            v,s=f[0],base(f[1])
+        add(h,w,t,re.sub(r'\([^)]*\)','',t),v,s+' 이번 대사: '+cue(t),tag)
+have={(j['hero'],j['text']+j['tag']) for j in n0}; out=[j for j in out if (j['hero'],j['text']+j['tag']) not in have]
+for i,j in enumerate(out): j['k']='v%03d'%i
+json.dump(out,open('jobs2.json','w'),ensure_ascii=False,indent=0); print(len(out),sum(len(j['say']) for j in out))

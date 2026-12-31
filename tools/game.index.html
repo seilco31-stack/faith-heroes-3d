@@ -6333,9 +6333,11 @@ var SND=(function(){
   function pre(L){ if(voOn) L.forEach(function(t){ if(dur(t)) load('v/'+key(t)); }); }
   /* 줄과 줄 사이에 음악이 커졌다 작아졌다 하지 않게, 장면이나 대화가 다 끝나야 음악을 되돌린다 */
   function hush(sec,all){ if(cur){ clearTimeout(cur.w); fade(cur.e,sec||.12); cur=null; } rest(all); }
-  function rest(all){ if(all||!(CINE.on()||dlg)) duck(false); }
-  function say(t,begin,who){ hush(); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; if(AU.ctx.state!=='running') wake(); var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
-    (function go(){ if(cur!==me) return; if(!st[id]) load(id); if(buf[id]){ duck(true); me.e=start(id,/하나님|여호와의 음성/.test(who||'')?'god':'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>190){ cur=null; if(begin) begin(0); } else me.w=setTimeout(go,80); })(); return true; }
+  var talking=false; function rest(all){ if(all||!(CINE.on()||dlg||talking)) duck(false); }
+  /* 같은 글을 남자, 여자, 아이가 다 말하는 이웃은 녹음을 따로 둔다 */
+  function alt(t,who){ t=t.replace(/^내 좋은 벗 다윗! /,''); var g=/아이/.test(who||'')?'k':/할머니|아주머니|누이|여인/.test(who||'')?'f':''; return g&&man.voice[key(t+'\x01'+g)]?t+'\x01'+g:t; }
+  function say(t,begin,who){ hush(); var god=t[0]!=='('&&/하나님|여호와의 음성/.test(who||''); t=alt(t,who); if(!voOn||AU.muted||!AU.ctx||!dur(t)) return false; if(AU.ctx.state!=='running') wake(); var id='v/'+key(t), me=cur={id:id,n:0}; load(id);
+    (function go(){ if(cur!==me) return; if(!st[id]) load(id); if(buf[id]){ duck(true); me.e=start(id,god?'god':'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>190){ cur=null; if(begin) begin(0); } else me.w=setTimeout(go,80); })(); return true; }
 
   /* ---------- 효과음 ---------- */
   function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
@@ -6388,7 +6390,7 @@ var SND=(function(){
 
   /* ---------- 대화 ---------- */
   var _rd=renderDlg, _od=openDialog, _cd=closeDialog; renderDlg=function(){ _rd(); if(dlg) say(String(dlg.pages[dlg.i]),null,$('dlgName').textContent); };
-  openDialog=function(r,pages,ch){ pre(pages); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25,1); };
+  openDialog=function(r,pages,ch){ pre(pages.map(function(t){ return alt(String(t),r&&r.name); })); _od(r,pages,ch); }; closeDialog=function(){ var on=!!dlg; _cd(); if(on) hush(.25,1); };
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
   var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _s=SG&&Object.keys(SG.A).forEach(function(k){ if(SG.A[k].snd) LAND[k]=SG.A[k].snd; }), _amb=ambTick, _bl=bleat;
@@ -6408,9 +6410,17 @@ var SND=(function(){
   /* 화면을 가렸다 돌아오거나 전화가 오면 소리가 멈춘 채로 있다. 다음에 누를 때 다시 켠다 */
   function wake(){ var c=AU.ctx; if(c&&c.state!=='running'&&c.state!=='closed') try{ var p=c.resume(); if(p&&p.catch) p.catch(function(){}); }catch(_){} }
   ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){ window.addEventListener(n,wake,true); }); document.addEventListener('visibilitychange',function(){ if(!document.hidden) wake(); });
-  return {ducked:function(){ return ducked; },bus:out,amb:amb,shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
+  return {pre:pre,talk:function(on){ talking=on; if(!on) hush(.4,1); },ducked:function(){ return ducked; },bus:out,amb:amb,shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
 })();
-if(DEVMODE&&window.__dev) window.__dev.SND=SND;
+/* 여는 글: 줄마다 목소리가 끝날 때까지 글을 띄워 둔다. 소리가 꺼져 있으면 예전처럼 3.6초씩 */
+(function(){ var D=['유다 땅, 베들레헴.','나는 다윗.\n이새의 여덟 아들 가운데 막내다.','형들이 집안의 일을 맡는 동안\n나는 들에서 아버지의 양을 친다.','아무도 눈여겨보지 않는 목동.\n그러나 주님은 사람의 중심을 보신다.'];
+  playIntro=function(done){ var el=$('intro'), p=$('introText'), sk=$('introSkip'), i=0, tm=null, over=false, L=CH.intro||D; el.style.display='flex'; el.style.opacity=1; uiOpen=true; SND.talk(true); SND.pre(L);
+    function end(){ if(over) return; over=true; clearTimeout(tm); SND.talk(false); sk.classList.remove('on'); el.style.opacity=0; setTimeout(function(){ el.style.display='none'; },900); uiOpen=false; done(); }
+    function next(){ if(over) return; if(i>=L.length){ end(); return; } p.classList.remove('on');
+      tm=setTimeout(function(){ if(over) return; var t=L[i++], n=i, v=SND.dur(t); p.textContent=t; p.classList.add('on'); if(AU.ctx) pluck(293.66*ratio([0,2,4,7][i-1]||0),AU.ctx.currentTime,v?.1:.25);
+        if(!SND.say(t,function(b){ if(over||i!==n) return; clearTimeout(tm); tm=setTimeout(next,b?Math.max(2600,b*1000+650):3600); })) tm=setTimeout(next,3600); },550); }
+    sk.classList.remove('on'); setTimeout(function(){ if(!over) sk.classList.add('on'); },1000); sk.onclick=end; next(); }; })();
+if(DEVMODE&&window.__dev) window.__dev.SND=SND; __dev.dlg=function(r,p){ if(p) openDialog(r,p); else closeDialog(); }; __dev.talkData=function(){ return {intro:CH.intro||null,camp:CAMPS[CHAR_ID]||null}; };
 /* ===== 배경 음악: 장면과 땅에 맞춰 녹음된 음악을 튼다 =====
    music/*.mp3 = 2D 게임과 같은 24곡(FreePD, CC0). 장면마다 어느 곡인지는 env/mood.json (mood.py 가 만들고 mood_fix.json 이 바로잡는다).
    땅에서는 한 곡이 끝나면 잠시 쉬며 바람과 새소리를 들려준다. 음악을 못 받으면 예전 합성음이 난다. */

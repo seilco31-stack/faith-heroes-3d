@@ -39,3 +39,9 @@
 - VL.lift(vill.part.js)가 kneel·bow·sitg·eat·slump·lie 때 발밑의 양탄자·돗자리·침상 높이를 재서 올린다. 새 바닥 소품은 그냥 두면 되고, 물속에서는 kneel을 쓰지 말 것(머리까지 잠김).
 - 자세 확인: kn.sh 인물 [동작] (앞·옆·뒤 세 장). 모든 무릎 컷: fcp.sh + sheetk.py.
 - 사자: models/lion.js (mk/lion.py → mk/lionpack.py). CREDITS의 Animal Animator 표시를 지우지 말 것.
+
+## 3D 에만 있는 글의 녹음 (12-31)
+- 여는 글, 짧은 대화, 지나가는 사람 말은 2D 에 없어서 따로 녹음했다. 표는 tools/audio/own.json, 소리는 audio/voice/ 에 함께 있다. sync.py 는 own.json 의 줄을 지우지 않는다.
+- 새 글을 넣었으면: `sil.js`(주인공별 무음 줄), `vill.js`(지나가는 사람)로 소리 없는 줄을 찾고, tools/meta/own/ 의 도구로 녹음한 뒤 `audio/own.py <작업 폴더> game` → `aud.sh`.
+- 같은 글을 남자, 여자, 아이가 다 말하면 글 뒤에 \x01f(여자), \x01k(아이)를 붙인 열쇠로 따로 둔다(sound.part.js 의 alt).
+- 여는 글 시험: `CHAR=인물 node intro.js`.
