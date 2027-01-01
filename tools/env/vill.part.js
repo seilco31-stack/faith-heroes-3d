@@ -223,7 +223,9 @@ var VL=null;
   VL.dress=function(){ var r=player.real; if(!r||!src.hero||IS_DAVID) return; var c=equip.cloth; r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name; if(n==='mantle'&&CHAR_ID==='joseph') e.visible=e.userData.on=c==='coat'; if(n==='linen'&&!/linen|coat/.test(c)) e.material.color.copy(lin(ITEMS[c].color,1.2)); }); };
   /* 느린 기기에서는 화질을 스스로 한 단계씩 낮춘다 */
   var aT=0, aN=0, aS=0, aP=0, lvl=0;
-  function adapt(){ if(window.__nr!=null) return; var n=performance.now(), d=n-aP; aP=n; if(d>400||uiOpen){ aT=aN=0; return; } aT+=d; aN++; if(aN<90) return; var a=aT/aN; aT=aN=0; if(a>36) aS++; else aS=0; if(aS>=2&&lvl<4){ aS=0; lvl++; VL.lvl=lvl;
+  /* 화질: auto 스스로 / good 늘 좋게 / light 늘 가볍게 */
+  VL.quality=function(q){ VL.q=q; var d=q==='light'; lvl=VL.lvl=d?2:0; aS=0; renderer.setPixelRatio(d?1:Math.min(window.devicePixelRatio||1,2)); var z=d?1024:SHZ; if(sun.shadow.mapSize.x!==z){ sun.shadow.mapSize.set(z,z); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } } MAXN=d?6:LOW?8:16; FAR=d?20:LOW?26:48; renderer.setSize(window.innerWidth,window.innerHeight); }; var SHZ=sun.shadow.mapSize.x;
+  function adapt(){ if(window.__nr!=null||VL.q==='good'||VL.q==='light') return; var n=performance.now(), d=n-aP; aP=n; if(d>400||uiOpen){ aT=aN=0; return; } aT+=d; aN++; if(aN<90) return; var a=aT/aN; aT=aN=0; if(a>36) aS++; else aS=0; if(aS>=2&&lvl<4){ aS=0; lvl++; VL.lvl=lvl;
       if(lvl===1) renderer.setPixelRatio(Math.min(renderer.getPixelRatio(),1.25)); if(lvl===2){ sun.shadow.mapSize.set(1024,1024); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } renderer.setPixelRatio(1); MAXN=6; FAR=20; } if(lvl===3){ renderer.setPixelRatio(.8); MAXN=4; if(RW) RW.near=.6; } if(lvl===4){ renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true; setInterval(function(){ renderer.shadowMap.needsUpdate=true; },400); }
       renderer.setSize(window.innerWidth,window.innerHeight); } }
   merchants.forEach(function(m){ m.act='work'; });

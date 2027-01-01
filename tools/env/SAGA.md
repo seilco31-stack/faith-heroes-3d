@@ -84,3 +84,8 @@
 - 손짓은 `MOUTH.gest` 의 표 G(8가지), 평소 몸짓은 `vill.part.js` 의 md 1~8. 각도는 눈대중으로 쓰지 말고 `ik1.js` 로 손이 갈 자리를 주어 찾는다.
 - 이웃: `visit`(다가가 번갈아 이야기), `pace`(제자리 근처 몇 걸음). 짐승: `beast.part.js` 의 `habit`(둘러보기, 털기, 발 구르기, 귀와 꼬리)와 `think`(조금씩 옮겨 뜯기, 눕기).
 - 확인: `face1.js 출력.jpg 이름…`(주인공 얼굴), `snd1.js 인물`(진짜 목소리와 입 값). `playd2.js` 의 늑대 부탁은 가끔 시험 로봇이 못 이겨 active 로 끝난다. 다시 돌려 볼 것.
+
+## 열 재앙·설정·인물 카드 (2027-01-01 밤)
+- 열 재앙은 `story1.part.js` S.plagues 에 11컷. 위쪽 표시는 `tag(n,글)`. 셋째~여섯째 글은 2D 글자와 똑같아서 2D 녹음을 쓴다(다섯째·여섯째는 2D 한 줄을 반으로 나눔, lines.json 의 part).
+- 설정은 `set.part.js`(SET, 저장 키 bible3d-set). 소리 갈래별 크기는 index.html 의 `voln('vo'|'mus'|'fx'|'amb')` 를 거친다. 새 소리를 AU.master 에 바로 잇지 말 것. 화질은 `VL.quality`, 전체 화면은 `full.part.js` 의 FULL.
+- 인물 카드: meta.part.js heroFace/heroCard, 장 끝 카드는 putCard. 시험: `meta/settest.js`(진짜 터치), 결과 창은 `__dev.res('moses',0)`.

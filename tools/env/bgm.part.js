@@ -9,7 +9,7 @@ var BGM=(function(){
   var DAY={town:['pastoral','joy','hymn2'],green:['pastoral','hymn','eden'],hill:['journey','hymn2','pastoral'],dry:['desert','journey','prayer2'],shore:['sea','hymn','journey'],city:['palace','journey','hymn2'],wild:['desert','tense2'],room:['prayer2','hymn2']}, NIGHT=['night','prayer2','hymn2'];
   var KIND={village:'town',home:'room',house:'room',hall:'city',valley:'dry',midian:'dry',redsea:'shore',hebron:'hill',estate:'city',court:'city',prison:'room',shittim:'dry',jericho:'dry',cherith:'green',carmel:'hill',babylon:'city',dhouse:'room',den:'wild',eden:'green'};
   function kind(){ var S=SG&&SG.A[where], A=AREAS[where]; if(where==='village'&&P.z>27) return 'green'; return KIND[where]||(A&&A.room?'room':S&&S.k)||'town'; }
-  function out(){ var c=AU.ctx; if(!bus&&c){ bus=c.createGain(); bus.gain.value=LOUD; bus.connect(AU.master); } return bus; }
+  function out(){ var c=AU.ctx; if(!bus&&c){ bus=c.createGain(); bus.gain.value=LOUD; bus.connect(voln('mus')); } return bus; }
   function duck(d){ talk=!!d; level(); }
   function level(){ if(!bus) return; var v=lyreT>0?0:talk?LOW:CINE.on()?LOUD:LOUD*.8; if(bus._v===v) return; bus._v=v; bus.gain.setTargetAtTime(v,AU.ctx.currentTime,talk?.25:.8); }
   /* 기억 공간을 아끼려고 32kHz 로 풀고, 한 번에 한두 곡만 들고 있는다 */
@@ -62,7 +62,7 @@ if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ re
     if(!CINE.on()) want=bedName(); if(bed){ var v=SND.ducked()?.2:CINE.on()?.3:.5; if(bed.v!==v){ bed.v=v; bed.g.gain.setTargetAtTime(v,t,1); } }
     if(!want||load===want||bed&&bed.n===want||wait>Date.now()) return; var n=load=want;
     fetch('amb/'+n+'.mp3?v=1').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(BGM.decode).then(function(b){ if(load!==n) return; load=''; if(want!==n) return; var c=AU.ctx, t=c.currentTime, s=c.createBufferSource(), g=c.createGain(); if(bed){ var o=bed; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0,t,1); o.s.stop(t+6); }
-      s.buffer=b; s.loop=true; s.loopStart=1; s.loopEnd=Math.min(41,b.duration); s.connect(g); g.connect(AU.master); g.gain.value=0; s.start(t); bed={n:n,s:s,g:g,v:-1}; },function(){ if(load===n) load=''; wait=Date.now()+20000; }); }
+      s.buffer=b; s.loop=true; s.loopStart=1; s.loopEnd=Math.min(41,b.duration); s.connect(g); g.connect(voln('amb')); g.gain.value=0; s.start(t); bed={n:n,s:s,g:g,v:-1}; },function(){ if(load===n) load=''; wait=Date.now()+20000; }); }
   setInterval(bedTick,500); BGM.bed=function(){ return bed&&bed.n; };
   var t=5, last='';
   var _amb=ambTick; ambTick=function(dt){ _amb(dt); if(!AU.ctx||AU.muted||CINE.on()||dlg||!started) return; if((t-=dt)>0) return; t=4+Math.random()*8;
