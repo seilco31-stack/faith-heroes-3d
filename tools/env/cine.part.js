@@ -45,7 +45,7 @@ var CINE=(function(){
     if(a.r){ a.r.x=a.x; a.r.z=a.z; a.r.face=a.r.home=a.face; }
     f.g.position.set(a.x,groundY(a.x,a.z)+a.y,a.z); f.g.rotation.y=a.face;
   }
-  function play(name,s,done){
+  function play(name,s,done){ if(VL&&VL.role) VL.role(null);
     var c=new Ctx(s?sArea(s):where); c.s=s; c.name=name; c.done=done; c.t=0; c.i=-1; c.all=0; c.bag={}; var d=SC[name](c); c.shots=d.shots; c.end=d.end; cur=c; pitF=false; fov0=fov0||camera.fov;
     uiOpen=true; document.body.classList.add('cine'); setTimeout(function(){ if(cur===c) box.classList.add('in'); },30); P.speed=0; next(c);
   }

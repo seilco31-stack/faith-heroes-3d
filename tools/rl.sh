@@ -1,0 +1,3 @@
+#!/bin/bash
+# rl.sh 인물 장 단계 [앞으로 걷기] : as: 로 다른 사람이 되는 단계의 화면과 이름표 (/tmp/rl_인물_장_단계0.png)
+cd ~/g3d; CHAR=$1 NOVO=1 timeout 100 node g3.js /tmp/rl_$1_$2_$3 "" 800 450 "sim:5" "(()=>{const D=__dev;if(D.cine())D.CINE.stop();D.flags($2,$3);D.setp($2,$3);const c=D.camp();D.warp(c.area);sim(20);if(D.cine())D.CINE.stop();const a=D.areas()[c.area];if(c.at)D.tp(c.at[0]+1,c.at[1]+5);sim(60)})()" "(()=>JSON.stringify([__dev.camp().o,window.ROLE&&ROLE.o.name,document.querySelector('#pName').textContent,document.querySelector('#pSub').textContent,document.querySelector('#faceImg').style.backgroundImage]))()" shot | grep -v '^"*null\|^ms'

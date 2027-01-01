@@ -82,7 +82,7 @@ var VL=null;
   function heroSrc(id,cb){ if(id===CHAR_ID&&src.hero) return cb(src.hero); if(id==='david'&&window.__davidSrc) return cb(window.__davidSrc); if(HS[id]) return cb(HS[id]); if(HWAIT[id]) return HWAIT[id].push(cb); HWAIT[id]=[cb];
     var sc=document.createElement('script'), dv=id==='david', V=dv?'DAVID_GLB':'HERO_GLB'; sc.src='models/'+(dv?'david':'h_'+id)+'.js'; function out(S){ var L=HWAIT[id]; delete HWAIT[id]; if(S){ HS[id]=S; HORD.push(id); if(HORD.length>(LOW?3:6)){ var old=HORD.shift(); HS[old].traverse(function(o){ if(o.isMesh){ o.geometry.dispose(); ['map','normalMap'].forEach(function(k){ if(o.material[k]) o.material[k].dispose(); }); } }); delete HS[old]; } } L.forEach(function(f){ f(S); }); }
     sc.onload=function(){ var b=atob(window[V]||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window[V]=null; if(!u.length) return out(null); new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ prep(gl.scene); if(dv){ var P0=THREE.SkeletonUtils.clone(gl.scene); fixDavid(gl.scene,makeWalker(gl.scene)); out(P0); } else { puff(gl.scene); slim(gl.scene); drape(gl.scene); out(gl.scene); } },function(){ out(null); }); }; sc.onerror=function(){ out(null); }; document.head.appendChild(sc); }
-  VL.src=heroSrc; if(DEVMODE&&window.__dev) window.__dev.VL=VL;
+  VL.src=heroSrc; if(DEVMODE&&window.__dev){ window.__dev.VL=VL; window.__dev.sgLook=sgLook; }
   VL.hero=function(id,sk,cb){ heroSrc(id,function(S){ if(!S) return cb(null); var m=THREE.SkeletonUtils.clone(S), g=new THREE.Group(); paint(m,id,wearOf(id,sk)); g.add(m); var W=makeWalker(m); bodyOf(m,W,id); FACE.apply(m,id,W); if(sk&&sk.x) headGear(m,W,sk.x); cb({id:id,g:g,m:m,W:W}); }); };
   VL.folk=function(o){ var f={o:o,g:new THREE.Group(),base:[]}; if(o.scale) f.g.scale.setScalar(o.scale); return build(f)?{g:f.g,m:f.real.m,W:f.real.W}:null; };
   /* 게임 속 주인공에게 고른 옷을 입힌다 */
@@ -90,7 +90,7 @@ var VL=null;
     else if(player.real){ player.g.remove(player.real.m); player.real=null; } };
   function lowOf(e){ var g=e.geometry; if(!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.min.y; }
   function build(f){
-    var o=f.o, k=VL.kindOf(o,f), HI=CHAR_ID, HR=f===player&&src.hero?wearOf(CHAR_ID,VL.skin(CHAR_ID)):null, S=HR?src.hero:src[k];
+    var RO=f===player&&window.ROLE?ROLE.o:null, o=RO||f.o, k=VL.kindOf(o,f), HI=CHAR_ID, HR=f===player&&src.hero&&!RO?wearOf(CHAR_ID,VL.skin(CHAR_ID)):null, S=HR?src.hero:src[k];
     /* 다른 편의 주인공이 나오면 그 편과 똑같은 얼굴과 옷으로 (예: 세례 요한 편의 예수님) */
     if(o.hero&&f!==player&&!VL.noHero){ if(HS[o.hero]){ HI=o.hero; HR=wearOf(HI); S=HS[HI]; } else if(!f.hw){ f.hw=1; heroSrc(o.hero,function(s){ if(s&&f.real){ f.g.remove(f.real.m); f.real=null; } }); } }
     if(!S) return false;
@@ -108,6 +108,10 @@ var VL=null;
     if(RW&&f!==player&&!f.staffM&&!f.arms&&o.carry===undefined&&!o.id&&k!=='boy'&&(fem?h%5<2:h%7===0)) o.carry=fem&&h%5===0?'jar':'basket';
     f.real={W:W,m:m,k:k,h:h,hy:0,sp:0,ph:h%6,t:h%17,x:f.g.position.x,z:f.g.position.z}; return true;
   }
+  /* 이야기 단계에 as:'이름표' 가 있으면 그 단계 동안만 그 사람이 되어 걷는다 (예: 이삭 편의 아브라함의 종). 장면이 시작되면 본래 주인공으로 돌아온다 */
+  VL.role=function(k){ var now=window.ROLE?ROLE.k:null; if(k===now||IS_DAVID) return; window.ROLE=k&&SG&&SG.P[k]?{k:k,o:sgLook(SG.P[k])}:null; var R=window.ROLE, im='img/'+(R?'r_'+CHAR_ID+'_'+k:'h_'+CHAR_ID)+'.webp';
+    if(player.real){ player.g.remove(player.real.m); player.real=null; } player.g.scale.setScalar(R&&R.o.scale||1); build(player);
+    var nm=R&&(R.o.name===CH.n?'어린 '+CH.n:R.o.name); $('pName').textContent=R?nm:CH.n; $('pSub').textContent=R?CH.n+' 이야기 속 인물':CH.sub; $('faceImg').style.backgroundImage='url('+im+')'; if(R&&!CINE.on()) showHint('지금 움직이는 사람: '+nm,6); };
   VL.pose=function(W,a,t,talk){ var y=0, S=Math.sin;
     if(a==='sit'){ y=-.44; W.rot('LeftUpLeg',-1.5,0,-.10); W.rot('RightUpLeg',-1.42,0,.10); W.rot('LeftLeg',1.42); W.rot('RightLeg',1.36); W.rot('Spine',.10+S(t*.7)*.02); W.rot('LeftArm',-.35,0,-.72); W.rot('RightArm',-.35,0,.72); W.rot('LeftForeArm',-.35); W.rot('RightForeArm',talk?-.7+S(t*3)*.25:-.35); }
     else if(a==='talk'){ var k0=W.spk||{}; MOUTH.gest(W,t,k0.lv||0,!!k0.on,k0.txt); }
@@ -220,7 +224,7 @@ var VL=null;
       if(CHAR_ID==='adam'&&/^(linen|sash|mantle)$/.test(n)) m.color.copy(k?lin(n==='sash'?0x4a3018:0x8a5c34,n==='sash'?1:1.15):b[0]);
       if(CHAR_ID==='samson'&&n==='locks') e.visible=e.userData.on=!k; }); };
   if(CHAR_ID==='daniel'||CHAR_ID==='adam'||CHAR_ID==='samson') setInterval(function(){ try{ VL.life(); }catch(e){} },120);
-  VL.dress=function(){ var r=player.real; if(!r||!src.hero||IS_DAVID) return; var c=equip.cloth; r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name; if(n==='mantle'&&CHAR_ID==='joseph') e.visible=e.userData.on=c==='coat'; if(n==='linen'&&!/linen|coat/.test(c)) e.material.color.copy(lin(ITEMS[c].color,1.2)); }); };
+  VL.dress=function(){ var r=player.real; if(!r||!src.hero||IS_DAVID||window.ROLE) return; var c=equip.cloth; r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name; if(n==='mantle'&&CHAR_ID==='joseph') e.visible=e.userData.on=c==='coat'; if(n==='linen'&&!/linen|coat/.test(c)) e.material.color.copy(lin(ITEMS[c].color,1.2)); }); };
   /* 느린 기기에서는 화질을 스스로 한 단계씩 낮춘다 */
   var aT=0, aN=0, aS=0, aP=0, lvl=0;
   /* 화질: auto 스스로 / good 늘 좋게 / light 늘 가볍게 */

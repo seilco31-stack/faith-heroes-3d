@@ -29,8 +29,8 @@
    {t:'talk',npc:'nao2',o:'어머니의 말씀 듣기',p:['@3:1','@3:2','@3:3'],y:'@3:4',th:'@3:5'},
    {t:'act',at:[11,0],r:4.5,l:'타작마당으로 내려가기',o:'밤, 타작마당으로 조용히 가기',cut:'floor'},
    {t:'talk',npc:'nao2',o:'새벽에 어머니께 돌아가기',p:['@3:15'],y:'@3:16',th:'@3:19',set:'gate'},
-   {t:'reach',at:[2,-9],r:4,o:'성문 가까이에서 지켜보기',cut:'court',set:'wed'},
-   {t:'talk',npc:'boaz3',o:'보아스와 이야기하기',p:['이제 우리는 한 가족이오.'],y:'어머니의 하나님이 나의 하나님이십니다',cut:'obed'}]}
+   {t:'reach',as:'boaz',at:[2,-9],r:4,o:'보아스가 되어 성문으로 올라가기',cut:'court',set:'wed'},
+   {t:'talk',npc:'boaz3',o:'다시 룻이 되어, 보아스와 이야기하기',p:['이제 우리는 한 가족이오.'],y:'어머니의 하나님이 나의 하나님이십니다',cut:'obed'}]}
  ],
  S:{
   i_ruth0:`# at=-14,8 clear=12 title
@@ -96,7 +96,7 @@
 @3:12 boaz=raise c:boaz
 @3:14 h5.4 boaz=give me=0 me=give +sack=sk,-.1,1.4,1,0,.0 cam:2.6,1.7,4.4,0,1,1.3 ~grain:.4:.8:4 ~rooster:4:.4`,
   court:`# at=0,-13 clear=13
-& boaz -.9 .4 30 sit; kin 1.4 .6 -30 sit; eld -2.6 1.4 70 sit; man*8 0 3.6 2.6 180; old2 3.2 1.6 -80 sit; old3 -3.4 2.6 100 sit; me 7 8 210
+& boaz -.9 .4 30 sit; kin 1.4 .6 -30 sit; eld -2.6 1.4 70 sit; man*8 0 3.6 2.6 180; old2 3.2 1.6 -80 sit; old3 -3.4 2.6 100 sit
 : flatstone -.9 .3 .5; flatstone 1.4 .5 .5; flatstone -2.6 1.3 .5; flatstone 3.2 1.5 .5; flatstone -3.4 2.5 .5
 @3:20 cam:-6,3,8,0,1,1,-5,2.6,7,0,1,1 ~murmur:0:.6:9
 @3:21 c:boaz

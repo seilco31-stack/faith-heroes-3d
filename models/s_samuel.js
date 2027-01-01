@@ -3,7 +3,7 @@ window.SAGA={
  P:{boy:['사무엘','k f2ead8','제가 여기 있습니다.'],eli:['엘리','o e8e0cc c9b06a b p0 m3a5a8a','내 아들 사무엘아.'],dan:['단에서 온 사람','m 6a7a5a 8a5a34 b','먼 북쪽에서 왔습니다.'],elder:['장로','o 8a6a4a 5a3a2a b m4a4a5a s','드릴 말씀이 있습니다.'],isr:['이스라엘 사람','m b08a4a 5c3a2a b','선지자의 말씀을 듣겠습니다.'],iswo:['이스라엘 여인','w 9a5a5a e8dcc0','이제 여호와만 섬기겠어요.'],saul:['사울','m 6a2f34 - b c m4a2440 z1.08 Hsaul','선지자여, 오셨습니까.'],msg:['어떤 사람','m 8a8a5a d8c8a8','길갈로 가는 길입니다.'],belo:['베들레헴 장로','o 7a7a5a e6dcc6 b s','평강을 빕니다.'],jesse:['이새','o a8844a 5c3a2a b m5a4a34','제 아들들입니다.'],elia:['엘리압','m 7a4a3a - b z1.08','……'],dav:['다윗','k c48a4a - h7a3a18 z1.12','양을 지키다 왔습니다.']},
  guard:{tunic:0x5a4a6a,cover:0x8a3a2a,sash:0xc9a03a},
  A:{
-  shil:{n:'실로 · 여호와의 집',k:'hill',r:42,sp:[0,22],set:'tabernacle 0 -12 1; altarfire 0 0 1.1; bronzesea -5 -2 .8; throne 5 -5.4 .7 -40; tentbig -20 8 1; tentbig 22 6 1; tentbig 24 -10 .9; fire -14 12; torch -4 -6 1; torch 4 -7 1; flatstone 12 14 1.1; rock -16 -14 1.6',pc:'olive oak rocks olive oak',shop:[14,20],bed:[-20,8.6],pop:'goat 4 -14 18 5; bird 6 4 8 5; camel 2 20 16 4',crowd:[[-8,8],[8,8],[-10,2],[10,2]],
+  shil:{n:'실로 · 여호와의 집',k:'hill',r:42,sp:[0,22],set:'tabernacle 0 -12 1; altarfire 0 0 1.1; laver -4 -3.4 1.1; throne 5 -5.4 .7 -40; tentbig -20 8 1; tentbig 22 6 1; tentbig 24 -10 .9; fire -14 12; torch -4 -6 1; torch 4 -7 1; flatstone 12 14 1.1; rock -16 -14 1.6',pc:'olive oak rocks olive oak',shop:[14,20],bed:[-20,8.6],pop:'goat 4 -14 18 5; bird 6 4 8 5; camel 2 20 16 4',crowd:[[-8,8],[8,8],[-10,2],[10,2]],
    npc:[['eli',4,-4.2,null,{c:'!news'}],['dan',7,10],['isr',-7,12],['elder',10,16,null,{c:'@news',id:'elder0'}]]},
   miz:{n:'미스바',k:'hill',r:44,sp:[0,22],set:'altar 0 -8 1.1; tentbig -18 -4 1; tentbig 18 -6 1; tentbig 22 8 .9; well 8 4 1; fire -8 8; baal -16 10 .8 40 ?!clean; asherah -19 7 .8 0 ?!clean; rubble -16 10 .8 0 ?@clean; pillarstone 14 -14 1.6 0 ?@stone; rock -22 -14 1.8; rock 20 -18 1.6',pc:'olive oak rocks olive wheat',shop:[-14,20],bed:[18,-5.2],pop:'goat 4 14 16 5; bird 5 0 4 6; sheep 4 -10 -14 4',crowd:[[-6,4],[-4,8],[5,8],[9,8],[-9,2],[4,-2],[10,-2]],
    npc:[['isr',4,10,null,{id:'isr2'}],['iswo',-12,8]]},
@@ -16,9 +16,9 @@ window.SAGA={
  },
  C:[
   {n:'말씀하옵소서',a:'shil',rw:8,ret:['miz',0,18,3.14],end:'그 말씀은 이제 사무엘을 통해 이스라엘에 들려지고 있었다.',s:[
-   {t:'act',at:[-2,-3],r:4,l:'어린 시절의 밤을 떠올리기',o:'어릴 때 누워 자던 여호와의 집 앞으로 가기',cut:'call1'},
-   {t:'act',at:[-2,-3],r:4,l:'"말씀하옵소서" 하고 대답하기',o:'세 번째 부르심에 대답하기',cut:'call2'},
-   {t:'collect',kind:'jar',pts:[[-8,4],[7,-2],[-5,9]],l:'여호와의 집 돌보기',noun:'기름 항아리',o:'등불을 밝힐 기름 항아리 나르기'},
+   {t:'act',as:'boy',at:[-2,-3],r:4,l:'자리에 눕기',o:'어린 사무엘이 되어 여호와의 집 안에 눕기',cut:'call1'},
+   {t:'act',as:'boy',at:[-2,-3],r:4,l:'"말씀하옵소서" 하고 대답하기',o:'세 번째 부르심에 대답하기',cut:'call2'},
+   {t:'collect',kind:'jar',pts:[[-8,4],[7,-2],[-5,9]],l:'여호와의 집 돌보기',noun:'기름 항아리',o:'자라난 사무엘이 되어, 등불을 밝힐 기름 항아리 나르기'},
    {t:'talk',npc:'dan',o:'단에서 온 사람과 이야기하기',p:["북쪽 단에서부터 남쪽 브엘세바까지, 온 이스라엘이 당신이 여호와의 선지자로 세워진 줄 압니다."],q:[["저는 들은 대로 전할 뿐입니다. 말씀하시는 분은 여호와이십니다.",1,2],['그렇소, 내가 대단한 사람이오',0]],wrong:'(내 말이 아니라 여호와의 말씀이다.)',cut:'ark',set:'news'},
    {t:'act',at:[4,-3],r:4,l:'엘리의 자리 곁에 서기',o:'엘리가 소식을 기다리던 의자 곁으로 가기',cut:'fall'}]},
   {n:'에벤에셀',a:'miz',rw:12,ret:['rama',0,10,3.14],end:'해마다 벧엘과 길갈과 미스바를 돌아다니며 재판하고, 라마에서 여호와를 위하여 제단을 쌓았다.',s:[

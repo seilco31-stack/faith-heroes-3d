@@ -4,7 +4,7 @@ window.SAGA={
  A:{
   rama:{n:'라마의 집',k:'hill',r:38,sp:[0,16],set:'house -10 -6 7 6 3.4 0 1; house 12 -10 6 5 3 3; house 18 6 5 5 3 3; well 6 4 1; jar 7.6 3; fire -4 0; bigtree 0 -14 1; sheep -18 12 6; grapes 16 -4',pc:'olive wheat oak olive wheat',shop:[14,16],bed:[-15,2],pop:'goat 4 -14 16 5; hen 4 4 -2 3',crowd:[[9,10],[14,0]],
    npc:[['elk',-5,2],['neigh',5,6,null,{c:'#2-3'}],['c1',-2,-3,null,{c:'@kids'}],['c2',1,-4,null,{c:'@kids'}],['c3',-1,-5,null,{c:'@kids'}]]},
-  shil:{n:'실로 · 여호와의 집',k:'hill',r:42,sp:[0,22],set:'tabernacle 0 -12 1; altarfire 0 0 1.1; bronzesea -5 -2 .8; throne 5 -5.4 .7 -40; tentbig -20 8 1; tentbig 22 6 1; tentbig 24 -10 .9; fire -14 12; torch -4 -6 1; torch 4 -7 1; rock -16 -14 1.6',pc:'olive oak rocks olive oak',shop:[14,18],bed:[-20,8.6],pop:'goat 4 -14 18 5; bird 6 4 8 5; camel 2 20 16 4',crowd:[[-8,8],[8,8],[-10,2],[10,2]],
+  shil:{n:'실로 · 여호와의 집',k:'hill',r:42,sp:[0,22],set:'tabernacle 0 -12 1; altarfire 0 0 1.1; laver -4 -3.4 1.1; throne 5 -5.4 .7 -40; tentbig -20 8 1; tentbig 22 6 1; tentbig 24 -10 .9; fire -14 12; torch -4 -6 1; torch 4 -7 1; rock -16 -14 1.6',pc:'olive oak rocks olive oak',shop:[14,18],bed:[-20,8.6],pop:'goat 4 -14 18 5; bird 6 4 8 5; camel 2 20 16 4',crowd:[[-8,8],[8,8],[-10,2],[10,2]],
    npc:[['eli',4,-4.2],['elk',-3,10,null,{id:'elk2'}],['sam',-2,-5,null,{c:'#3'}],['lev',6,2],['manG',9,12,null,{c:'@blessed'}]]}
  },
  C:[
@@ -27,8 +27,8 @@ window.SAGA={
    {t:'talk',npc:'elk',o:'엘가나와 함께 실로로 떠나기',p:["한나여, 올해도 매년제를 드리러 올라갑시다."],y:"사무엘이 이 옷을 입으면 얼마나 좋아할까.",go:['shil',0,16,3.14],fade:1},
    {t:'talk',a:'shil',npc:'sam',o:'사무엘 만나기',p:["어머니, 오셨어요!"],y:"사무엘아, 네 겉옷을 가져왔단다. 한 해 동안 얼마나 컸니?",cut:'wear'},
    {t:'talk',a:'shil',npc:'eli',o:'엘리의 축복 받기',p:["여호와께서 이 여인으로 말미암아 당신에게 다른 자녀를 주시기를 원하오. 그가 여호와께 드린 아이를 대신하게 하소서."],y:'아멘',cut:'sons',set:'blessed'},
-   {t:'talk',a:'shil',npc:'manG',o:'하나님의 사람이 온 까닭 듣기',p:['엘리 제사장에게 여호와의 말씀을 전하러 왔습니다.'],y:'(두려운 마음으로 듣는다)',cut:'word'},
-   {t:'act',a:'shil',at:[-2,-3],r:4,l:'밤의 여호와의 집',o:'사무엘이 있는 여호와의 집 앞으로 가기',cut:'call'}]}
+   {t:'talk',a:'shil',as:'eli',npc:'manG',o:'제사장 엘리가 되어 하나님의 사람을 맞이하기',p:['엘리 제사장이여, 여호와의 말씀을 전하러 왔습니다.'],y:'(두려운 마음으로 듣는다)',cut:'word'},
+   {t:'act',as:'sam',a:'shil',at:[-2,-3],r:4,l:'자리에 눕기',o:'어린 사무엘이 되어 여호와의 집 안에 눕기',cut:'call'}]}
  ],
  S:{
   i_hannah0:`# at=-4,2 clear=12 title

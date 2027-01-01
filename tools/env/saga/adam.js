@@ -117,13 +117,13 @@
 @3:10 cam:2.9,1.2,3.4,1.8,1.35,1.6,2.6,1.3,2.8,1.8,1.4,1.7
 @3:12 h19 abel>9,2 cain>7.6,2.4 cam:-4,2.0,7.5,6,.9,1,-3.6,2,7.5,8,.9,1 fx:dark,.3 fo ~wind:0:.6:8 ~thunderfar:4:.7`,
   cain:`# at=13,-14 clear=16
-& cain 0 0 20 slump; me -5 5 140 look
+& cain 0 0 20 slump
 @3:13 h18 cam:1.6,2.6,3.2,0,1,0 fx:glow,0,4,-2,10,.5 ~holy:0:.4:5
 @3:14 quiet cain=0
 @3:15 cam:-1.4,.8,2.4,0,1.3,0 ~heart:0:.6:6
 @3:17 cain=kneel quiet
 @3:18 cam:1.8,2.6,3,0,.8,0 ~holy:0:.3:5
-@3:19 cain=0 cain>7,-12 me=slump/.3 cam:-6.2,2,7,3,1,-5 ~steps:0:.5:6 ~wind:0:.5:8`,
+@3:19 cain=0 cain>7,-12 cam:-6.2,2,7,3,1,-5 ~steps:0:.5:6 ~wind:0:.5:8`,
   seth:`# at=-2,6 clear=9
 & me -.6 0 20; eve2 .7 0 -10 hug; seth 0 1.5 180 look
 : basketbaby .5 .5 .01

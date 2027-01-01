@@ -1,6 +1,6 @@
 window.SAGA={ 
  cl:{linen:[0xa58a62,1,0x4a3a22],mantle:[0x5f6b48,2,0x2c3420,0xc9a35a],sash:0x4a3320},
- P:{wife:['노아의 아내','g 7a5a6a d8c8a8','당신 곁에서 돕겠어요.'],shem:['셈','m 6f7f55 - b a5a3a22','아버지, 무엇이든 시키세요.'],ham:['함','m 8a5a3a - b','나무가 정말 큽니다.'],japheth:['야벳','m 7a8fa6 -','역청 냄새가 코를 찌르네요!'],worker:['일꾼','m b89a5a -','벽돌을 더 가져와라!']},
+ P:{mason:['시날 사람','m 9a7a4a d8c8a8 b a5a3a24',''],wife:['노아의 아내','g 7a5a6a d8c8a8','당신 곁에서 돕겠어요.'],shem:['셈','m 6f7f55 - b a5a3a22','아버지, 무엇이든 시키세요.'],ham:['함','m 8a5a3a - b','나무가 정말 큽니다.'],japheth:['야벳','m 7a8fa6 -','역청 냄새가 코를 찌르네요!'],worker:['일꾼','m b89a5a -','벽돌을 더 가져와라!']},
  A:{
   yard:{n:'방주를 짓는 언덕',k:'hill',r:42,sp:[0,20],set:'arkframe -4 -16 1 90 ?#1,@wood; ark -4 -16 1 -90 ?#2-; tentbig 16 6 1; logs 12 -6 1 20 ?#1,@plan; planks 9 -4 1 ?#1,@plan; pitch 6 -5 1 ?#1,@wood; scaffold 8 -16 1 ?#1,@wood; house -24 12 5 5 3 0; house -29 4 5 6 3 1; fire 10 8',pc:'oak rocks oak wheat oak rocks',shop:[-16,16],bed:[16,6],pop:'goat 3 -16 6 4; hen 4 12 12 3; camel 1 24 -4 3',
    npc:[['wife',12,4],['shem',5,-5,null,{c:'#1-2'}],['ham',9,-8,null,{c:'#1,@plan',act:'work'}],['japheth',1,-8,null,{c:'#1,@plan',act:'work'}]]},
@@ -28,7 +28,7 @@ window.SAGA={
    {t:'act',at:[4,-2],r:3.4,l:'번제 드리기',o:'제단에서 여호와께 번제 드리기',cut:'altar'},
    {t:'talk',npc:'shem2',o:'셈과 이야기하기',p:["처음 사람에게 주셨던 복을 우리에게도 주시네요."],y:"그렇다. 이제 우리가 이 땅에 가득히 퍼져 살아야 한다.",cut:'rainbow'},
    {t:'act',at:[0,8],r:4,l:'포도나무 심기',o:'남쪽 밭에 포도나무 심기',cut:'vine',go:['shinar',0,18,3.14]},
-   {t:'talk',a:'shinar',npc:'worker',o:'훗날 시날 평지의 일꾼 이야기 듣기',p:["자, 벽돌을 만들어 굽자! 성과 꼭대기가 하늘에 닿는 탑을 쌓아 우리 이름을 내고 흩어짐을 면하자."],q:[['하나님은 땅에 충만하라고 하셨습니다',1,1],['탑이 높을수록 좋지요',0]],wrong:"사람의 이름을 높이려는 탑은 하나님의 뜻이 아니었다. 하나님은 온 땅에 충만하라고 말씀하셨다.",cut:'babel'}]}
+   {t:'talk',as:'mason',a:'shinar',npc:'worker',o:'먼 훗날 시날 사람이 되어 탑 쌓는 일꾼과 이야기하기',p:["자, 벽돌을 만들어 굽자! 성과 꼭대기가 하늘에 닿는 탑을 쌓아 우리 이름을 내고 흩어짐을 면하자."],q:[['하나님은 땅에 충만하라고 하셨습니다',1,1],['탑이 높을수록 좋지요',0]],wrong:"사람의 이름을 높이려는 탑은 하나님의 뜻이 아니었다. 하나님은 온 땅에 충만하라고 말씀하셨다.",cut:'babel',go:['ararat',0,10,3.14]}]}
  ],
  S:{
   i_noah0:`# at=-20,14 clear=8 title

@@ -2,7 +2,7 @@
 import sys,glob,os
 from PIL import Image,ImageFilter,ImageChops,ImageEnhance
 R=os.path.dirname(os.path.abspath(__file__))+'/..'; OUT=R+'/game/img/'; os.makedirs(OUT,exist_ok=True)
-SZ={'h':(320,320,80),'s':(248,278,78),'v':(640,360,76),'g':(480,270,76),'a':(180,180,78),'b':(480,270,76)}; V={}
+SZ={'r':(320,320,80),'h':(320,320,80),'s':(248,278,78),'v':(640,360,76),'g':(480,270,76),'a':(180,180,78),'b':(480,270,76)}; V={}
 def vig(w,h):
     if (w,h) not in V:
         m=Image.radial_gradient('L').resize((w,h),Image.BICUBIC); V[w,h]=Image.merge('RGB',[m.point(lambda p:255-int(max(0,p-105)*.62))]*3)

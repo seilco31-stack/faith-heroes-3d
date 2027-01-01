@@ -53,6 +53,7 @@ if(CINE&&RW&&VL) (function(){
     boulder:function(g){ me(rock(1.4,5),stone(),0,.8,0,g); },
     well:function(g){ for(var j=0;j<4;j++) for(var i=0;i<12;i++){ var a=i/12*2*PI+j*.26; var q=me(rock(.25,i+j*5),stone(),cos(a)*.95,.12+j*.24,sin(a)*.95,g); q.scale.set(1.2,.62,.8); q.rotation.y=-a+PI/2; } me(Y(.8,.8,.05,24),M(0x0a1418,{roughness:.1}),0,.25,0,g); [-1,1].forEach(function(s){ rope(g,[s*1.0,0,0],[s*.9,2.2,0],.07,wood()); }); rope(g,[-1.05,2.15,0],[1.05,2.15,0],.07,wood()); rope(g,[0,2.1,0],[0,1.1,0],.02); lat([[0,0],[.14,0],[.17,.26]],wood(0x8a6a44),g,0,.86,0); },
     trough:function(g){ me(B(2.2,.5,.7),stone(0xc0b090),0,.25,0,g); me(B(2.0,.04,.5),M(0x24505e,{roughness:.1}),0,.48,0,g); },
+    laver:function(g){ var b=RW.bronze({side:TH.DoubleSide}); lat([[0,0],[.52,0],[.50,.07],[.20,.16],[.13,.42],[.17,.60],[.46,.74],[.66,.92],[.70,1.06],[.66,1.06],[.60,.95]],b,g,0,0,0); me(new TH.CircleGeometry(.63,28),M(0x24505e,{roughness:.1}),0,.99,0,g).rotation.x=-PI/2; }, /* 성막의 물두멍(출 30:18): 열두 소 위의 놋바다는 솔로몬 성전부터 */
     jar:function(g){ lat([[0,0],[.13,0],[.20,.14],[.21,.26],[.14,.40],[.085,.46],[.11,.52]],clayM(0xc07a4a),g,0,0,0); },
     bigjar:function(g){ lat([[0,0],[.2,0],[.36,.3],[.38,.55],[.26,.86],[.18,.94],[.23,1.02]],stone(0xd2c4a4),g,0,0,0); },
     sixjars:function(g){ for(var i=0;i<6;i++){ var h=new TH.Group(); PR.bigjar(h); h.position.set((i%3-1)*.95,0,(i/3|0)*.85); g.add(h); } },

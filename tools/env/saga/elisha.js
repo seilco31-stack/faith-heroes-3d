@@ -8,10 +8,10 @@
   abel:{n:'아벨므홀라 들판',k:'green',r:42,sp:[0,16],set:'house -14 -8 6 5 3.2 1; house 16 -12 6 5 3 3; plough 4 2 1; plough 9 -2 1 30; wheat -10 8; wheat 14 8; well -6 -14 1; bigtree 20 2 1; fire -8 -4; trough 0 -10 1; jar -4.4 -13',pc:'wheat olive wheat olive wheat',shop:[-20,8],bed:[-14,-2],pop:'goat 4 -20 14 5; bird 6 6 2 9; hen 4 -10 -6 3',crowd:[[8,8],[-6,2]],
    npc:[['elij',6,-6,null,{c:'!called'}],['neigh',-8,0]]},
   jor:{n:'요단 강가',k:'green',r:46,sp:[0,20],set:'river -30 -4 1 0 ?#1; river 30 -4 1 0 ?#1; river 0 -4 1 0 ?#3; rock -10 4 1.6; rock 12 5 1.4; bush -6 3; bush 7 3; bush 14 -11; tentbig -18 16 1 0 ?#3; logs 10 12 1 0 ?#3',pc:'palms rocks palms olive rocks',shop:[-14,20],bed:[-18,16.6],pop:'bird 8 0 0 9; goat 3 18 16 4',crowd:[[-8,16],[-5,18],[8,17],[10,14]],
-   npc:[['pro',5,14,null,{c:'#1',id:'pro1'}],['elij',-2,10,null,{id:'elij2',c:'#1,!up'}],['naa',3,6,null,{c:'#3,!clean'}],['nser',5.4,7,null,{c:'#3,!clean'}],['naa',2,12,null,{id:'naa2',c:'#3,@clean,!axe'}],['pro',-6,10,null,{id:'pro3',c:'#3,@clean'}]]},
+   npc:[['pro',5,14,null,{c:'#1',id:'pro1'}],['elij',-2,10,null,{id:'elij2',c:'#1,!up'}],['naa',3,6,null,{c:'#3,!clean'}],['nser',5.4,7,null,{c:'#3,!clean'}],['pro',-6,10,null,{id:'pro3',c:'#3,@clean'}]]},
   jeri:{n:'여리고 샘',k:'town',r:36,sp:[0,16],set:'cistern 0 -4 1.3; house -12 -8 6 5 3 0 1; house 12 -10 6 5 3.2 0; house 16 6 5 5 3 3; dryroot 5 -7 1.4 0 ?!heal; dryroot -5 -8 1.3 0 ?!heal; bush 5 -7; jar 3 -2; jar -3 -2.4; stonepile 6 1 1',pc:'palms rocks palms rocks',pop:'goat 3 14 12 4; hen 4 -8 4 3',crowd:[[-6,6],[8,4],[-9,-1]],npc:[['jer',2.6,1]]},
   vil:{n:'선지자 제자들의 마을',k:'town',r:38,sp:[0,16],set:'house 0 -10 7 6 3.4 0 1; house -14 -4 6 5 3 1; house 14 -5 6 5 3 3; house -13 9 5 5 3 1; house 15 9 5 5 3 3; well 6 5 1; jar -3 -5.6; jar 3 -5.8; fire -5 2; bigjar -3 7 1',pc:'olive cart olive palms',shop:[-6,16],bed:[14,0],pop:'hen 5 3 -2 3; goat 4 -18 16 5',crowd:[[8,8],[-8,4]],
-   npc:[['wid',1,-4,null,{c:'!sold'}],['b1',3,-3,null,{c:'!sold'}],['b2',-1.6,-3.4,null,{c:'!sold'}],['nb',10,2],['geh',-3,8]]},
+   npc:[['wid',1,-4,null,{c:'!sold'}],['b1',3,-3,null,{c:'!sold'}],['b2',-1.6,-3.4,null,{c:'!sold'}],['nb',10,2],['geh',-3,8],['naa',2,3,null,{id:'naa2',c:'#3,@clean'}]]},
   shu:{n:'수넴',k:'green',r:40,sp:[0,16],set:'house 0 -10 9 7 3.6 0 1; house -16 -4 6 5 3 1; house 17 -6 6 5 3 3; jar 6.6 -5.4; wheat -8 8; wheat 12 10; well -6 2 1',pc:'wheat olive wheat olive wheat',shop:[16,16],bed:[-16,2],pop:'goat 4 -18 14 5; hen 4 3 0 3; bird 5 0 0 8',crowd:[[-10,4],[14,2]],
    npc:[['shu',2,-3],['geh',-2,3,null,{id:'geh2'}]]},
   rm:{n:'담 위의 작은 방',k:'town',like:'dhouse',room:[7,7,3.2],rr:2.6,sp:[0,1.8],set:'bedw 0 -1.9 1; writing 2.2 -2.4 1; stool 2.2 -1.5 1; lampstand -2.1 -2.4 1',npc:[]},
@@ -38,8 +38,8 @@
    {t:'talk',a:'gil',npc:'baal',o:'길갈에서 떡을 가져온 사람 만나기',p:['@2:53'],y:'@2:54'},
    {t:'talk',a:'gil',npc:'geh3',o:'게하시에게 대답하기',p:['@2:55'],q:[['@2:58',1,2],['그럼 우리끼리만 먹자',0]],wrong:'@2:56',cut:'bread'}]},
   {n:'눈을 열어 주소서',a:'jor',rw:16,end:'"원수에게도 떡과 물을. 이것이 우리 하나님의 마음이다."',s:[
-   {t:'talk',npc:'nser',o:'나아만의 종과 이야기하기',p:['장군님께서 몹시 화가 나셨습니다. 그래도 제가 다시 말씀드려 보겠습니다.'],y:'하나님의 말씀대로 하면 깨끗해질 것이오',cut:'dip',set:'clean'},
-   {t:'talk',npc:'naa2',o:'깨끗해진 나아만 만나기',p:['@3:19'],q:[['@3:22',1,3],['고맙소, 다 받겠소',0]],wrong:'@3:21',th:'@3:23'},
+   {t:'talk',as:'nser',npc:'naa',o:'나아만의 종이 되어 화가 난 장군에게 말하기',p:['요단 강에서 일곱 번 씻으라니… 그만 돌아가자!'],y:'제 말씀을 한 번만 들어 주십시오',cut:'dip',set:'clean',go:['vil',0,10,3.14]},
+   {t:'talk',a:'vil',npc:'naa2',o:'다시 엘리사가 되어, 깨끗해져 돌아온 나아만 만나기',p:['@3:19'],q:[['@3:22',1,3],['고맙소, 다 받겠소',0]],wrong:'@3:21',th:'@3:23',go:['jor',0,14,3.14]},
    {t:'talk',npc:'pro3',o:'선지자의 제자들과 요단으로 가기',p:['@3:27'],y:'@3:28',cut:'axe',set:'axe',go:['dam',0,12,3.14]},
    {t:'talk',a:'dam',npc:'lad',o:'떨고 있는 사환 다독이기',p:['@3:39'],q:[['@3:42',1,2],['어서 도망치자!',0]],wrong:'@3:40',cut:'eyes'},
    {t:'act',a:'dam',at:[0,-4],r:4,l:'아람 군대 앞에 서기',o:'성문 앞에서 아람 군대를 맞기',cut:'feast'}]}
@@ -145,13 +145,13 @@
 @3:10 -me lad@.8,-2,10 &naa,0,0,170 naa=raise c:naa
 @3:12 lad@30,0,0 naa=0 naa^0 naa>3,12 &nser,1.4,1,20 nser>3.6,10 cam:-3,2,-3,1,1.1,4 ~run:0:.5:4 ~hoof:1:.4`,
   dip:`# at=2,4 clear=13
-& naa 0 0 30; nser 1.2 .8 -140; guard*4 4 3 1.6 220; me -7 5 120
+& naa 0 0 30; nser 1.2 .8 -140; guard*4 4 3 1.6 220
 @3:13 nser=give c:nser
 @3:14 naa^180 naa>0,-7 cam:5,2.4,-1,0,.7,-6,4.4,2.2,-2,0,.7,-7.4 ~river:0:.7:9 ~splash:3.4:.7 ~splash:5:.7
 @3:15 naa@0,-8,0 naa@0,-8,0,-.75 naa@0,-8,0,-.2/.3 naa@0,-8,0,-.75/.5 naa@0,-8,0,-.2/.75 cam:-2.4,1.7,-3.6,0,.5,-8,-2,1.5,-4.4,0,.5,-8 ~splash:.4:.8 ~splash:2:.8 ~splash:3.6:.8 ~river:0:.6:7
 @3:16 naa@0,-8,0,-.9 naa@0,-8,0,-.2/.4 naa=look/.45 fx:glow,0,4,-8,8,.8 fx:sparks,0,-8,1.6 cam:1.8,1.4,-4.8,0,.9,-8,1.5,1.3,-5.4,0,1,-8 ~plunge:.2:.9 ~holy:2:.7 ~harp:3:.5
 @3:17 naa=give cam:-1.4,1.3,-5.4,0,1,-8
-@3:18 -glow naa=0 naa@0,-1,-40 me@-1.4,0,120 naa=raise guards=cheer nser=clap c:naa ~cheer:3:.4`,
+@3:18 -glow -naa -nser -guards to:vil,0,-3 h15 &me,-1.2,0,90 &naa,.8,.2,-90 &nser,2.6,1.4,-110 &guard*4,4,3,1.6,220 naa=raise c:naa ~cheer:3:.4`,
   axe:`# at=4,6 clear=13
 & me -1 0 160; pro 1 -1 180; man*5 5 2 2 200 work; man2 1.8 -3.4 180 work
 : logs=lg 4 3 1; axe=ax 2 -4 1 0 1.1

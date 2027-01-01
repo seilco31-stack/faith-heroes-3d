@@ -2709,8 +2709,8 @@ function campUpdate(dt){
   var A=AREAS[where];
   if(A&&!A.room&&A.r&&where!=='valley'){ var dx=P.x-A.x, dz=P.z-A.z, d=Math.hypot(dx,dz); if(d>A.r){ P.x=A.x+dx/d*A.r; P.z=A.z+dz/d*A.r; } }
   if(IS_DAVID) return;
-  for(var i=0;i<CNPC.length;i++){ var r=CNPC[i]; r.g.visible=r.vis?!!r.vis():((camp.done||camp.ch>=r.minCh)&&(!r.flag||!!camp.f[r.flag])); }
-  var s=step();
+  for(var i=0;i<CNPC.length;i++){ var r=CNPC[i]; r.g.visible=r.vis?!!r.vis():((camp.done||camp.ch>=r.minCh)&&(!r.flag||!!camp.f[r.flag])); if(window.ROLE&&r.pk===ROLE.k) r.g.visible=false; }
+  var s=step(); if(VL&&VL.role&&!CINE.on()) VL.role(s&&here(s)&&s.as||null);
   for(var k=0;k<SPOTS.length;k++){ var o=SPOTS[k]; o.g.visible=(o.s===s&&camp.got.indexOf(o.i)<0); }
   if(A&&A.fx) A.fx(dt);
   if(!s||camp.lock||uiOpen) return;
@@ -3061,7 +3061,7 @@ function buildSaga(){
   })(id,SG.A[id]);
   CAMPS[CHAR_ID]={ch:SG.C}; QUIZ_SG=SG.Q; if(!SG.staff) SG.nostaff=1;
 }
-var QUIZ_SG=null, SGR={altar:1.4,well:1.4,ark:0,bigtree:.8,sycam:.8,table:1.1,manger:.7,tomb:0,cross:0,trough:.8,idol:.8,boat:1.6,press:1.2,pressdry:1.2,rockspring:1.2,heap:1.2,stonepile:1};
+var QUIZ_SG=null, SGR={altar:1.4,laver:.7,well:1.4,ark:0,bigtree:.8,sycam:.8,table:1.1,manger:.7,tomb:0,cross:0,trough:.8,idol:.8,boat:1.6,press:1.2,pressdry:1.2,rockspring:1.2,heap:1.2,stonepile:1};
 /*S1*/
 if(!IS_DAVID){
   if(window.SAGA) buildSaga(); else ({moses:buildMoses,joseph:buildJoseph,joshua:buildJoshua,elijah:buildElijah,daniel:buildDaniel})[CHAR_ID]();
@@ -4906,7 +4906,7 @@ var MOUTH=(function(){
   /* ---------- 누가 지금 말하는가, 소리는 얼마나 큰가 ---------- */
   var V={lvl:0,w:0,on:false,fig:null,mob:false,txt:'',syn:0}, pk=.06, T=0, tx='', tt=0, TV=new THREE.Vector3(), TD=new THREE.Vector3(), Q0=new THREE.Quaternion(), E0=new THREE.Euler();
   var NOFACE=/하나님|여호와|성령|해설|음성$|꿈$|^소리/, MOB=/들$|무리|백성|군중|군사$|사람들|형제들|온 |모두/;
-  function pick(who,c){ var L=(makeFigure.all||[]).filter(function(f){ return f.g.parent&&f.g.visible&&!f.cineHid; }), a=L.filter(function(f){ return f===player?who===CH.n:f.o&&(f.o.name===who||f.name===who); }); camera.getWorldDirection(TD); function sc(f){ f.g.getWorldPosition(TV); TV.y+=1.45*(f.g.scale.y||1); TV.sub(camera.position); var d=TV.length(); return d>16?9:1-TV.dot(TD)/d+d*.012; }
+  function pick(who,c){ var L=(makeFigure.all||[]).filter(function(f){ return f.g.parent&&f.g.visible&&!f.cineHid; }), a=L.filter(function(f){ return f===player?who===(window.ROLE?ROLE.o.name:CH.n):f.o&&(f.o.name===who||f.name===who); }); camera.getWorldDirection(TD); function sc(f){ f.g.getWorldPosition(TV); TV.y+=1.45*(f.g.scale.y||1); TV.sub(camera.position); var d=TV.length(); return d>16?9:1-TV.dot(TD)/d+d*.012; }
     if(!a.length&&c){ a=c.L.filter(function(x){ return x.act==='talk'&&L.indexOf(x.f)>=0; }).map(function(x){ return x.f; }); } if(!a.length) a=L; var b=null, bd=.35; a.forEach(function(f){ var s=sc(f); if(a!==L&&a.length===1) s=Math.min(s,.3); if(s<bd){ bd=s; b=f; } }); return b; }
   function tick(dt){ T+=dt; var who='', txt='', f=null, c=null, q=CINE.now?CINE.now():null; V.mob=false;
     if(q){ c=q[0]; var h=q[1]; if(h&&h.sub&&h.sub[0]&&!(NOFACE.test(h.sub[0])&&!/예수/.test(h.sub[0]))){ who=h.sub[0]; txt=h.sub[1]; if(h.who&&h.who.f) f=h.who.f; else { if((!h._sp||!h._sp.g.parent||!h._sp.g.visible)&&c.t>.06) h._sp=pick(who,c); f=h._sp; } V.mob=MOB.test(who); } }
@@ -5070,7 +5070,7 @@ var VL=null;
   function heroSrc(id,cb){ if(id===CHAR_ID&&src.hero) return cb(src.hero); if(id==='david'&&window.__davidSrc) return cb(window.__davidSrc); if(HS[id]) return cb(HS[id]); if(HWAIT[id]) return HWAIT[id].push(cb); HWAIT[id]=[cb];
     var sc=document.createElement('script'), dv=id==='david', V=dv?'DAVID_GLB':'HERO_GLB'; sc.src='models/'+(dv?'david':'h_'+id)+'.js'; function out(S){ var L=HWAIT[id]; delete HWAIT[id]; if(S){ HS[id]=S; HORD.push(id); if(HORD.length>(LOW?3:6)){ var old=HORD.shift(); HS[old].traverse(function(o){ if(o.isMesh){ o.geometry.dispose(); ['map','normalMap'].forEach(function(k){ if(o.material[k]) o.material[k].dispose(); }); } }); delete HS[old]; } } L.forEach(function(f){ f(S); }); }
     sc.onload=function(){ var b=atob(window[V]||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window[V]=null; if(!u.length) return out(null); new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ prep(gl.scene); if(dv){ var P0=THREE.SkeletonUtils.clone(gl.scene); fixDavid(gl.scene,makeWalker(gl.scene)); out(P0); } else { puff(gl.scene); slim(gl.scene); drape(gl.scene); out(gl.scene); } },function(){ out(null); }); }; sc.onerror=function(){ out(null); }; document.head.appendChild(sc); }
-  VL.src=heroSrc; if(DEVMODE&&window.__dev) window.__dev.VL=VL;
+  VL.src=heroSrc; if(DEVMODE&&window.__dev){ window.__dev.VL=VL; window.__dev.sgLook=sgLook; }
   VL.hero=function(id,sk,cb){ heroSrc(id,function(S){ if(!S) return cb(null); var m=THREE.SkeletonUtils.clone(S), g=new THREE.Group(); paint(m,id,wearOf(id,sk)); g.add(m); var W=makeWalker(m); bodyOf(m,W,id); FACE.apply(m,id,W); if(sk&&sk.x) headGear(m,W,sk.x); cb({id:id,g:g,m:m,W:W}); }); };
   VL.folk=function(o){ var f={o:o,g:new THREE.Group(),base:[]}; if(o.scale) f.g.scale.setScalar(o.scale); return build(f)?{g:f.g,m:f.real.m,W:f.real.W}:null; };
   /* 게임 속 주인공에게 고른 옷을 입힌다 */
@@ -5078,7 +5078,7 @@ var VL=null;
     else if(player.real){ player.g.remove(player.real.m); player.real=null; } };
   function lowOf(e){ var g=e.geometry; if(!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.min.y; }
   function build(f){
-    var o=f.o, k=VL.kindOf(o,f), HI=CHAR_ID, HR=f===player&&src.hero?wearOf(CHAR_ID,VL.skin(CHAR_ID)):null, S=HR?src.hero:src[k];
+    var RO=f===player&&window.ROLE?ROLE.o:null, o=RO||f.o, k=VL.kindOf(o,f), HI=CHAR_ID, HR=f===player&&src.hero&&!RO?wearOf(CHAR_ID,VL.skin(CHAR_ID)):null, S=HR?src.hero:src[k];
     /* 다른 편의 주인공이 나오면 그 편과 똑같은 얼굴과 옷으로 (예: 세례 요한 편의 예수님) */
     if(o.hero&&f!==player&&!VL.noHero){ if(HS[o.hero]){ HI=o.hero; HR=wearOf(HI); S=HS[HI]; } else if(!f.hw){ f.hw=1; heroSrc(o.hero,function(s){ if(s&&f.real){ f.g.remove(f.real.m); f.real=null; } }); } }
     if(!S) return false;
@@ -5096,6 +5096,10 @@ var VL=null;
     if(RW&&f!==player&&!f.staffM&&!f.arms&&o.carry===undefined&&!o.id&&k!=='boy'&&(fem?h%5<2:h%7===0)) o.carry=fem&&h%5===0?'jar':'basket';
     f.real={W:W,m:m,k:k,h:h,hy:0,sp:0,ph:h%6,t:h%17,x:f.g.position.x,z:f.g.position.z}; return true;
   }
+  /* 이야기 단계에 as:'이름표' 가 있으면 그 단계 동안만 그 사람이 되어 걷는다 (예: 이삭 편의 아브라함의 종). 장면이 시작되면 본래 주인공으로 돌아온다 */
+  VL.role=function(k){ var now=window.ROLE?ROLE.k:null; if(k===now||IS_DAVID) return; window.ROLE=k&&SG&&SG.P[k]?{k:k,o:sgLook(SG.P[k])}:null; var R=window.ROLE, im='img/'+(R?'r_'+CHAR_ID+'_'+k:'h_'+CHAR_ID)+'.webp';
+    if(player.real){ player.g.remove(player.real.m); player.real=null; } player.g.scale.setScalar(R&&R.o.scale||1); build(player);
+    var nm=R&&(R.o.name===CH.n?'어린 '+CH.n:R.o.name); $('pName').textContent=R?nm:CH.n; $('pSub').textContent=R?CH.n+' 이야기 속 인물':CH.sub; $('faceImg').style.backgroundImage='url('+im+')'; if(R&&!CINE.on()) showHint('지금 움직이는 사람: '+nm,6); };
   VL.pose=function(W,a,t,talk){ var y=0, S=Math.sin;
     if(a==='sit'){ y=-.44; W.rot('LeftUpLeg',-1.5,0,-.10); W.rot('RightUpLeg',-1.42,0,.10); W.rot('LeftLeg',1.42); W.rot('RightLeg',1.36); W.rot('Spine',.10+S(t*.7)*.02); W.rot('LeftArm',-.35,0,-.72); W.rot('RightArm',-.35,0,.72); W.rot('LeftForeArm',-.35); W.rot('RightForeArm',talk?-.7+S(t*3)*.25:-.35); }
     else if(a==='talk'){ var k0=W.spk||{}; MOUTH.gest(W,t,k0.lv||0,!!k0.on,k0.txt); }
@@ -5208,7 +5212,7 @@ var VL=null;
       if(CHAR_ID==='adam'&&/^(linen|sash|mantle)$/.test(n)) m.color.copy(k?lin(n==='sash'?0x4a3018:0x8a5c34,n==='sash'?1:1.15):b[0]);
       if(CHAR_ID==='samson'&&n==='locks') e.visible=e.userData.on=!k; }); };
   if(CHAR_ID==='daniel'||CHAR_ID==='adam'||CHAR_ID==='samson') setInterval(function(){ try{ VL.life(); }catch(e){} },120);
-  VL.dress=function(){ var r=player.real; if(!r||!src.hero||IS_DAVID) return; var c=equip.cloth; r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name; if(n==='mantle'&&CHAR_ID==='joseph') e.visible=e.userData.on=c==='coat'; if(n==='linen'&&!/linen|coat/.test(c)) e.material.color.copy(lin(ITEMS[c].color,1.2)); }); };
+  VL.dress=function(){ var r=player.real; if(!r||!src.hero||IS_DAVID||window.ROLE) return; var c=equip.cloth; r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name; if(n==='mantle'&&CHAR_ID==='joseph') e.visible=e.userData.on=c==='coat'; if(n==='linen'&&!/linen|coat/.test(c)) e.material.color.copy(lin(ITEMS[c].color,1.2)); }); };
   /* 느린 기기에서는 화질을 스스로 한 단계씩 낮춘다 */
   var aT=0, aN=0, aS=0, aP=0, lvl=0;
   /* 화질: auto 스스로 / good 늘 좋게 / light 늘 가볍게 */
@@ -5629,7 +5633,7 @@ var CINE=(function(){
     if(a.r){ a.r.x=a.x; a.r.z=a.z; a.r.face=a.r.home=a.face; }
     f.g.position.set(a.x,groundY(a.x,a.z)+a.y,a.z); f.g.rotation.y=a.face;
   }
-  function play(name,s,done){
+  function play(name,s,done){ if(VL&&VL.role) VL.role(null);
     var c=new Ctx(s?sArea(s):where); c.s=s; c.name=name; c.done=done; c.t=0; c.i=-1; c.all=0; c.bag={}; var d=SC[name](c); c.shots=d.shots; c.end=d.end; cur=c; pitF=false; fov0=fov0||camera.fov;
     uiOpen=true; document.body.classList.add('cine'); setTimeout(function(){ if(cur===c) box.classList.add('in'); },30); P.speed=0; next(c);
   }
@@ -6319,6 +6323,7 @@ if(CINE&&RW&&VL) (function(){
     boulder:function(g){ me(rock(1.4,5),stone(),0,.8,0,g); },
     well:function(g){ for(var j=0;j<4;j++) for(var i=0;i<12;i++){ var a=i/12*2*PI+j*.26; var q=me(rock(.25,i+j*5),stone(),cos(a)*.95,.12+j*.24,sin(a)*.95,g); q.scale.set(1.2,.62,.8); q.rotation.y=-a+PI/2; } me(Y(.8,.8,.05,24),M(0x0a1418,{roughness:.1}),0,.25,0,g); [-1,1].forEach(function(s){ rope(g,[s*1.0,0,0],[s*.9,2.2,0],.07,wood()); }); rope(g,[-1.05,2.15,0],[1.05,2.15,0],.07,wood()); rope(g,[0,2.1,0],[0,1.1,0],.02); lat([[0,0],[.14,0],[.17,.26]],wood(0x8a6a44),g,0,.86,0); },
     trough:function(g){ me(B(2.2,.5,.7),stone(0xc0b090),0,.25,0,g); me(B(2.0,.04,.5),M(0x24505e,{roughness:.1}),0,.48,0,g); },
+    laver:function(g){ var b=RW.bronze({side:TH.DoubleSide}); lat([[0,0],[.52,0],[.50,.07],[.20,.16],[.13,.42],[.17,.60],[.46,.74],[.66,.92],[.70,1.06],[.66,1.06],[.60,.95]],b,g,0,0,0); me(new TH.CircleGeometry(.63,28),M(0x24505e,{roughness:.1}),0,.99,0,g).rotation.x=-PI/2; }, /* 성막의 물두멍(출 30:18): 열두 소 위의 놋바다는 솔로몬 성전부터 */
     jar:function(g){ lat([[0,0],[.13,0],[.20,.14],[.21,.26],[.14,.40],[.085,.46],[.11,.52]],clayM(0xc07a4a),g,0,0,0); },
     bigjar:function(g){ lat([[0,0],[.2,0],[.36,.3],[.38,.55],[.26,.86],[.18,.94],[.23,1.02]],stone(0xd2c4a4),g,0,0,0); },
     sixjars:function(g){ for(var i=0;i<6;i++){ var h=new TH.Group(); PR.bigjar(h); h.position.set((i%3-1)*.95,0,(i/3|0)*.85); g.add(h); } },
