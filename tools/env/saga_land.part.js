@@ -44,4 +44,4 @@ function buildSaga(){
   })(id,SG.A[id]);
   CAMPS[CHAR_ID]={ch:SG.C}; QUIZ_SG=SG.Q; if(!SG.staff) SG.nostaff=1;
 }
-var QUIZ_SG=null, SGR={altar:1.4,well:1.4,ark:0,bigtree:.8,table:1.1,manger:.7,tomb:0,cross:0,trough:.8,idol:.8,boat:1.6,press:1.2,heap:1.2,stonepile:1};
+var QUIZ_SG=null, SGR={altar:1.4,well:1.4,ark:0,bigtree:.8,sycam:.8,table:1.1,manger:.7,tomb:0,cross:0,trough:.8,idol:.8,boat:1.6,press:1.2,heap:1.2,stonepile:1};

@@ -15,6 +15,9 @@ if(CINE&&RW&&VL) (function(){
   function cloth(g,w,h,c,x,y,z,ry){ var q=new TH.PlaneGeometry(w,h,14,10), p=q.attributes.position; for(var i=0;i<p.count;i++) p.setZ(i,sin(p.getX(i)*7)*.06+sin(p.getY(i)*3+p.getX(i)*2)*.04); q.computeVertexNormals(); var o=me(q,M(c,{side:TH.DoubleSide}),x,y,z,g); o.rotation.y=ry||0; return o; }
   function canopy(g,x,y,z,r,c,n,fruit,fc){ var m=M(c,{roughness:.9,side:TH.DoubleSide}), geo=new TH.CircleGeometry(.17,5), im=new TH.InstancedMesh(geo,m,n), d=new TH.Object3D(), i, a, b, q; for(i=0;i<n;i++){ a=rnd(i)*2*PI; b=Math.acos(2*rnd(i+.3)-1); q=r*(.62+.42*rnd(i+.7)); d.position.set(x+cos(a)*sin(b)*q,y+cos(b)*q*.62,z+sin(a)*sin(b)*q); d.rotation.set(rnd(i+1.1)*6,rnd(i+2.2)*6,rnd(i+3.3)*6); d.scale.set(1+rnd(i+4),1.5+rnd(i+5),1); d.updateMatrix(); im.setMatrixAt(i,d.matrix); var cc=new TH.Color(1,1,1).multiplyScalar(.65+.7*rnd(i+6)); im.setColorAt(i,cc); } im.castShadow=true; im.receiveShadow=true; im.frustumCulled=false; g.add(im);
     me(P(r*.72,16,12),M(new TH.Color(c).multiplyScalar(.45).getHex()),x,y,z,g).scale.y=.6; for(i=0;i<(fruit||0);i++){ a=i*2.4; me(P(.085,10,8),M(fc||0xb8321f,{roughness:.4}),x+cos(a)*r*(.7+.3*rnd(i)),y-r*.42+rnd(i+9)*r*.4,z+sin(a)*r*(.7+.3*rnd(i)),g); } }
+  /* 진짜 나무 모양(큰 땅에 심는 올리브나무와 같은 모델)에 열매만 얹기: s 크기, t 잎 빛깔, n 열매 수 */
+  var TN=0; function real(g,s,t,n,fc){ var ry=(TN++)*1.9, i, a, R=2.1*s; RW.model('tree',function(p){ RW.plant(p,[{x:0,y:-.04,z:0,s:s,ry:ry,c:t||0xffffff,own:1}],{into:g,leaf:0xf6f2d2,wind:.004,cast:2,glow:.16}); });
+    for(i=0;i<(n||0);i++){ a=i*2.4; var f=me(P(.075,10,8),M(fc,{roughness:.45}),cos(a)*R*(.55+.45*rnd(i)),s*(2.7+.9*rnd(i+9)),sin(a)*R*(.55+.45*rnd(i)),g); f.scale.y=1.08; } }
   function trunk(g,h,r,c){ var i; for(i=0;i<6;i++){ var t=me(Y(r*(.9-i*.09),r*(1-i*.09),h/5,10),bark(c),sin(i*1.7)*.08,h/6*(i+.5),cos(i*2.3)*.06,g); t.rotation.z=sin(i*2)*.08; } for(i=0;i<5;i++){ var a=i*1.26; rope(g,[0,h*.72,0],[cos(a)*h*.42,h*(1.05+.1*rnd(i)),sin(a)*h*.42],r*.28,bark(c)); } for(i=0;i<5;i++){ a=i*1.26+.5; rope(g,[0,r*1.2,0],[cos(a)*r*2.1,-.05,sin(a)*r*2.1],r*.34,bark(c)); } }
 
   /* ---------- 소품: 함수마다 (묶음, 덧붙임 숫자) ---------- */
@@ -27,10 +30,11 @@ if(CINE&&RW&&VL) (function(){
     fire:function(g){ for(var i=0;i<4;i++){ var w=me(Y(.05,.06,.8,6),wood(0x5a4028),0,.09,0,g); w.rotation.set(PI/2,0,i*.8); } fl(g,0,.05,0,.8,1.2); fl(g,.2,.05,.1,.45,.7); },
     bigfire:function(g){ [[0,0,0,2.2,3.4],[1,0,.3,1.6,2.4],[-1,0,-.2,1.6,2.6],[.3,.6,.6,1.3,2.2],[-.5,.6,-.6,1.4,2.4]].forEach(function(q){ fl(g,q[0],q[1],q[2],q[3],q[4]); }); },
     pillarfire:function(g){ for(var i=0;i<6;i++) fl(g,sin(i*2)*.3,i*2.1,cos(i*2)*.3,2.4,3.6); },
-    lifetree:function(g){ trunk(g,3.4,.36); canopy(g,0,4.3,0,2.5,0x6f9a3a,900,26,0xe0b23a); },
-    knowtree:function(g){ trunk(g,2.9,.32,0x7a6a58); canopy(g,0,3.7,0,2.2,0x3f6e34,850,34,0xa8242a); },
-    bigtree:function(g){ trunk(g,3.6,.46); canopy(g,0,4.7,0,3.0,0x55703a,1100,0); },
-    figtree:function(g){ trunk(g,2.0,.24); canopy(g,0,2.6,0,1.8,0x5a7c3a,650,16,0x5a3050); },
+    lifetree:function(g){ real(g,1.3,0xf4ffd0,26,0xe0b23a); },
+    knowtree:function(g){ real(g,1.12,0xa9c794,34,0xa8242a); },
+    bigtree:function(g){ real(g,1.22); },
+    sycam:function(g){ var b=bark(0x8a7a66); real(g,1.3); rope(g,[0,1.5,0],[-.15,2.2,1.5],.2,b); rope(g,[-.15,2.2,1.5],[.05,2.4,2.9],.15,b); [[[.05,2.4,2.9],[.25,2.55,3.5],.1],[[.25,2.55,3.5],[.3,2.85,4],.055],[[.25,2.55,3.5],[.65,2.7,3.9],.035],[[0,2.35,2.5],[.45,2.75,2.95],.05],[[.45,2.75,2.95],[.6,3.2,3.1],.028]].forEach(function(q){ rope(g,q[0],q[1],q[2],b); }); },  /* 삭개오가 올라간 돌무화과나무: 앞으로 뻗은 굵은 가지 */
+    figtree:function(g){ real(g,.82,0xc8e0a0,16,0x5a3050); },
     dryroot:function(g){ for(var i=0;i<6;i++) rope(g,[0,0,0],[cos(i)*.5,.5+.2*(i%3),sin(i)*.5],.03,wood(0x8a7358)); },
     brush:function(g){ for(var i=0;i<40;i++){ var a=rnd(i)*6.28, q=rnd(i+.4)*.9; rope(g,[cos(a)*q*.4,0,sin(a)*q*.4],[cos(a)*q*1.3,.5+rnd(i+2)*.8,sin(a)*q*1.3],.018,wood(0x8a7a50)); } },
     ark:function(g){ var L=30, W=8, H=6.5, m=wood(0xa87a4c), d=wood(0x6e4c2e), i, h=new TH.Group(); g.add(h); var b=hull(h,L,W*1.08,3.6,m,7); b.position.y=0; me(B(W,H-1.6,L*.9),m,0,3.1+(H-1.6)/2-.4,0,h); for(i=0;i<9;i++) me(B(W+.12,.10,L*.905),d,0,1.9+i*.55,0,h); for(i=0;i<11;i++) [-1,1].forEach(function(s){ me(B(.16,H-1.2,.3),d,s*(W/2+.06),3.6,-L*.43+i*L*.086,h); }); [-1,1].forEach(function(s){ var r=me(B(W*.62,.2,L*.94),d,s*W*.25,H+.55,0,h); r.rotation.z=-s*.32; }); me(B(W*.34,1.1,L*.55),m,0,H+1.0,0,h); me(B(W*.42,.16,L*.58),d,0,H+1.62,0,h); for(i=0;i<9;i++) [-1,1].forEach(function(s){ me(B(.05,.5,.6),M(0x120c08),s*(W*.17+.02),H+1.05,-6.4+i*1.6,h); }); me(B(.14,3.0,2.6),M(0x120c08),W/2+.02,2.7,2,h); var dr=me(B(.2,5.2,2.8),d,W/2+2.0,.95,2,h); dr.rotation.z=1.25; dr.name='door'; },
@@ -183,7 +187,7 @@ if(CINE&&RW&&VL) (function(){
   var _cu=campUpdate; campUpdate=function(dt){ _cu(dt); vis(); }; vis();
 
   /* ---------- 장면 대본 ---------- */
-  var BIG={tentbig:[[-2,-1.4,2.1],[2,-1.4,2.1],[0,-1.4,2.1],[-3.3,.8,.6],[3.3,.8,.6]],tabernacle:[[0,-3,3.4],[0,2,3.4]],stable:[[0,-1.6,1.4]],press:[[0,0,1.6]],bigtree:[[0,0,.8]],figtree:[[0,0,1.2]],pillar:[[0,0,.6]],scaffold:[[0,.5,2]],ark:[[0,0,5],[0,8,5],[0,-8,5]],rubble:[[0,0,1.2]],wallbreak:[[-4,0,1],[-2,0,1],[0,0,1],[2,0,1],[4,0,1]],wallnew:[[-4,0,1],[-2,0,1],[0,0,1],[2,0,1],[4,0,1]]};
+  var BIG={tentbig:[[-2,-1.4,2.1],[2,-1.4,2.1],[0,-1.4,2.1],[-3.3,.8,.6],[3.3,.8,.6]],tabernacle:[[0,-3,3.4],[0,2,3.4]],stable:[[0,-1.6,1.4]],press:[[0,0,1.6]],bigtree:[[0,0,.8]],sycam:[[0,0,.8]],figtree:[[0,0,1.2]],pillar:[[0,0,.6]],scaffold:[[0,.5,2]],ark:[[0,0,5],[0,8,5],[0,-8,5]],rubble:[[0,0,1.2]],wallbreak:[[-4,0,1],[-2,0,1],[0,0,1],[2,0,1],[4,0,1]],wallnew:[[-4,0,1],[-2,0,1],[0,0,1],[2,0,1],[4,0,1]]};
   function num(s){ return s.split(',').map(Number); }
   function look(key,i){ var L=SG.P[key], o; if(L) return sgLook(L); var m=/^(man|woman|kid|guard|old|pri|angel)(\d*)$/.exec(key), n=+(m&&m[2]||0)+(i||0); if(!m) { console.error('인물 없음 '+key); return K.man(0); }
     if(m[1]==='kid'){ o=K.kid(n); o.vk='boy'; } else if(m[1]==='woman'){ o=K.woman(n); o.vk=n%4===3?'womB':'womA'; } else if(m[1]==='guard') o=K.guard(n,SG.guard||{}); else if(m[1]==='old') o={name:'노인 '+n,tunic:0x8a7a5a,hair:0xd9d2c6,beard:true,vk:'old',carry:''}; else if(m[1]==='pri') o={name:'제사장 '+n,tunic:0xf0eadc,cover:0xf4f0e6,sash:0x3a5a9a,hair:0x2a1c12,beard:true,vk:'manA',carry:''}; else if(m[1]==='angel') o={name:'천사 '+n,tunic:0xffffff,sash:0xe2c878,hair:0x5a3a22,vk:'manA',carry:'',glow:1}; else { o=K.man(n); o.vk=n%2?'manA':'manB'; if(n%2===0) o.mantle=[0x5a4636,0x6a3a2a,0x3f5f6a,0x5a3f58][n%4]; } return o; }
