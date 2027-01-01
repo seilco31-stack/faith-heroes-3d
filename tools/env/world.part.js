@@ -26,6 +26,10 @@ function supportY(p){
   var LIN='vec3 toLin(vec3 c){ return c*(c*(c*0.305306+0.682171)+0.012523); }\nvarying vec3 vWP;\nvarying vec3 vWN;\nuniform sampler2D uNoise;\n';
   /* 모양과 상관없이 실제 크기로 붙는 재질 (o: d 재질, m 한 장의 크기, color, base 아래쪽 흙때, ns 요철) */
   var WM={};
+  /* 쇠붙이(금·놋·은): 하늘과 땅이 비치는 작은 그림을 비춰 진짜 금속처럼 보이게 한다. 밤에는 덜 비친다 */
+  var GENV=null, GML=[], GK=1; function genv(){ if(GENV) return GENV; var c=document.createElement('canvas'); c.width=256; c.height=128; var g=c.getContext('2d'), a=g.createLinearGradient(0,0,0,128), i; [[0,'#8fa6bd'],[.3,'#dfe6ea'],[.46,'#fff3dc'],[.5,'#a88a62'],[.56,'#7a6244'],[.8,'#96794f'],[1,'#6a5236']].forEach(function(q){ a.addColorStop(q[0],q[1]); }); g.fillStyle=a; g.fillRect(0,0,256,128); [[40,22,26,'#ffffff'],[150,34,16,'#fff6e0'],[215,18,20,'#ffffff']].forEach(function(q){ var r=g.createRadialGradient(q[0],q[1],1,q[0],q[1],q[2]); r.addColorStop(0,q[3]); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=r; g.fillRect(0,0,256,128); }); for(i=0;i<14;i++){ g.fillStyle=i%2?'rgba(40,30,20,.5)':'rgba(90,76,54,.5)'; g.fillRect(i*19,52+i%3*4,7+i%4*3,18-i%3*4); }
+    var t=new THREE.CanvasTexture(c); t.mapping=THREE.EquirectangularReflectionMapping; t.encoding=THREE.sRGBEncoding; var P=new THREE.PMREMGenerator(renderer), rt=renderer.getRenderTarget(); GENV=P.fromEquirectangular(t).texture; renderer.setRenderTarget(rt); P.dispose(); t.dispose(); return GENV; }
+  function goldLight(k){ k=.22+.78*k; if(Math.abs(k-GK)<.01) return; GK=k; GML.forEach(function(m){ m.envMapIntensity=k; }); }
   function worldMat(o){
     var key=[o.d,o.m,o.color,o.base,o.ns,o.soft].join('|'); if(WM[key]) return WM[key];
     var m=WM[key]=new THREE.MeshStandardMaterial({color:o.color!=null?o.color:0xffffff,roughness:o.rough||0.93,metalness:0,side:o.side||THREE.FrontSide}), nor=!LOW&&WA.tex[o.d+'_n'];
@@ -89,7 +93,7 @@ function supportY(p){
     SU.fogc.value.copy(scene.fog.color); SU.tint.value.setRGB(1,1-0.16*lo-0.2*w,1-0.34*lo-0.35*w);
     hemi.color.setRGB(0.30+0.40*k,0.38+0.44*k,0.62+0.38*k); hemi.groundColor.setRGB(0.16+0.40*k,0.14+0.33*k,0.12+0.24*k); hemi.intensity=0.40+0.30*k; if(SG&&AREAS[where]&&AREAS[where].room&&AREAS[where].like==='hall'){ hemi.intensity=1.25; hemi.color.setRGB(1,.9,.74); hemi.groundColor.setRGB(.62,.48,.34); }
     sun.color.setRGB(0.55+0.45*k,0.66+0.28*k-0.16*lo*k,1.0-0.2*k-0.34*lo*k); sun.intensity=0.32+1.42*k;
-    var hide=k>0.75; sunDisc.visible=!hide; sunGlow.visible=!hide;
+    goldLight(inside&&AREAS[where]&&AREAS[where].room?.72:k); var hide=k>0.75; sunDisc.visible=!hide; sunGlow.visible=!hide;
   };
 
   /* --- 다른 이야기 지역까지: 돌·나무·땅 재질 한꺼번에 바꾸기 --- */
@@ -178,6 +182,8 @@ function supportY(p){
     if(L.sea){ var u=dx*L.sea[0]+dz*L.sea[1], e=-L.sea[2], c=ss(e,e+L.sea[3],u), isl=id==='redsea'?(ss(29,31.5,u)*(1-ss(43,49,u))*(1-ss(30,40,Math.abs(dx)))):0; c*=1-isl; h=h*(1-c)*(1-isl*1)-1.5*c; if(u>e-14&&c<=0) h*=1-ss(e-14,e,u); }
     return h; }
   RW={h:V?hAt:landH,LAND:LAND,landH:landH,groundMat:groundMat,fbm:fbm,TREES:null,WR:WR,V:V,plant:plant,model:model,cards:cards,worldMat:worldMat,ss:ss,R:R,rs:rs,tex:tex,TIME:TIME,NOISE:NOISE,skyT:skyT,palm:palmParts};
+  RW.metal=function(r,g,b,rough,o){ var m=new THREE.MeshStandardMaterial({metalness:1,roughness:rough==null?.3:rough,envMap:genv(),envMapIntensity:GK}); m.color.setRGB(r,g,b); for(var k in o||{}) m[k]=o[k]; GML.push(m); return m; };
+  RW.gold=function(o){ return RW.metal(.83,.52,.17,.30,o); }; RW.bronze=function(o){ return RW.metal(.50,.27,.10,.42,o); }; RW.silver=function(o){ return RW.metal(.72,.71,.68,.34,o); };
   if(CHAR_ID==='moses') RW.keep=[[500,-23.6,4.2]];   /* 떨기나무 앞은 비워 둔다 */
   /* --- 짓기 도구 (마을과 다른 인물들의 땅이 함께 씀) --- */
     var BT={}; function add(mk,geo,x,y,z,ry,rx,rz,sc){ tmpO.rotation.order='YXZ'; tmpO.position.set(x||0,y||0,z||0); tmpO.rotation.set(rx||0,ry||0,rz||0); if(sc&&sc.length) tmpO.scale.set(sc[0],sc[1],sc[2]); else tmpO.scale.setScalar(sc||1); tmpO.updateMatrix(); addM(mk,geo,tmpO.matrix); tmpO.rotation.order='XYZ'; }

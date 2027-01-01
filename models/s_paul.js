@@ -14,7 +14,7 @@ window.SAGA={
   phi:{n:'빌립보 성문 밖 강가',k:'green',r:40,sp:[0,16],set:'river 0 -5 1; bigtree -9 2 1; bigtree 10 3 1; rock -5 0 1; rock 6 -1 1; city 0 40 1.2',pc:'olive oak olive oak',pop:'bird 7 0 0 9; sheep 4 -14 8 4',crowd:[],npc:[['sil',-2,7],['lyd',1.6,4.4,null,{c:'#2'}],['wo1',-1,3],['wo2',3.6,3.4]]},
   ppr:{n:'빌립보의 깊은 옥',k:'city',like:'prison',room:[12,11,4.4],rr:4,sp:[0,2.6],set:'mat -3 -3 1; chains -1 -2 1.2; bars 3.6 -4.6 1; jar 4 2 .8',npc:[['sil',-1.4,-1,null,{id:'sil2'}],['jail',1.2,.4,null,{c:'#2,@open',act:'kneel'}]]},
   caes:{n:'가이사랴 재판 자리',k:'city',like:'hall',room:[16,18,7],rr:7,sp:[0,6],set:'throne 0 -6 1; pillar -6 -4 6; pillar 6 -4 6; pillar -6 3 6; pillar 6 3 6; lampstand -3 -6 1; lampstand 3 -6 1',npc:[['agr',0,-3.4],['fes',2.6,-3]]},
-  port:{n:'항구',k:'shore',r:40,sp:[0,16],sea:14,snd:'waves',set:'ship 0 -22 1 90; boat -18 -17 1 30; planks 0 -12 1.2; house -14 8 6 5 3 1; house 15 10 6 5 3 3 1; sack 5 -6 1; bigjar -5 -6 1; bigbaskets -7 -3 1; net 9 -10 1.2',pc:'palms rocks palms',pop:'bird 9 0 -10 10',crowd:[[-6,2],[8,0],[-9,-4]],npc:[['cen',1.6,-2]]},
+  port:{n:'항구',k:'shore',r:40,sp:[0,16],sea:14,snd:'waves',set:'ship 0 -22 1 90; boat -18 -20.5 1 30; planks 0 -12 1.2; house -14 8 6 5 3 1; house 15 10 6 5 3 3 1; sack 5 -6 1; bigjar -5 -6 1; bigbaskets -7 -3 1; net 9 -10 1.2',pc:'palms rocks palms',pop:'bird 9 0 -10 10',crowd:[[-6,2],[8,0],[-9,-4]],npc:[['cen',1.6,-2]]},
   deep:{n:'큰 바다',k:'shore',r:30,sp:[0,10],sea:-30,set:'rock 0 -300 1',npc:[]},
   hold:{n:'로마로 가는 배 안',k:'shore',room:[16,20,6],rr:3.2,sp:[0,4],snd:'shipcreak',set:'hold 0 0 1; sack -2.8 -3 1.1; sack -2.4 -4 1; bigjar 2.8 -3 1; lampsmall 1.8 1.6 1; basket 2.8 2.6 1.2; breads -1 -2.4 1.2',npc:[['cen',1.4,-1,null,{id:'cen2'}]]},
   mal:{n:'멜리데 섬 바닷가',k:'shore',r:40,sp:[0,12],sea:16,snd:'waves',set:'bigfire 0 0 .5; planks 5 -13 1.3; planks -7 -14 1; rubble 9 -12 .8; house -15 8 6 5 3 1; house 15 10 6 5 3 3; bush -9 0; bush 9 3; dryroot 6 8',pc:'palms rocks palms rocks',pop:'bird 8 0 -8 10',crowd:[[-5,4],[5,5],[-8,8]],npc:[['isl',2.4,2]]},
@@ -69,7 +69,7 @@ window.SAGA={
 @1:11 ana=0 ana=held c:ana
 @1:12 cam:2.2,1.6,2.6,0,1.4,-.4,1.8,1.5,2.1,0,1.7,-1 ~holy:0:.5
 @1:13 ana=0 ana=kneel cam:2,1.5,2.4,0,1,0,1.6,1.4,1.9,0,1,0 ~harp:0:.4
-@1:14 fx:none to:rm,0,0 h13 &me,-.4,-.4,90,kneel &ana,3,2,-120 &jud,3.4,3,-130 ana>.5,-.4 cam:2.52,0.97,-2.35,-0.27,0.61,-0.4,2.24,0.97,-2.16,-0.28,0.61,-0.4 ~door:.1:.5 ~steps:.4:.4:3
+@1:14 fx:none to:rm,0,0 h13 &me,-.4,-.4,90,kneel &ana,3,2,-120 &jud,3.4,3,-130 ana>.5,-.4 cam:2.52,1.07,-2.35,-0.27,0.85,-0.4,2.24,1.07,-2.16,-0.28,0.85,-0.4 ~door:.1:.5 ~steps:.4:.4:3
 @1:15 ana@.5,-.4,-90 ana=give ana^me fx:glow,0,2.4,-1.4,3.4,.7 c:ana ~holy:.4:.5
 @1:16 ana=0 me=0 me=look cam:1.8,1.6,1.6,-.4,1.3,-.4,1.4,1.55,1.2,-.4,1.4,-.4 ~holy:0:.5:4 ~harp:0:.6:9
 - t3.4 fx:none -ana -jud to:phi,0,0 h9 &me,.6,-3.4,-90,raise me@.6,-3.4,-90,-.5 &ana,-.5,-3.4,90,give ana@-.5,-3.4,90,-.5 &man*4,0,1.4,1.6,180 cam:-3,2,-6.6,.1,1,-3,-2.6,1.8,-6,.1,1,-3 ~splash:.2:.8 ~river:0:.5`,

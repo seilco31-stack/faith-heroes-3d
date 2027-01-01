@@ -5,7 +5,7 @@ window.SAGA={
  A:{
   gath:{n:'이스라엘 언덕 마을',k:'hill',r:38,sp:[0,16],set:'house -10 -6 6 5 3.2 0 1; house 12 -8 6 5 3 3; house 18 7 5 5 3 3; well 6 4 1; fire -4 2; writing -6 0 1; bigtree 0 -16 1',pc:'olive wheat oak rocks olive',shop:[14,16],bed:[-14,2],pop:'goat 4 -14 16 5; hen 4 6 0 3; sheep 4 22 -6 5',crowd:[[9,10],[-6,10]],
    npc:[]},
-  joppa:{n:'욥바 항구',k:'shore',r:42,sp:[0,20],sea:14,snd:'waves',set:'ship 0 -22 1 90; boat -20 -17 1 30; boat 20 -18 1 -20; house -14 8 6 5 3 1; house 15 10 6 5 3 3 1; house 24 0 5 5 3 3; planks 0 -12 1.2; net -8 -10 1.2; net 9 -11 1.2; jar 6 -8; sack 5 -6 1; sack 6 -6.6 1; bigbaskets -6 -5 1; fire -10 2',pc:'palms rocks palms rocks palms',shop:[-6,12],bed:[-14,14],pop:'bird 9 0 -10 10; hen 3 10 6 3; camel 3 22 14 4',crowd:[[-6,2],[8,0],[10,-6],[-12,-6]],
+  joppa:{n:'욥바 항구',k:'shore',r:42,sp:[0,20],sea:14,snd:'waves',set:'ship 0 -22 1 90; boat -20 -20.5 1 30; boat 20 -21 1 -20; house -14 8 6 5 3 1; house 15 10 6 5 3 3 1; house 24 0 5 5 3 3; planks 0 -12 1.2; net -8 -10 1.2; net 9 -11 1.2; jar 6 -8; sack 5 -6 1; sack 6 -6.6 1; bigbaskets -6 -5 1; fire -10 2',pc:'palms rocks palms rocks palms',shop:[-6,12],bed:[-14,14],pop:'bird 9 0 -10 10; hen 3 10 6 3; camel 3 22 14 4',crowd:[[-6,2],[8,0],[10,-6],[-12,-6]],
    npc:[['merch',4,9],['cap',2,-9],['crew',-4,-8]]},
   hold:{n:'배 밑층',k:'shore',room:[16,20,6],rr:3.2,sp:[0,4],snd:'shipcreak',set:'hold 0 0 1; sack -2.8 -3 1.1; sack -2.4 -4 1; bigjar 2.8 -2.4 1; bigjar 2.9 -3.4 1; mat -.6 -1.6 1.2; lampsmall 1.8 1.6 1; basket 2.8 2.6 1.2; sack -2.9 3 1',npc:[['cap',1.4,-1,null,{id:'cap2',c:'@storm'}]]},
   sea:{n:'큰 바다',k:'dry',r:34,sp:[0,10],set:'',pc:'',deep:1,npc:[]},

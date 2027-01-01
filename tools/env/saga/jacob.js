@@ -132,7 +132,7 @@
 @3:12 h22 me=grab man=grab cam:3,1.7,3.4,.5,1.1,0,-1.4,1.6,3.6,.5,1.1,0 ~river:0:.4:9 ~cloth:.4:.7 ~cloth:2:.7 ~run:3.4:.3
 @3:13 h4 man=pushd me=slump cam:-2,1.5,2.6,.4,.9,0 shake ~thud:.4:.7
 @3:14 h5 man=0 me=kneel me@.2,0,90 c:man
-@3:15 me=pull quiet cam:1.9,1.7,1.4,.3,.8,0
+@3:15 me=pull quiet cam:1.9,1.8,1.4,0.3,1.04,0
 @3:16 man=raise cam:-.8,1.0,1.8,.8,1.5,0 fx:glow,1,3,-1,7,.6 ~holy:0:.6:9
 @3:17 quiet by:me cam:2,1.8,1.3,.2,.8,0
 @3:18 man=give cam:2.6,1.8,3,.5,1.0,0 ~harp:.4:.5

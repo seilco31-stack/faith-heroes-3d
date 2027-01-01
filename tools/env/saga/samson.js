@@ -98,7 +98,7 @@
 @2:18 cam:-3.4,2.0,4.2,1,1.2,.2
 @2:20 me=bound judah@-1.0,.6,60 judah=pull cam:2.8,1.6,2.8,0,1.1,0 ~rope:.2:.9 ~steps:2:.5
 @2:21 judah>-6,8 mans@-7,8 &guard*12,8,0,3,-90 guards>>4,0 me=raise/.6 cam:-3.2,1.7,3.6,1,1.2,0 fx:glow,0,4,0,8,.6 ~shout:0:.9 ~run:0:.6 ~snap:3.4:1 ~holy:3:.5
-@2:22 +bones=jb,.7,.4,.8 me=work cam:1.8,1.2,2.2,.3,.6,.2 ~bones:.6:.7
+@2:22 +bones=jb,.7,.4,.8 me=work cam:1.8,1.3,2.2,0.3,0.84,0.2 ~bones:.6:.7
 @2:23 me=raise jb!me guards=flee guards>>16,8 fx:dust cam:2.22,1.8,-1.46,0.13,1.52,0,2.01,1.79,-1.32,0.14,1.52,0 quake ~clash:.2:.7 ~shout:.5:.7 ~run:.6:.9 ~thud:1:.7
 @2:24 c:me quiet
 @2:25 -jb me=throw cam:3,1.8,3.4,0,1.1,0 ~thud:1:.5`,
@@ -134,7 +134,7 @@
 @3:16 me@-40,0,0 deli^20,30 deli=wave c:deli
 @3:17 &lord,2.6,2.2,220,give &guard*3,4,3.4,1.2,220 deli^lord cam:-2.4,1.8,3.6,1.6,1.1,1.2 ~coins:.6:.9 ~steps:0:.4:3
 @3:18 lord@6,6,220 guards@7,7 deli=sitg deli@.5,1.6,180 me@.5,.7,180 me=lie cam:2.6,1.5,2.4,.4,.4,.9 ~crickets:0:.5:6
-@3:19 &man2,-.5,1.0,90,work +hair,.1,.9,1 +knife=kf,0,0,1 kf!man2 cam:-1.9,1.2,2.4,.3,.4,.9 ~shear:.4:.8 ~shear:2.4:.7
+@3:19 &man2,-.5,1.0,90,work +hair,.1,.9,1 +knife=kf,0,0,1 kf!man2 cam:-1.9,1.3,2.4,0.3,0.64,0.9 ~shear:.4:.8 ~shear:2.4:.7
 @3:20 -man2 -kf deli=0 deli@1.8,1.6,-90 me=0 me@.4,.8,60 me=raise lord@3.4,1.4,-90 guards@4,2.6 c:me ~wind:0:.5:6
 @3:21 guards@1.4,1.0 me=bound guards=grab lord=point cam:-2.8,1.8,3.4,.8,1.1,.8 fo ~chain:.4:1 ~shout:.2:.5`,
   mill:`# at=-14,-14 clear=10 h=20

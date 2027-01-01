@@ -5,14 +5,14 @@
  P:{and:['안드레','m 5a7a8a - b','형님, 메시야를 만났어요!'],jes:['예수','m f0e8d4 - p0 b m7a3f38 h3a2416','나를 따라오너라.'],joh:['요한','m 6a8a6a - m3a5a3a','주님을 따르겠습니다.'],jam:['야고보','m 8a5a4a - b m4a3a5a','함께 갑시다.'],maid:['여종','w 7a6a5a b8a890','이 사람도 그와 함께 있었어요.'],kin:['말고의 친척','m 5a4a4a 6a5a4a b','어디서 본 얼굴인데…'],mag:['막달라 마리아','w 8a4a5a c8a07a','주님이 무덤에 안 계셔요!'],mal:['말고','m 6a5a6a 4a3a3a b','아, 내 귀!'],jud:['유다','m 5a5a4a 3a3a2a b','……'],par:['바대 사람','m 4a7a7a 8a5a2a b m2a4a4a a c9a03a','우리 고향 말로 들린다!'],egy:['애굽 사람','m f0ead8 - a 2a6a8a','하나님의 큰일을 말하는구나!'],lame:['못 걷는 사람','m 8a7a5a 6a5a3a b','한 푼만 주십시오.'],ser:['고넬료의 하인','m 9a5a3a -','백부장께서 보내셨습니다.'],cor:['고넬료','m 8a2a22 - m6a1f1a a c9a03a','주의 말씀을 듣기 원합니다.'],angel:['주의 사자','m ffffff - p0 ae2c878','급히 일어나라.'],rho:['로데','k c08a7a e8d0b0','누구세요?'],mom:['마리아','w 6a5a7a e0d4bc','쉬지 않고 기도하고 있어요.'],disc:['제자','m 7a6a4a - b','기도합시다.']},
  guard:{tunic:0x7a2a22,cover:0x8a8a92,sash:0xc9a03a},
  A:{
-  lake:{n:'갈릴리 호숫가',k:'shore',sea:20,r:46,sp:[0,8],set:'boat -6 -16 1 15; boat 5 -17 1 -10; net -2 -8 1.4; net 4 -8 1.2; house -16 8 6 5 3 1; house 16 9 6 5 3 3; fishes 7 -9 1.4; basket 8 -8.6; fire -4 -4; bush -10 -4',pc:'palms cart palms rocks',shop:[8,14],bed:[-16,14],pop:'bird 9 0 -8 10; hen 3 10 6 3',crowd:[[-8,2],[8,1],[-5,10],[10,-3]],npc:[['and',2,3,null,{c:'#1,!met'}],['jes',0,-9,null,{c:'#1,@met,!caught'}],['jes',1.6,-6,null,{id:'jes4',c:'#2,@dawn'}]]},
+  lake:{n:'갈릴리 호숫가',k:'shore',sea:10,r:46,sp:[0,8],set:'boat -6 -18.6 1 15; boat 5 -19.4 1 -10; net -2 -8 1.4; net 4 -8 1.2; house -16 8 6 5 3 1; house 16 9 6 5 3 3; fishes 7 -9 1.4; basket 8 -8.6; fire -4 -4; bush -10 -4',pc:'palms cart palms rocks',shop:[8,14],bed:[-16,14],pop:'bird 9 0 -8 10; hen 3 10 6 3',crowd:[[-8,2],[8,1],[-5,10],[10,-3]],npc:[['and',2,3,null,{c:'#1,!met'}],['jes',0,-9,null,{c:'#1,@met,!caught'}],['jes',1.6,-6,null,{id:'jes4',c:'#2,@dawn'}]]},
   phil:{n:'가이사랴 빌립보',k:'green',r:38,sp:[0,14],set:'rock -6 -12 3; rock 0 -14 3.6; rock 7 -12 3; cave 0 -10 1.2; river 0 -4 .5; bigtree -12 2 1; bigtree 13 3 1; bush 5 -2',pc:'oak olive oak rocks',pop:'bird 7 0 0 9; goat 4 -14 8 4',crowd:[],npc:[['jes',.6,3,null,{id:'jes2',c:'#1,@boat'}],['joh',-2,3.6],['and',2.6,4,null,{id:'and2'}]]},
   up:{n:'다락방',k:'town',like:'dhouse',room:[14,12,4],rr:5,sp:[0,3.6],set:'longtable 0 -3 .9; lampstand -5 -4 1; lampstand 5 -4 1',npc:[['jes',.6,-.4,null,{id:'jes3',c:'#2,@wash'}],['joh',-3,.4,null,{id:'joh3'}],['jam',3,.6,null,{id:'jam3'}]]},
   geth:{n:'겟세마네 동산',k:'green',r:36,sp:[0,14],set:'bigtree -6 -4 .9; bigtree 7 -5 .9; bigtree -9 5 .9; bigtree 10 4 .9; rock 0 -5 1.4; press 5 6 1',pc:'olive oak olive oak',npc:[]},
   yard:{n:'대제사장 집 뜰',k:'city',r:30,sp:[0,12],set:'house 0 -14 12 7 4.4 0 1; wall -16 -10 -16 14 4; wall 16 -10 16 14 4; bigfire 0 0 .5; pillar -4 -8 4; pillar 4 -8 4; torch -4 -7; torch 4 -7; bigjar -9 -6; stairs -8 -9 1',pc:'columns stall columns',npc:[['maid',2,1.6,null,{c:'#2,!deny1'}],['kin',-2,1.4,null,{c:'#2,@deny1'}]]},
   gar:{n:'동산의 무덤',k:'green',r:34,sp:[0,14],set:'tomb 0 -9 1.2; rollstone 4.6 -6.4 1.1; bigtree -9 2 .9; bigtree 10 4 .9; bush -4 -3; bush 6 0',pc:'olive oak olive',pop:'bird 8 0 0 8',npc:[['mag',1.6,8]]},
   jer:{n:'예루살렘 거리',k:'city',r:46,sp:[0,20],set:'temple 0 -26 1; wall -30 -6 -4 -6 4.4; wall 4 -6 30 -6 4.4; gate 0 -6 4.6 5.4; house -14 10 7 6 3.4 1 1; house 15 10 7 6 3.4 3 1; well 8 4 1; pillar -5 -4 4.6; pillar 5 -4 4.6',pc:'palms stall palms columns',shop:[12,20],bed:[-14,18],pop:'bird 8 0 6 10; hen 3 8 18 3',crowd:[[-6,6],[7,8],[-4,14],[9,14]],npc:[['par',1.6,8,null,{c:'#3,!bapt'}],['egy',-2,8.6,null,{c:'#3,!bapt'}],['lame',2.8,-3,null,{c:'#3,@bapt,!leap',act:'sitg'}]]},
-  jop:{n:'욥바, 무두장이 시몬의 집',k:'shore',sea:22,r:40,sp:[0,14],set:'house 0 -4 9 7 3.4 0; stairs 6.4 -2 1.2; net -6 4 1.2; boat -12 -17 1; jar 5 1; mat -5 -1',pc:'palms rocks palms',pop:'bird 8 0 -8 10',crowd:[[-8,8],[9,8]],npc:[['ser',1.6,3,null,{c:'#3,@vis'}]]},
+  jop:{n:'욥바, 무두장이 시몬의 집',k:'shore',sea:22,r:40,sp:[0,14],set:'house 0 -4 9 7 3.4 0; stairs 6.4 -2 1.2; net -6 4 1.2; boat -12 -31 1; jar 5 1; mat -5 -1',pc:'palms rocks palms',pop:'bird 8 0 -8 10',crowd:[[-8,8],[9,8]],npc:[['ser',1.6,3,null,{c:'#3,@vis'}]]},
   corn:{n:'고넬료의 집',k:'city',like:'hall',room:[14,16,6],rr:6,sp:[0,5],set:'pillar -5 -4 5; pillar 5 -4 5; lampstand -4 -6 1; lampstand 4 -6 1; table 5 4 .8',npc:[['cor',1,-.6]]},
   pris:{n:'헤롯의 옥',k:'city',like:'prison',room:[9,9,4],rr:2.8,sp:[0,1.5],set:'mat 0 -1.6 1.2; jar 2.6 -2.6 .8',npc:[]},
   mark:{n:'마리아의 집 앞',k:'town',r:32,sp:[0,12],set:'house 0 -5 9 7 3.6 0 1; wall -14 -1 -1.6 -1 2.8; wall 1.6 -1 14 -1 2.8; gates 0 -1 1; house -14 10 6 5 3 1; house 14 9 6 5 3 3; well 6 6 1; torch -2.4 0; torch 2.4 0',pc:'olive palms cart',npc:[]},
@@ -65,7 +65,7 @@
   teach:`# area=lake at=0,-8 clear=0 h=8.6 hide=boat
 & me -2 0 170 work; and -3.4 .4 160 work; jes 0 5 180; man*14 1 9 3 180; woman*6 -4 8 1.8 170
 @1:7 jes>0,2 mans>1,6 womans>-3,5.4 cam:-4,2.4,-4,0,1.3,4,-4.4,2.4,-3.4,0,1.3,3 ~murmur:0:.6:8 ~waves:0:.5:8
-@1:8 +boat=b1,0,-6,1.1,20 +boat=b2,5,-6.4,1,-10 cam:3,2.2,4,-.6,.9,-2,2.6,2,3.4,-.6,.9,-3 ~waves:0:.6 ~cloth:.4:.4
+@1:8 fx:flat,-.6 +boat=b1,-.6,-10.6,1.1,20 +boat=b2,5,-11,1,-10 cam:3,2.2,4,.4,.9,-5,2.6,2.2,2.4,.4,.9,-6 ~waves:0:.6 ~cloth:.4:.4
 @1:9 -b1 -b2 +boat=b3,0,-12,1.15,0 jes@0,-12.4,0,.65 jes=sit me@.7,-11.4,-160,.65 me=0 me=look and@-.7,-11.2,160,.65 and=0 mans@0,-1.6,180 mans=sitg womans@-3.4,-1.4,170 womans=sitg cam:-4.4,3,.6,0,1.2,-10,-3.8,2.6,-1,0,1.3,-11 ~waves:0:.5:9 ~harp:0:.4`,
   catch:`# area=lake at=0,0 clear=0 h=9 hide=boat
 & me .5 -20.4 160 pull; jes 0 -21.6 0; and -.6 -20 180 pull; jam 6 -20.4 180 pull; joh 6.4 -19 180 pull
@@ -164,7 +164,7 @@
 & me 0 -5 150; joh -1.4 -5.4 130; and 1.4 -5.4 -150
 @2:42 me=point c:me ~waves:0:.5
 @2:43 h5.6 fx:flat,-.6 +boat=bt,0,-24,1.1 me@.5,-23.6,180,.65 me=0 me=pull joh@-.6,-24.4,180,.65 joh=slump -and cam:-5,3,-16,0,1.2,-24,-4.4,2.8,-17,0,1.2,-24 ~waves:0:.7:9 ~oar:.6:.4
-@2:44 h6.6 &jes,0,-13.6,180,point me=0 me=throw +net=n1,1.8,-24.6,1.2,0,.1 +fishes=f1,1.9,-24.6,1.8,0,.12 cam:-2.4,2,-10.6,0,1.3,-14,-2,2.2,-10,0,1.3,-18 ~waves:0:.6:9 ~splash:3:.8 ~birds:0:.5
+@2:44 h6.6 &jes,0,-12.6,180,point me=0 me=throw +net=n1,1.8,-24.6,1.2,0,.1 +fishes=f1,1.9,-24.6,1.8,0,.12 cam:-2.4,2,-10.6,0,1.3,-14,-2,2.2,-10,0,1.3,-18 ~waves:0:.6:9 ~splash:3:.8 ~birds:0:.5
 @2:45 joh=0 joh^0 joh=point cam:1.8,2.4,-20.4,-.4,1.6,-24.2,1.5,2.3,-20.8,-.4,1.65,-24.2 ~harp:0:.4
 @2:46 me=0 me@.4,-20.8,0,-.55 me>.2,-16 >> cam:3,1.8,-14.6,.3,.8,-20,2.6,1.7,-14,.2,.8,-17 ~splash:.1:1 ~splash:1.4:.6 ~waves:0:.6
 @2:47 -bt -n1 -f1 to:lake,0,-6 &jes,0,-.8,0 jes=0 jes=sitg &me,1.4,.2,-90 me=0 &joh,-1.4,.3,90 joh=0 &and,.6,1.6,190 &jam,-.7,1.6,170 +bigfire=fr,0,.4,.35 +fishes=fs,.6,.5,.8,0,.08 +breads=br,-.6,.5,.8 cam:-3,1.9,3.8,0,.9,.2,-2.5,1.8,3.1,0,.9,.2 ~fire:0:.7:8 ~waves:0:.4:9

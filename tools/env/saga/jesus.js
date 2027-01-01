@@ -7,7 +7,7 @@
  A:{
   jor:{n:'요단 강',k:'green',r:44,sp:[0,20],set:'river 0 -4 1; rock -12 5 1.7; rock 13 6 1.5; bush -7 3.6; bush 8 3.4; bigtree 18 10 1; figtree -14 14 1; tentbig 16 18 1',pc:'palms rocks palms olive rocks',shop:[-12,22],bed:[16,18.6],pop:'bird 8 0 -2 10; goat 3 20 18 4',crowd:[[-6,8],[6,9],[-9,11],[10,12],[-3,14]],npc:[['john',2,3,null,{c:'#1,!bap'}],['nath',-3,10,null,{c:'#1,@win'}]]},
   wil:{n:'유대 광야',k:'wild',r:42,sp:[0,16],set:'rock 8 -8 2; rock 14 2 1.8; rock -14 4 1.7; cave -9 -11 1.2; stonepile -3 -2 .8; stonepile 4 3 .7; rock 0 -16 2.4',pc:'rocks acacia rocks rocks',shop:[14,12],bed:[-9,-7],pop:'lion 1 14 -14 3; goat 4 -14 14 5; bird 5 0 0 9',npc:[]},
-  lake:{n:'갈릴리 호숫가',k:'shore',sea:20,r:46,sp:[0,8],set:'boat -6 -16 1 15; boat 5 -17 1 -10; net -2 -8 1.4; net 4 -8 1.2; house -16 8 6 5 3 1; house 16 9 6 5 3 3; fishes 7 -9 1.4; basket 8 -8.6; fire -4 -4 ; bush -10 -4',pc:'palms cart palms rocks',shop:[8,14],bed:[-16,14],pop:'bird 9 0 -8 10; hen 3 10 6 3',crowd:[[-8,2],[8,1],[-5,10],[10,-3]],npc:[['pet',-2,-10,null,{c:'#1,!caught'}],['jai',3,2,null,{c:'#2,@calm'}],['pet',2,-6,null,{id:'pet3',c:'#3,@seen'}]]},
+  lake:{n:'갈릴리 호숫가',k:'shore',sea:10,r:46,sp:[0,8],set:'boat -6 -18.6 1 15; boat 5 -19.4 1 -10; net -2 -8 1.4; net 4 -8 1.2; house -16 8 6 5 3 1; house 16 9 6 5 3 3; fishes 7 -9 1.4; basket 8 -8.6; fire -4 -4 ; bush -10 -4',pc:'palms cart palms rocks',shop:[8,14],bed:[-16,14],pop:'bird 9 0 -8 10; hen 3 10 6 3',crowd:[[-8,2],[8,1],[-5,10],[10,-3]],npc:[['pet',-2,-10,null,{c:'#1,!caught'}],['jai',3,2,null,{c:'#2,@calm'}],['pet',2,-6,null,{id:'pet3',c:'#3,@seen'}]]},
   mt:{n:'산 위의 말씀',k:'green',r:42,sp:[0,18],set:'rock 0 -10 1.8; rock -5 -11 1.3; rock 5 -12 1.4; bigtree -14 -2 1; bigtree 15 0 1; bush 4 -6',pc:'olive oak olive wheat',shop:[14,16],bed:[-14,3],pop:'bird 7 0 0 9; sheep 5 -16 12 5',crowd:[[-6,0],[6,0],[-3,4],[4,5],[-8,6],[8,7],[0,8]],npc:[['sick',4,14,null,{c:'#2,@taught,!clean'}],['lad',2,2,null,{c:'#2,@walk'}],['phi',-2,3,null,{id:'phi2',c:'#2,@walk'}]]},
   cap:{n:'가버나움',k:'town',r:42,sp:[0,18],set:'house 0 -10 9 7 3.6 0 1; house -14 -2 6 5 3 1 1; house 15 -4 6 5 3 3; house 14 12 6 5 3 3; house -15 12 5 5 3 1; well 6 5 1; fire -6 3; bigtree -6 16 1',pc:'cart olive stall palms',shop:[8,18],bed:[-14,4],pop:'hen 4 4 8 3; bird 5 0 4 8',crowd:[[-7,4],[8,3],[-4,10],[9,9],[3,9]],npc:[['cent',2,3,null,{c:'#2,@clean,!word'}]]},
   jeri:{n:'여리고',k:'town',r:38,sp:[0,16],set:'sycam 3 -4.6 1; house -12 -6 7 6 3.4 1 1; house 14 -6 6 5 3 3; house 13 10 5 5 3 3; well -6 6 1',pc:'palms stall palms cart',shop:[-10,16],bed:[14,0],pop:'hen 3 6 8 3; bird 5 0 4 8',crowd:[[-5,2],[7,2],[-3,7],[8,6],[0,-8]],npc:[['zac',3.6,1.6,null,{c:'#3,!zdone'}]]},
@@ -56,8 +56,8 @@
 @1:2 john=0 mans=look &me,9,6,-110 me>3,.4 cam:-3,2,-3.4,3,1.3,2,-2.6,1.9,-3,2.4,1.3,1 ~steps:0:.5:7 ~harp:.4:.5:8`,
   bap:`# area=jor at=0,0 clear=12 h=10
 & me .5 0 -90; john -.5 0 90 give; man*8 2 7 2.6 180
-@1:5 me@.5,0,-90,-.6 john@-.5,0,90,-.6 me@.5,0,-90,-.5/.25 me=raise/.25 fx:glow,.3,7,-3,12,1 +dove=dv,2.4,-1.6,1,-60,5 dv>.5,0,1.7 cam:-3,1.5,3.4,.2,1.05,0,-2.6,1.3,3,.2,1.3,0 ~splash:.3:.7 ~holy:.4:.9:9 ~river:0:.4:9
-@1:6 john=0 john=clasp cam:-2.42,1.05,1.95,0.36,0.68,0,-2.14,1.04,1.76,0.38,0.68,0 ~holy:0:.9:8 ~harp:.2:.5
+@1:5 me@.5,0,-90,-.6 john@-.5,0,90,-.6 me@.5,0,-90,-.5/.25 me=raise/.25 fx:glow,.3,7,-3,12,1 +dove=dv,2.4,-1.6,.75,-60,5 dv>.5,0,1.7 cam:-3,1.5,3.4,.2,1.05,0,-2.6,1.3,3,.2,1.3,0 ~splash:.3:.7 ~holy:.4:.9:9 ~river:0:.4:9
+@1:6 john=0 john=clasp cam:-2.6,1.05,-1.9,.1,.72,0,-2.2,1.0,-1.6,.1,.74,0 ~holy:0:.9:8 ~harp:.2:.5
 @1:7 -dv -john -mans fx:none to:wil,0,8 &me,0,2,180 me=0 me>0,-8 cam:-3.4,2.2,6,0,1.3,1,-3.4,2.4,5,0,1.3,-5 ~wind:0:.8:8 ~steps:0:.4:6`,
   fast:`# area=wil at=0,0 clear=8 h=19
 & me 0 0 180 kneel
@@ -178,7 +178,7 @@
 @3:14 me=0 me=kneel me^pet cam:2.8,1.5,1.4,1,.9,.1,2.4,1.4,1.1,1,.9,.1
 @3:15 -ln -bs me@0,-.6,0 me=0 me=give c:me ~harp:0:.4
 @3:16 +breads=bb,0,.1,.7 me=0 me=raise cam:-2,1.7,2.4,0,1.2,-.4,-1.6,1.6,1.9,0,1.25,-.4 ~harp:0:.6:9
-@3:17 -bb +cup=cp,.2,-.15,1.5,0,1.15 me=0 me=held cam:1.6,1.6,1.8,0,1.3,-.5,1.3,1.5,1.4,0,1.35,-.5 ~harp:0:.6:9
+@3:17 -bb +cup=cp,.12,-.1,.5,0,1.2 me=0 me=give cam:1.6,1.6,1.8,0,1.3,-.5,1.3,1.5,1.4,0,1.35,-.5 ~harp:0:.6:9
 @3:18 -cp me=0 me=give cam:3.6,2.2,3.6,0,1,.4,3,2,3,0,1.1,.2 ~harp:0:.7:9`,
   pray:`# at=0,-2 clear=10 h=18.8
 & me 0 6 180; pet 1.4 7 180; joh -1.4 7 180; jam 0 7.8 180
