@@ -7,6 +7,7 @@ p.on('pageerror',e=>console.log('E',e.message.slice(0,300),(e.stack||'').split('
 await p.addInitScript(()=>{try{localStorage.setItem('bible-char','moses')}catch(e){};let q=[],T=1000;window.requestAnimationFrame=f=>{q.push(f);return q.length};window.__nr=1;window.sim=n=>{window.__nr=1;for(let i=0;i<n;i++){T+=33;const c=q;q=[];c.forEach(f=>f(T))}};window.draw=()=>{window.__nr=0;T+=1;const c=q;q=[];c.forEach(f=>f(T));window.__nr=1}});
 await p.goto('http://localhost:8123/game/index.html#dev');await p.waitForTimeout(3000);await p.evaluate(()=>{sim(3);const s=document.createElement('style');s.textContent='body *{visibility:hidden!important} .artc{visibility:visible!important}';document.head.appendChild(s);document.querySelector('#view canvas').classList.add('artc')});
 await p.addScriptTag({content:fs.readFileSync(__dirname+'/artpage.js','utf8')});
+await p.evaluate(()=>Promise.all(['sheep','goat','camel','donkey','horse','cow','cowthin','deer','wolf','fox','hen','dove','raven','snake','whale','elephant','lion'].map(k=>k==='lion'?(__dev.bst().make('lion'),new Promise(r=>setTimeout(r,2500))):new Promise(r=>__dev.bst().need(k,r)))));
 let L=await p.evaluate(([k,f])=>ART.list(k,f),[kind,flt||'']);L=L.filter((_,i)=>i%pn===pi);
 for(const n of L){try{await p.evaluate(([k,n])=>ART.make(k,n),[kind,n]);await p.evaluate(()=>{sim(ART.pre||24);draw();return 1});await p.screenshot({path:`tmp/art/${n}.png`})}catch(e){console.log('X',n,String(e).slice(0,200))}}
 console.log(kind,L.length);await b.close()})()

@@ -175,4 +175,4 @@ var MT=(function(){
 })();
 if(MT&&!started){ scheduleLobby(); }
 function scheduleLobby(){ setTimeout(function(){ if(!started) MT.show(); },0); }
-if(DEVMODE&&window.__dev){ window.__dev.MT=MT; window.__dev.FACE=FACE; window.__dev.beastModel=function(o,k){ attachModel(o,k,k==='wolf'?1:1.5,k==='wolf'?wolfClip:null); modelRigs.pop(); return !!o.model; }; window.__dev.STG=STG; window.__dev.RW=RW; }
+if(DEVMODE&&window.__dev){ window.__dev.MT=MT; window.__dev.FACE=FACE; window.__dev.beastModel=function(o,k){ attachModel(o,k,k==='wolf'?1:1.5,null); modelRigs.pop(); return !!o.model; }; window.__dev.STG=STG; window.__dev.RW=RW; }

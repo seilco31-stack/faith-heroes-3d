@@ -71,3 +71,10 @@
 - 붙박이 `pillar x z H` 의 세 번째 값은 높이다. `bed` = 바닥 자리, `bedw` = 나무 침상. 눕는 자세는 머리가 등 쪽으로 간다: 베개가 −z 쪽이면 각도 0, 좌표는 발 자리.
 - `cam:` 자리가 벽이나 나무 속이면 넓은 화면으로 바뀌고 "카메라 막힘" 이 찍힌다: `sv4.sh 이름…`. 몇 순간만 모아 보기: `tst.sh 출력.jpg "인물 장면 N.T" …`.
 - build.py 가 "없는 소품 / 없는 붙박이" 를 찍으면 그 물건은 화면에 없는 것이다. 출력 전체를 볼 것.
+
+## 진짜 짐승 (2027-01-01 밤)
+- 짐승 16가지는 `models/real_<이름>.js`(window.REAL.<이름>) 하나씩이고 쓸 때만 받는다. 받기 전에는 잠깐 비어 있거나 예전 모습. 출처 표시는 models/CREDITS.txt(만드는 곳은 mkrel.py).
+- 만드는 도구는 tools/real: ext.py(glb 풀기) → norm.py(방향·크기) → `python3 rig.py 이름…`(뼈대·무게·묶기) / chain.py(뱀, 큰 물고기) / elephant.py(손으로 빚은 코끼리). 색·모양 손질은 tone.py의 pre_/post_/img_이름.
+- 쓰는 법: `BST.make('sheep')`, 장면 글의 `fox=f1 x z 크기 각도`, `BST.prop(...)`, `attachModel(o,'wolf',…)` 모두 진짜 짐승이 나온다. `BST.need(이름,함수)`로 미리 받기, `BST.saddle(R)`로 낙타 안장.
+- 가까이 보기: `node bt.js 출력.jpg "camel:lie:0:pack" …`. 그림(art.js)은 모델을 모두 받은 뒤 그린다. `window.__oldBeast=1`이면 예전 모습.
+- 양의 털색을 덧칠하는 wool()은 진짜 양에 쓰지 않는다(하얗게 날아감).

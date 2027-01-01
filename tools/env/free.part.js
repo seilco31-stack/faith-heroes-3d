@@ -38,12 +38,12 @@ var FR=null;
       s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP; uniform sampler2D uNoise;\nfloat fur(vec3 p){ return texture2D(uNoise,p.xy).g*.4+texture2D(uNoise,p.yz+.37).g*.4+texture2D(uNoise,p.zx*1.7).g*.2; }')
         .replace('#include <map_fragment>','vec3 fp=vOP*'+scale.toFixed(3)+'; float fv=fur(fp); diffuseColor.rgb*=1.0+(fv-.5)*'+amp.toFixed(2)+';')
         .replace('#include <normal_fragment_maps>','{ vec3 dpx=dFdx(-vViewPosition), dpy=dFdy(-vViewPosition); float hx=dFdx(fv), hy=dFdy(fv); vec3 r1=cross(dpy,normal), r2=cross(normal,dpx); float det=dot(dpx,r1); vec3 gr=sign(det)*(hx*r1+hy*r2); normal=normalize(abs(det)*normal-'+bump.toFixed(3)+'*gr); }'); }; m.needsUpdate=true; };
-  function dress(d){ var o=d.g; o.traverse(function(e){ if(!e.isMesh||!e.material||!e.material.name) return; var m=e.material=e.material.clone(), n=m.name; m.color.multiplyScalar(n==='Main'?1.05:1); if(n==='Main'||n==='Main_Light'||n==='Main_Dark') m.color.lerp(new THREE.Color(.36,.27,.18),n==='Main'?.45:.2); if(!/Eye|Hoov/.test(n)) RW.fur(m,1.9,.5,.02); });
-    var h=new THREE.Group(); d.g.add(h); d.sad=h; var ge=new THREE.CylinderGeometry(.36,.36,.72,18,1,true,-Math.PI*.62,Math.PI*1.24); ge.rotateX(Math.PI/2); ge.rotateZ(Math.PI); var bl=mesh(ge,saddleM,0,.93,.10,h); bl.scale.set(.80,.92,.86);
-    RW.model('basket',function(p){ [-1,1].forEach(function(s){ p.forEach(function(q){ var b=new THREE.Mesh(q.geo,q.mat); b.castShadow=true; b.scale.setScalar(1.15); b.position.set(s*.36,.60,-.10); h.add(b); }); }); }); }
+  /* 안장 깔개는 등뼈에 붙여 걸음을 따라 흔들리게 */
+  function dress(d){ var h=new THREE.Group(); d.g.add(h); d.sad=h; var ge=new THREE.CylinderGeometry(.27,.30,.62,20,1,true,-Math.PI*.60,Math.PI*1.2); ge.rotateX(Math.PI/2); ge.rotateZ(Math.PI); var bl=mesh(ge,saddleM,0,.79,-.12,h); bl.scale.set(.86,.90,1);
+    RW.model('basket',function(p){ [-1,1].forEach(function(s){ p.forEach(function(q){ var b=new THREE.Mesh(q.geo,q.mat); b.castShadow=true; b.scale.setScalar(1.15); b.position.set(s*.34,.52,-.16); h.add(b); }); }); }); }
   if(window.ANIMAL_GLB&&ANIMAL_GLB.donkey) (function(){ var b=atob(ANIMAL_GLB.donkey), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); ANIMAL_GLB.donkey=null;
     new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ var bx=new THREE.Box3().setFromObject(gl.scene); MODELS.donkey={scene:gl.scene,clips:gl.animations,h:Math.max(.01,bx.max.y-bx.min.y),minY:bx.min.y};
-      [[-8.4,24.6,1.9],[18.6,-12.2,-1.2]].forEach(function(q){ var d=makeDonkey(q[0],q[1],q[2]); attachModel(d,'donkey',1.62,donkeyClip); dress(d); }); }); })();
+      [[-8.4,24.6,1.9],[18.6,-12.2,-1.2]].forEach(function(q){ var d=makeDonkey(q[0],q[1],q[2]); attachModel(d,'donkey',1.85,donkeyClip); dress(d); d.sad.scale.setScalar(1.14); }); }); })();
   FR.donkeys=DK;
   function mount(d){ if(water||FR.carry){ showHint('손에 든 것을 먼저 내려놓으세요',2); return; } FR.act=null; FR.ride=d; P.x=d.x; P.z=d.z; P.face=d.face; sfx('step'); SND.fx('donkey',{g:.5}); showHint('나귀를 탔습니다. Shift(달리기)로 힘껏 달려 보세요'.replace('Shift(달리기)',isTouch?'달리기':'Shift'),3); }
   function dismount(q){ var d=FR.ride; if(!d) return; FR.ride=null; d.x=P.x; d.z=P.z; d.face=P.face; P.x+=Math.cos(P.face)*.9; P.z-=Math.sin(P.face)*.9; d.hx=d.x; d.hz=d.z; if(!q) sfx('step'); }
@@ -190,13 +190,13 @@ var FR=null;
   };
   /* 다윗의 자세 */
   var LY=null; var hook=function(){ var np=player.newPose; if(!np||np.fr) return; player.newPose=function(dt){ var D=window.__david, W=D.W, y=0, t=last*.001; np(dt);
-      if(FR.ride){ y=.60+S(player.phase*1.0)*.012*Math.min(1,P.speed); W.pose(0,0,t); W.rot('LeftUpLeg',-1.05,0,.52); W.rot('RightUpLeg',-1.05,0,-.52); W.rot('LeftLeg',1.0); W.rot('RightLeg',1.0); W.rot('Spine',.10+Math.min(.22,P.speed*.022)); W.rot('LeftArm',-.45,0,-.62); W.rot('RightArm',-.45,0,.62); W.rot('LeftForeArm',-.55,-.2); W.rot('RightForeArm',-.55,.2); }
+      if(FR.ride){ y=.47+S(player.phase*1.0)*.012*Math.min(1,P.speed); W.pose(0,0,t); W.rot('LeftUpLeg',-1.05,0,.52); W.rot('RightUpLeg',-1.05,0,-.52); W.rot('LeftLeg',1.0); W.rot('RightLeg',1.0); W.rot('Spine',.10+Math.min(.22,P.speed*.022)); W.rot('LeftArm',-.45,0,-.62); W.rot('RightArm',-.45,0,.62); W.rot('LeftForeArm',-.55,-.2); W.rot('RightForeArm',-.55,.2); }
       else if(FR.carry){ W.rot('LeftArm',-.75,0,-.35); W.rot('RightArm',-.75,0,.35); W.rot('LeftForeArm',-1.75); W.rot('RightForeArm',-1.75); W.rot('Spine1',.10); }
       else if(FR.act==='reach'){ W.rot('RightArm',-1.25,0,.35); W.rot('RightForeArm',-.35); W.rot('Spine1',.12); }
       else if(FR.act==='pray') y=VL.pose(W,'kneel',t,true);
       else if(player.act) y=VL.pose(W,player.act,t,true); else if(FR.act) y=VL.pose(W,FR.act,t,true);
       y+=VL.lift(player.g,player.act||(FR.act==='pray'?'kneel':FR.act),D); D.m.position.y=y; D.m.position.z=FR.ride?-.10:0; D.m.rotation.x=player.tilt!=null?player.tilt:(FR.act==='lie'||player.act==='lie')?-Math.PI/2:0; if(FR.carry||FR.act==='lie') backLyre.visible=false; WMESH.staff.parent.visible=!(FR.ride||FR.carry||FR.act||(player.act&&player.act!=='talk'&&player.act!=='raise')); }; player.newPose.fr=1; };
-  function wool(){ sheep.forEach(function(s){ if(!s.model||s.wool) return; s.wool=1; s.g.traverse(function(e){ if(!e.isMesh||!e.material||!e.isSkinnedMesh) return; var m=e.material=e.material.clone(); if(m.name==='White'){ m.color.setRGB(.50,.43,.33); RW.fur(m,1.7,1.2,.018); } else RW.fur(m,2.2,.6,.02); }); }); }
+  function wool(){ sheep.forEach(function(s){ if(!s.model||s.wool||s.model.R) return; s.wool=1; s.g.traverse(function(e){ if(!e.isMesh||!e.material||!e.isSkinnedMesh) return; var m=e.material=e.material.clone(); if(m.name==='White'){ m.color.setRGB(.50,.43,.33); RW.fur(m,1.7,1.2,.018); } else RW.fur(m,2.2,.6,.02); }); }); }
   var _mu=modelsUpdate; modelsUpdate=function(dt){ hook(); wool(); _mu(dt); };
   if(DEVMODE&&window.__dev) { window.__dev.FR=FR; window.__dev.sheep=function(){ return sheep; }; }
 })();
