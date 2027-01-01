@@ -89,3 +89,7 @@
 - 열 재앙은 `story1.part.js` S.plagues 에 11컷. 위쪽 표시는 `tag(n,글)`. 셋째~여섯째 글은 2D 글자와 똑같아서 2D 녹음을 쓴다(다섯째·여섯째는 2D 한 줄을 반으로 나눔, lines.json 의 part).
 - 설정은 `set.part.js`(SET, 저장 키 bible3d-set). 소리 갈래별 크기는 index.html 의 `voln('vo'|'mus'|'fx'|'amb')` 를 거친다. 새 소리를 AU.master 에 바로 잇지 말 것. 화질은 `VL.quality`, 전체 화면은 `full.part.js` 의 FULL.
 - 인물 카드: meta.part.js heroFace/heroCard, 장 끝 카드는 putCard. 시험: `meta/settest.js`(진짜 터치), 결과 창은 `__dev.res('moses',0)`.
+
+## 공개판 확인 (2027-01-01 사고)
+- 12-31 저녁(2bfcd67)부터 `if(DEVMODE…) a; __dev.b=…` 한 줄 때문에 개발 모드가 아닌 실제 사이트에서만 스크립트가 중간에 멈춰 로비·카드·설정·미니게임이 통째로 안 떴다. 시험은 모두 `#dev` 로 해서 몰랐고, 사이트 파일이 같은지만 견줬다.
+- `__dev` 를 쓰는 줄은 반드시 `if(DEVMODE&&window.__dev){ … }` 로 감싼다. ship.sh 가 올리기 전에 `relcheck.js` 로 공개판을 휴대폰 크기로 열어 보고, 오류가 있으면 멈춘다. 올린 뒤에도 사이트 주소로 `node relcheck.js 주소` 를 돌린다.

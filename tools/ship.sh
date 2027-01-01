@@ -1,6 +1,7 @@
 #!/bin/bash
 # ship.sh "메시지": 완성본을 3D 저장소(main)와 공유 폴더에 저장한다
 set -e; cd ~/g3d; (cd env && python3 build.py); python3 mkrel.py
+(cd rel && exec python3 -m http.server 8124 >/dev/null 2>&1) & SV=$!; sleep 1; node relcheck.js || { kill $SV; echo '공개판에 오류가 있어 올리지 않음'; exit 1; }; kill $SV
 R=~/repo3d; cd $R; git fetch -q; git checkout -q -B main origin/main 2>/dev/null || { git stash -q; git checkout -q -B main origin/main; }
 python3 ~/g3d/mirror.py ~/g3d/rel/models models; python3 ~/g3d/mirror.py ~/g3d/rel/audio audio source.txt; python3 ~/g3d/mirror.py ~/g3d/rel/music music; python3 ~/g3d/mirror.py ~/g3d/rel/amb amb; mkdir -p img; python3 ~/g3d/mirror.py ~/g3d/rel/img img; cp ~/g3d/rel/index.html .; cp ~/g3d/game/manifest.webmanifest .; mkdir -p icons; cp ~/g3d/game/icons/*.png icons/
 cp ~/g3d/game/index.html tools/game.index.html; cp ~/g3d/*.sh ~/g3d/*.js ~/g3d/mkrel.py ~/g3d/sheet.py ~/g3d/gal.py tools/ 2>/dev/null || true; cp ~/g3d/mk/*.py ~/g3d/mk/*.js tools/; mkdir -p tools/real; cp ~/g3d/mk/real/*.py tools/real/

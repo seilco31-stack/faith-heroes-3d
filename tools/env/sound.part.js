@@ -117,4 +117,4 @@ var SND=(function(){
       tm=setTimeout(function(){ if(over) return; var t=L[i++], n=i, v=SND.dur(t); p.textContent=t; p.classList.add('on'); if(AU.ctx) pluck(293.66*ratio([0,2,4,7][i-1]||0),AU.ctx.currentTime,v?.1:.25);
         if(!SND.say(t,function(b){ if(over||i!==n) return; clearTimeout(tm); tm=setTimeout(next,b?Math.max(2600,b*1000+650):3600); })) tm=setTimeout(next,3600); },550); }
     sk.classList.remove('on'); setTimeout(function(){ if(!over) sk.classList.add('on'); },1000); sk.onclick=end; next(); }; })();
-if(DEVMODE&&window.__dev) window.__dev.SND=SND; __dev.dlg=function(r,p){ if(p) openDialog(r,p); else closeDialog(); }; __dev.talkData=function(){ return {intro:CH.intro||null,camp:CAMPS[CHAR_ID]||null}; };
+if(DEVMODE&&window.__dev){ window.__dev.SND=SND; __dev.dlg=function(r,p){ if(p) openDialog(r,p); else closeDialog(); }; __dev.talkData=function(){ return {intro:CH.intro||null,camp:CAMPS[CHAR_ID]||null}; }; }
