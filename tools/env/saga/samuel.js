@@ -109,7 +109,7 @@
 @2:16 me=0 me@.4,-1,180 me=raise +lamb,0,-3.2,1.2,90,1.2 isr@30,0,0 mans=kneel mans^180 cam:2.35,1.61,-3.9,0.4,1.24,-1.12,2.15,1.6,-3.62,0.4,1.24,-1.11 ~lamb:.2:.4 ~fire:0:.6:8 ~holy:2:.5
 @2:17 fx:clouds,14,1 fx:dark,.4 fx:bolt shake to:miz,0,12 -lamb -me &guard*12,0,3,4,180,flee guards>>4,14 cam:-6,2.6,-5,0,2,5,-5,2.6,-4,1,1.6,8 ~thunder:0:1 ~quake:.4:.8 ~run:1:.8
 @2:18 -guards &isr,0,0,20,raise fx:bolt cam:1.6,1.2,2.4,0,1.6,0 ~thunder:.2:.9
-@2:19 fx:none fx:noclouds isr=point &man*10,0,1,3.4,0 mans>>1,16 isr>>0,14 cam:-6,2.6,8,0,1,2,-6,3,7,0,1,8 ~shout:0:.8 ~run:0:.8:6`,
+@2:19 fx:none fx:noclouds isr=point &man*10,0,-2,3.4,0 mans>>1,30 isr>>0,28 cam:-7,2.8,10,0,1,0,-8,3.4,10,0,1,19 ~shout:0:.8 ~run:0:.8:6`,
   stone:`# at=12,-10 clear=12
 & me 0 0 200; man*6 0 3.4 2.6 190; man2=a -1.6 -1 90; man4=b 2 -1.4 -90
 : pillarstone=st .2 -1.6 1.9 0 -1.1
@@ -125,7 +125,7 @@
 @2:31 -elder -mans to:rama,2,-1 h19 &me,0,.8,180,kneel fx:glow,0,6,-5,12,.5 cam:-1.95,1.14,-2.11,0,0.78,0.67,-1.76,1.14,-1.84,0,0.77,0.67 ~holy:0:.7:9
 @2:32 fx:glow,0,6,-5,12,.01 to:rama,5,4 h10 &me,0,-1,20,point &elder,.6,1.6,200 &man*8,0,4,2.6,180 c:me
 @2:33 elder=point mans=raise c:elder ~murmur:.2:.7
-@2:34 me=look elder=0 mans=0 fx:glow,0,7,-5,14,.5 cam:2,1.2,2.4,0,1.5,-1,1.8,1,2.2,0,1.8,-1 ~holy:0:.6:4`,
+@2:34 me=look elder=0 mans=0 fx:glow,0,7,-5,14,.5 cam:-2.4,1.3,1.6,0,1.5,-1,-2.1,1.2,1.3,0,1.7,-1 ~holy:0:.6:4`,
   i_samuel2:`# at=2,-1 clear=12 h=20 title
 & me 0 1 180 slump
 @3:0 to:gil,0,2 h15 &saul,0,-1,0,point &man*6,-2,2,2.4,160 cam:4,2.2,6,0,1,0,3.4,2,5,.6,1,0 +sheep=s1,2,1,1,40 +sheep=s2,3,.2,1,-60 +sheep=s3,2.6,2,1,120 ~sheep:.2:.7 ~cow:1:.5

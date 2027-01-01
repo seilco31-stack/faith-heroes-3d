@@ -55,7 +55,7 @@ window.SAGA={
 @1:16 +breads=br,0,0,1,0,.5 +basket=bk,-.45,.2,.7,0,.42 c:angel
 @1:18 me=pray c:me ~pour:.2:.5
 @1:19 me=0 angel=point +altarfire=af,0,0,.8,0,-.4 -br -bk fx:sparks,0,0,3 cam:2.8,1.7,3.6,-.4,1.1,.4 ~ignite:.1:.9 ~bigfire:.5:.7:6
-@1:20 -angel me=bow c:me ~wind:0:.4:4
+@1:20 -angel me=kneel cam:2.5,1.35,3.0,.1,1.0,2.1,2.2,1.3,2.9,.1,1.05,2.1 ~wind:0:.4:4
 @1:21 -af fx:glow,0,5,-4,12,.5 me=kneel high ~holy:0:.6:6
 @1:22 to:oph,7,6 +altar=al,0,0,.9 &me,0,1.8,180,raise cam:1.95,1.56,-1.11,0,1.19,1.68,1.75,1.55,-0.83,0,1.19,1.66 ~stones:0:.5 ~harp:.6:.5`,
   baal:`# at=-14,-7 clear=14 h=23

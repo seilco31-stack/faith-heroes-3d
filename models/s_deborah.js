@@ -72,7 +72,7 @@ window.SAGA={
 @2:17 to:tabor,0,-24 fx:clouds,12,1 fx:dark,.3 fx:rain fx:water,-1.4,.35,7,.3 &guard*12,0,1.4,4,90,flee &sis,-3,2.6,0,held +horse=h1,3,.6,1,60 +horse=h2,-4,-.4,1,-50 +horse=h3,0,-1.6,1,110 guards>5,5 h1>7,6 h2>-9,4 cam:-7,3.2,8,0,.8,0,-6,2.8,7,0,.8,0 fx:bolt ~thunder:0:1 ~rain:0:.9:9 ~quake:1:.6
 @2:18 h21 cam:2,1.4,6,0,5,-14,2,1.4,6,0,8,-14 fx:bolt ~thunder:.6:1 ~gale:0:.7:8 ~rain:0:.8:8
 @2:19 h16 -h2 guards=held cam:6,3,6,-1,.4,-1,8,3.4,7,-1,.4,-1 fx:water,.3,.9,5,.5 ~river:0:1:8 ~waves:0:.8:7 ~shout:.4:.5
-@2:22 fx:nowater fx:norain fx:none -guards -h1 -h3 sis@0,2,20 sis=flee sis>>8,16 cam:3,1.8,8,0,1.1,3 ~run:0:.8 ~wind:0:.5:6
+@2:22 fx:nowater fx:norain fx:none -guards -h1 -h3 sis@-4,3,90 sis=flee sis>>24,5 cam:.5,1.8,10,-1.4,1.05,3,11,1.8,11,14,1.05,4 ~run:0:.8 ~wind:0:.5:6
 @2:24 to:tabor,0,-6 h10 &me,0,0,180,raise c:me ~cheer:.4:.7`,
   jael:`# at=26,15 clear=12
 & sis -5 5 120 slump; jael 0 1.6 -60

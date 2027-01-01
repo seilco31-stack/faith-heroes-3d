@@ -107,7 +107,7 @@
 & me -1.5 .9 130; bar .3 -.5 -20 kneel
 : scroll=sc .1 .35 1.1 0 .12; lampsmall=lm .8 .1 1 0 .1; cup=cu -.35 .1 1 0 .1
 @2:16 bar=0 bar=bow cam:2.2,1.7,2.6,-.3,1,.2,1.9,1.6,2.2,-.3,1,.2 ~wood:.6:.3
-@2:18 bar=kneel bar=work me=give cam:-.4,2.1,2.2,.1,.4,.1,-.3,1.8,1.7,.1,.4,.1 ~scroll:.2:.6 ~fire:0:.2
+@2:18 bar=0 bar=sitg me=give cam:-1.3,1.9,2.6,.15,.6,-.1,-1.1,1.6,2.1,.15,.6,-.1 ~scroll:.2:.6 ~fire:0:.2
 @2:17 bar=0 bar=kneel me=0 me=pray c:me ~harp:.2:.4
 @2:19 me=0 bar=0 bar=held c:bar ~scroll:0:.5`,
   read:`# at=0,0 clear=5 h=13
