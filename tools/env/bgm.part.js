@@ -48,7 +48,7 @@ if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ re
 /* ---------- 땅마다 다른 주변 소리: 이쪽저쪽에서 가끔 하나씩 들린다 ---------- */
 (function(){
   /* 이름 크기 (길이) */
-  var A={town:'murmur .35 7;hammer .3;donkey .3;dove .4;pots .3;kidlaugh .28;chop .28;cow .28;grain .3;loom .25;wings .3',
+  var A={town:'murmur .35 7;hammer .3;donkey .3;dove .4;pots .3;chop .28;cow .28;grain .3;loom .25;wings .3',
     green:'leaves .45;dove .4;sheep .3;wings .35;cow .22;birds .5;windsoft .4 6',hill:'leaves .4;dove .35;crow .22;windsoft .5 7;wings .3;donkey .2',
     dry:'wind .4 7;windsoft .5 7;camels .25;crow .22;donkey .2;stones .18',shore:'splash .3;oar .3;shipcreak .3;wings .35;net .3;windsoft .4 6',
     city:'murmur .4 7;hammer .25;hoof .25 4;dove .4;harp .22;chariot .16 4;cheer .1;pots .25',wild:'wind .5 7;stones .25;crow .22;leaves .3',room:'fire .3 7;steps .16 3'};
@@ -61,7 +61,7 @@ if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ re
   function bedTick(){ var c=AU.ctx; if(!c||c.state!=='running'||document.hidden||!started) return; var t=c.currentTime;
     if(!CINE.on()) want=bedName(); if(bed){ var v=SND.ducked()?.2:CINE.on()?.3:.5; if(bed.v!==v){ bed.v=v; bed.g.gain.setTargetAtTime(v,t,1); } }
     if(!want||load===want||bed&&bed.n===want||wait>Date.now()) return; var n=load=want;
-    fetch('amb/'+n+'.mp3?v=1').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(BGM.decode).then(function(b){ if(load!==n) return; load=''; if(want!==n) return; var c=AU.ctx, t=c.currentTime, s=c.createBufferSource(), g=c.createGain(); if(bed){ var o=bed; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0,t,1); o.s.stop(t+6); }
+    fetch('amb/'+n+'.mp3?v=2').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(BGM.decode).then(function(b){ if(load!==n) return; load=''; if(want!==n) return; var c=AU.ctx, t=c.currentTime, s=c.createBufferSource(), g=c.createGain(); if(bed){ var o=bed; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0,t,1); o.s.stop(t+6); }
       s.buffer=b; s.loop=true; s.loopStart=1; s.loopEnd=Math.min(41,b.duration); s.connect(g); g.connect(voln('amb')); g.gain.value=0; s.start(t); bed={n:n,s:s,g:g,v:-1}; },function(){ if(load===n) load=''; wait=Date.now()+20000; }); }
   setInterval(bedTick,500); BGM.bed=function(){ return bed&&bed.n; };
   var t=5, last='';

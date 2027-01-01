@@ -1970,7 +1970,7 @@ function immerseUpdate(dt){
   var th=$('thought');
   if(thoughtT>0){ thoughtT-=dt; if(thoughtT<=0){ th.classList.remove('on'); thoughtGap=1; } }
   else if(thoughtGap>0) thoughtGap-=dt;
-  else if(thoughtQ.length&&!uiOpen){ var tq=thoughtQ.shift(); th.textContent=tq[0]; th.classList.add('on'); thoughtT=tq[1]; }
+  else if(thoughtQ.length&&!uiOpen){ var tq=thoughtQ.shift(); th.textContent=tq[0]; th.classList.add('on'); thoughtT=tq[1]; if(SND&&!CINE.on()&&SND.dur(tq[0])){ thoughtT=Math.max(thoughtT,SND.dur(tq[0])+1.2); SND.say(tq[0],null,''); } }
 }
 
 /* ---------- 조작: 점프·달리기·시점 스틱·지도 확대 ---------- */
@@ -5462,14 +5462,14 @@ var FR=null;
       if(rep<25){ openDialog(h,['(문틈으로 내다보더니 문을 닫는다.) …돌아가거라. 소문을 다 들었다.']); return; }
       if(today){ openDialog(h,[pickOne(['또 왔구나. 오늘은 별일 없단다.','아까는 고마웠다. 내일 또 들르렴.'])]); return; }
       FR.knock[key]=day; var n=Math.random();
-      if(n<.42&&!FR.job){ var to; do{ to=pickOne(RW.doors); }while(to===d&&RW.doors.length>1); var it=pickOne(['갓 구운 빵 보자기','기름 한 병','기운 옷 꾸러미','약초 묶음']); openDialog(h,['마침 잘 왔다! 이 '+it+'을(를) '+host(to.i).name+' 집에 전해 줄 수 있겠니?'],[['전해 드릴게요',function(){ FR.job={to:to.i,x:to.x,z:to.z,pay:4+Math.round(dist(to,d)/16),n:it}; showHint(it+'를 맡았습니다. 지도에 표시된 집 문을 두드리세요',4.5); save(); }],['지금은 어렵습니다',null]]); }
+      if(n<.42&&!FR.job){ var to; do{ to=pickOne(RW.doors); }while(to===d&&RW.doors.length>1); var it=pickOne(['갓 구운 빵 보자기','기름 한 병','기운 옷 꾸러미','약초 묶음']); openDialog(h,['마침 잘 왔다! 이것 좀 이웃집에 전해 줄 수 있겠니?','(전할 물건: '+it+' · 받을 사람: '+host(to.i).name+')'],[['전해 드릴게요',function(){ FR.job={to:to.i,x:to.x,z:to.z,pay:4+Math.round(dist(to,d)/16),n:it}; showHint(it+'를 맡았습니다. 지도에 표시된 집 문을 두드리세요',4.5); save(); }],['지금은 어렵습니다',null]]); }
       else if(n<.62){ var gf=pickOne(['fig','date','matza','milk']); openDialog(h,['어서 오렴, 다윗아. 들에서 고생이 많지?','이거 하나 가져가서 먹거라.'],[['감사히 받는다',function(){ addItem(gf,1); showHint(ITEMS[gf].n+'을(를) 받았습니다',2.5); save(); }]]); }
       else if(n<.82) openDialog(h,['어깨가 결려서 물 긷기가 힘들구나. 말동무라도 되어 주겠니?'],[['어깨를 주물러 드린다',function(){ hour=(hour+.5)%24; virtue(2,3); showHint(h.name+': "아이고, 살 것 같다. 고맙다."',3); save(); }],['다음에 올게요',null]]);
       else openDialog(h,[pickOne(['요즘 밤마다 들개 소리가 들린단다. 문단속 잘하렴.','언덕에 올라가 보았니? 돌무더기가 있는 곳에서는 온 마을이 보인단다.','나귀가 필요하면 휘파람을 불어 보렴. 영리한 녀석이라 금방 달려온단다.','지붕에 올라가면 저녁 바람이 참 시원하단다. 바깥 계단으로 올라가면 돼.'])]); },380); }
   var _tp=targetPos; targetPos=function(){ var e=FR.ev; if(e&&e.goal&&out()) return e.goal; var t=_tp(); if(FR.job&&out()&&!t) return FR.job; return t; };
 
   /* --- 전망대: 언덕의 돌무더기 --- */
-  var LOOK=[{n:'서쪽 올리브 언덕',a:3.32,r:101,v:'하늘이 하나님의 영광을 선포하고 궁창이 그 손으로 하신 일을 나타내는도다 (시 19:1)'},{n:'동쪽 해 뜨는 언덕',a:.36,r:104,v:'여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요 (시 27:1)'},{n:'남쪽 목장 언덕',a:1.25,r:106,v:'초장에는 양떼가 입혔고 골짜기에는 곡식이 덮였으매 저희가 다 즐거이 외치고 또 노래하나이다 (시 65:13)'},{n:'북동쪽 바위 언덕',a:5.62,r:104,v:'여호와는 나의 반석이시요 나의 요새시요 나를 건지시는 자시요 (시 18:2)'},{n:'북서쪽 바람 언덕',a:4.02,r:106,v:'주의 손가락으로 만드신 주의 하늘과 주의 베풀어 두신 달과 별들을 내가 보오니 (시 8:3)'},{n:'남서쪽 쉴 만한 언덕',a:2.28,r:103,v:'여호와는 나의 목자시니 내가 부족함이 없으리로다 (시 23:1)'}];
+  var LOOK=[{n:'서쪽 올리브 언덕',a:3.32,r:101,v:'하늘이 하나님의 영광을 선포하고 궁창이 그의 손으로 하신 일을 나타내는도다 (시 19:1)'},{n:'동쪽 해 뜨는 언덕',a:.36,r:104,v:'여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요 (시 27:1)'},{n:'남쪽 목장 언덕',a:1.25,r:106,v:'초장은 양 떼로 옷 입었고 골짜기는 곡식으로 덮였으매 그들이 다 즐거이 외치고 또 노래하나이다 (시 65:13)'},{n:'북동쪽 바위 언덕',a:5.62,r:104,v:'여호와는 나의 반석이시요 나의 요새시요 나를 건지시는 이시요 (시 18:2)'},{n:'북서쪽 바람 언덕',a:4.02,r:106,v:'주의 손가락으로 만드신 주의 하늘과 주께서 베풀어 두신 달과 별들을 내가 보오니 (시 8:3)'},{n:'남서쪽 쉴 만한 언덕',a:2.28,r:103,v:'여호와는 나의 목자시니 내게 부족함이 없으리로다 (시 23:1)'}];
   (function(){ var m=RW.worldMat({d:'rubbleW',m:1.1,color:0xe9dcc4}); LOOK.forEach(function(l){ var best=null; for(var k=0;k<30;k++){ var a=l.a+(k%6-2.5)*.05, r=l.r+(k/6|0)*3-6, x=Math.cos(a)*r, z=Math.sin(a)*r, h=RW.h(x,z); if(!best||h>best.h) best={x:x,z:z,h:h}; } l.x=best.x; l.z=best.z; l.h=best.h; var y=l.h-.06; [.62,.5,.4,.3,.2].forEach(function(s,i){ var g=new THREE.DodecahedronGeometry(s,1); g.scale(1,.42,1); var q=mesh(g,m,l.x+S(i*3)*.05,y+s*.36,l.z+Math.cos(i*2)*.05); q.rotation.y=i*1.3; q.receiveShadow=true; y+=s*.62; }); circles.push({x:l.x,z:l.z,r:.6}); }); })();
   FR.look=LOOK;
   function lookout(l){ var first=!FR.found[l.n]; think(l.v,7); FR.act='sit'; FR.actT=1e9; FR.actX=P.x; FR.actZ=P.z; if(first){ FR.found[l.n]=1; var n=Object.keys(FR.found).length; virtue(3,0); earn(5,l.n+' 발견 ('+n+'/'+LOOK.length+')'); if(n===LOOK.length) setTimeout(function(){ sfx('win'); earn(25,'모든 언덕을 올랐습니다! 베들레헴의 길을 다 아는 목자가 되었습니다'); },3600); } else showHint(l.n+'에서 쉬어 갑니다',2.5); }
@@ -6730,7 +6730,9 @@ var SND=(function(){
   function out(k){ var c=AU.ctx; if(!c) return null; if(!bus[k]){ bus[k]=c.createGain(); bus[k].gain.value=k==='vo'||k==='god'?1:k==='amb'?.32:.75; bus[k].connect(voln(k==='amb'?'amb':k==='vo'||k==='god'?'vo':'fx')); if(k==='god'){ bus[k].disconnect(); bus[k].connect(out('vo')); var r=c.createConvolver(), w=c.createGain(), n=Math.floor(c.sampleRate*2.2), b=c.createBuffer(2,n,c.sampleRate), h,i,d; for(h=0;h<2;h++){ d=b.getChannelData(h); for(i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2); } r.buffer=b; w.gain.value=.34; bus[k].connect(r); r.connect(w); w.connect(out('vo')); } } return bus[k]; }
   function duck(on){ var c=AU.ctx; if(!c||!AU.mus) return; var t=c.currentTime, k=on?.18:.7; function g(n,v){ if(n) n.gain.setTargetAtTime(v,t,k); } ducked=!!on; if(typeof BGM!=='undefined'&&BGM) BGM.duck(on); g(AU.mus,on?.16:.55); g(AU.sfx,on?.5:.8); g(AU.amb,on?.3:.6); g(bus.fx,on?.42:.75); g(bus.amb,on?.16:.32); } var ducked=false;
   /* 'v/해시' 는 목소리, 'f/이름' 은 효과음 */
-  function load(id){
+  /* 새끼 양(lamb) 녹음은 사람 웃음처럼 들려서 쓰지 않는다: 어른 양 소리를 조금 높여 대신한다 */
+  function real(id){ return id==='f/lamb'?'f/sheep':id; }
+  function load(id){ id=real(id);
     var v=id[0]==='v', n=id.slice(2), m=v?man.voice[n]:man.sfx[n]; if(!m||st[id]||!AU.ctx) return; st[id]=1; var sg=sig;
     var p='audio/'+(v?'voice/'+n.replace(':','_'):'sfx/'+n)+'.mp3', ver=v?m[1]:m;
     (man.pack?packed(v?CHAR_ID:'sfx',v?n.split(':')[1]:n):get(p+'?v='+ver).catch(function(){ return get(p); })).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; delete tri[id]; order.push(id); for(var i=0;order.length>80&&i<order.length;){ var o=order[i]; if(keep[o]||cur&&cur.id===o){ i++; continue; } order.splice(i,1); delete buf[o]; delete st[o]; } },
@@ -6739,7 +6741,7 @@ var SND=(function(){
   }
   /* 지금 나오는 목소리의 크기와 밝기 (입 모양에 쓴다). 소리를 기다리는 중이면 0, 목소리가 없으면 null */
   var AN=null, AD=null; function voice(){ if(!cur) return null; if(!cur.e) return 0; if(!AN||AU.ctx.state!=='running') return null; AN.getByteTimeDomainData(AD); var s=0, z=0, i, v, p=0; for(i=0;i<1024;i++){ v=(AD[i]-128)/128; s+=v*v; if(v*p<0) z++; if(v) p=v; } return [Math.sqrt(s/1024),Math.max(-1,Math.min(1,(z/1024-.030)*26))]; }
-  function start(id,k,o){ o=o||{}; var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); if((k==='vo'||k==='god')&&c.createAnalyser){ if(!AN){ AN=c.createAnalyser(); AN.fftSize=1024; AD=new Uint8Array(1024); } g.connect(AN); } s.start(t);
+  function start(id,k,o){ o=o||{}; if(id==='f/lamb'){ id='f/sheep'; o.rate=(o.rate||1)*1.12; } var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); if((k==='vo'||k==='god')&&c.createAnalyser){ if(!AN){ AN=c.createAnalyser(); AN.fftSize=1024; AD=new Uint8Array(1024); } g.connect(AN); } s.start(t);
     if(o.len){ if(o.len>d){ s.loop=true; s.loopStart=Math.min(.12,d*.1); s.loopEnd=d-.12; } g.gain.setValueAtTime(g.gain.value,t+Math.max(.05,o.len-.7)); g.gain.linearRampToValueAtTime(.0001,t+o.len); s.stop(t+o.len+.05); }
     var e={s:s,g:g,id:id}; live.push(e); s.onended=function(){ var i=live.indexOf(e); if(i>=0) live.splice(i,1); }; log.push(id); if(log.length>400) log.shift(); return e; }
   function fade(e,sec){ if(!e||e.off) return; e.off=1; var t=AU.ctx.currentTime; try{ e.g.gain.cancelScheduledValues(t); e.g.gain.setTargetAtTime(0,t,sec/3); e.s.stop(t+sec*1.6); }catch(_){} }
@@ -6756,7 +6758,7 @@ var SND=(function(){
     (function go(){ if(cur!==me) return; if(!st[id]) load(id); if(buf[id]){ duck(true); me.e=start(id,god?'god':'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>190){ cur=null; if(begin) begin(0); } else me.w=setTimeout(go,80); })(); return true; }
 
   /* ---------- 효과음 ---------- */
-  function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
+  function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[real(id)]){ load(id); return false; } return start(id,'fx',o); }
   var MAP={hit:['stonehit',.8],coin:['coins',.7],eat:['eat',.9],water:['pour',.8],roar:['lion',.95],growl:['growl',.8],swing:['cloth',.35]}, synth=sfx;
   sfx=function(n,v){ if(CINE.on()){ if(shotCue&&(n==='roar'||n==='hit'||n==='water'||n==='coin')) return; if(n==='roar'&&fx('quake',{g:.8})) return; }
     var m=MAP[n]; if(n==='roar'&&camp.ch!=null&&!IS_DAVID&&!enemies.length) m=['quake',.8]; if(m&&fx(m[0],{g:m[1]*(v==null?1:v),rate:.95+Math.random()*.1})) return; synth(n,v); };
@@ -6800,7 +6802,7 @@ var SND=(function(){
   function sceneOff(){ live.forEach(function(e){ if(e.scene) fade(e,.9); }); }
   function shot(c,h){ if(!c.i) scene(c); else live.forEach(function(e){ if(e.scene) fade(e,.7); }); hush();
     var Q=(T[c.name]||[]).filter(function(q){ return q.i===c.i; }); shotCue=Q.length&&Q.some(function(q){ return man.sfx[q.n]; }); 
-    if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf['f/'+q.n]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st['f/'+q.n]!==3&&n++<25) setTimeout(go,100); })(); });
+    if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf[real('f/'+q.n)]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st[real('f/'+q.n)]!==3&&n++<25) setTimeout(go,100); })(); });
     var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); if(say(t,function(b){ if(c.shots[c.i]!==h) return; c.hold0=0; if(b) h.t=Math.max(h.t,c.t+b+.45); },h.sub[0])&&!(cur&&cur.e)&&AU.ctx.state==='running') c.hold0=d+.45; }
   function end(){ shotCue=null; hush(.4,1); sceneOff(); }
 
@@ -6810,8 +6812,8 @@ var SND=(function(){
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
   var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _s=SG&&Object.keys(SG.A).forEach(function(k){ if(SG.A[k].snd) LAND[k]=SG.A[k].snd; }), _amb=ambTick, _bl=bleat;
-  bleat=function(v){ if(CINE.on()) return; var h=Math.random(); if(!fx(h<.75?'lamb':'sheep',{g:.4*v,rate:.88+Math.random()*.2})) _bl(v); };
-  function amb(n,g,len,pan){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[id]){ load(id); return; } start(id,'amb',{g:g,len:len,pan:pan,rate:.94+Math.random()*.12}); }
+  var blT=0; bleat=function(v){ var n=Date.now(); if(CINE.on()||n<blT) return; blT=n+14000+Math.random()*16000; if(!fx('sheep',{g:.34*v,rate:.94+Math.random()*.14})) { if(!man.sfx.sheep) _bl(v); } };
+  function amb(n,g,len,pan){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[real(id)]){ load(id); return; } start(id,'amb',{g:g,len:len,pan:pan,rate:.94+Math.random()*.12}); }
   ambTick=function(dt){ if(!AU.ctx) return; var real=man.sfx.birds, b=AU.bird, c=AU.cric; if(real){ AU.bird=AU.cric=9; } _amb(dt); if(!real) return; AU.bird=b; AU.cric=c; if(CINE.on()||AU.muted) return; var A=AREAS[where], room=A&&A.room||where==='hall'||where==='home'||where==='house', nk=1-dayK();
     if((tA-=dt)<=0){ tA=9+Math.random()*12; if(!room) amb(nk>.6?'crickets':'birds',nk>.6?.5:.55); } if((tB-=dt)<=0){ var n=LAND[where]; tB=n==='waves'||n==='river'?6.2:11+Math.random()*9; if(n) amb(n,n==='growl'?.6:.8,n==='waves'||n==='river'?7:0); else if(!room) amb('windsoft',.5); } };
 
@@ -6887,7 +6889,7 @@ if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ re
 /* ---------- 땅마다 다른 주변 소리: 이쪽저쪽에서 가끔 하나씩 들린다 ---------- */
 (function(){
   /* 이름 크기 (길이) */
-  var A={town:'murmur .35 7;hammer .3;donkey .3;dove .4;pots .3;kidlaugh .28;chop .28;cow .28;grain .3;loom .25;wings .3',
+  var A={town:'murmur .35 7;hammer .3;donkey .3;dove .4;pots .3;chop .28;cow .28;grain .3;loom .25;wings .3',
     green:'leaves .45;dove .4;sheep .3;wings .35;cow .22;birds .5;windsoft .4 6',hill:'leaves .4;dove .35;crow .22;windsoft .5 7;wings .3;donkey .2',
     dry:'wind .4 7;windsoft .5 7;camels .25;crow .22;donkey .2;stones .18',shore:'splash .3;oar .3;shipcreak .3;wings .35;net .3;windsoft .4 6',
     city:'murmur .4 7;hammer .25;hoof .25 4;dove .4;harp .22;chariot .16 4;cheer .1;pots .25',wild:'wind .5 7;stones .25;crow .22;leaves .3',room:'fire .3 7;steps .16 3'};
@@ -6900,7 +6902,7 @@ if(DEVMODE&&window.__dev) { window.__dev.BGM=BGM; window.__dev.AU=function(){ re
   function bedTick(){ var c=AU.ctx; if(!c||c.state!=='running'||document.hidden||!started) return; var t=c.currentTime;
     if(!CINE.on()) want=bedName(); if(bed){ var v=SND.ducked()?.2:CINE.on()?.3:.5; if(bed.v!==v){ bed.v=v; bed.g.gain.setTargetAtTime(v,t,1); } }
     if(!want||load===want||bed&&bed.n===want||wait>Date.now()) return; var n=load=want;
-    fetch('amb/'+n+'.mp3?v=1').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(BGM.decode).then(function(b){ if(load!==n) return; load=''; if(want!==n) return; var c=AU.ctx, t=c.currentTime, s=c.createBufferSource(), g=c.createGain(); if(bed){ var o=bed; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0,t,1); o.s.stop(t+6); }
+    fetch('amb/'+n+'.mp3?v=2').then(function(r){ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(BGM.decode).then(function(b){ if(load!==n) return; load=''; if(want!==n) return; var c=AU.ctx, t=c.currentTime, s=c.createBufferSource(), g=c.createGain(); if(bed){ var o=bed; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0,t,1); o.s.stop(t+6); }
       s.buffer=b; s.loop=true; s.loopStart=1; s.loopEnd=Math.min(41,b.duration); s.connect(g); g.connect(voln('amb')); g.gain.value=0; s.start(t); bed={n:n,s:s,g:g,v:-1}; },function(){ if(load===n) load=''; wait=Date.now()+20000; }); }
   setInterval(bedTick,500); BGM.bed=function(){ return bed&&bed.n; };
   var t=5, last='';

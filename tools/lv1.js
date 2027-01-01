@@ -1,0 +1,9 @@
+// lv1.js : 진짜 시간으로 다윗 마을을 걸으며 부탁 말·속마음 목소리와 주변 소리가 나는지 기록한다
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:160,height:90}});p.on('pageerror',e=>console.log('E',e.message));
+await p.addInitScript(()=>{let q=[],T=1000;window.requestAnimationFrame=f=>{q.push(f);return q.length};window.sim=n=>{window.__nr=1;for(let i=0;i<n;i++){T+=33;const c=q;q=[];c.forEach(f=>f(T))}};localStorage.setItem('bible-char','david');localStorage.setItem('bible-boot','new')});
+await p.goto('http://localhost:8123/game/index.html?new#dev');await p.waitForTimeout(1500);await p.evaluate(()=>{document.querySelector('#go').click()});await p.waitForTimeout(1500);
+await p.evaluate(()=>{sim(3);const s=document.querySelector('#introSkip');s&&s.click();sim(20);if(__dev.cine())__dev.CINE.stop();sim(20)});await p.waitForTimeout(1500);
+const talk=async id=>{await p.evaluate(i=>{const r=__dev.W().npcs.find(n=>n.id===i);__dev.tp(r.x+1,r.z+1);sim(6);__dev.act();sim(3)},id);await p.waitForTimeout(1600);console.log(id,await p.evaluate(()=>[document.querySelector('#dlgName').textContent,document.querySelector('#dlg').textContent.slice(0,60),__dev.SND.state().cur,__dev.SND.state().live.join()].join(' | ')));await p.evaluate(()=>{__dev.dlg(null,null);sim(3)})};
+for(const i of ['jesse','debora','jona'])await talk(i);
+await p.evaluate(()=>__dev.tp(5,22));for(let i=0;i<36;i++){await p.evaluate(()=>sim(30));await p.waitForTimeout(700);if(i%6==5)console.log('생각',await p.evaluate(()=>document.querySelector('#thought').textContent.slice(0,30)+' | '+__dev.SND.state().cur))}
+console.log(await p.evaluate(()=>__dev.SND.log.join(' ')));await b.close()})()

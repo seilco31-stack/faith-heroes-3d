@@ -11,7 +11,9 @@ var SND=(function(){
   function out(k){ var c=AU.ctx; if(!c) return null; if(!bus[k]){ bus[k]=c.createGain(); bus[k].gain.value=k==='vo'||k==='god'?1:k==='amb'?.32:.75; bus[k].connect(voln(k==='amb'?'amb':k==='vo'||k==='god'?'vo':'fx')); if(k==='god'){ bus[k].disconnect(); bus[k].connect(out('vo')); var r=c.createConvolver(), w=c.createGain(), n=Math.floor(c.sampleRate*2.2), b=c.createBuffer(2,n,c.sampleRate), h,i,d; for(h=0;h<2;h++){ d=b.getChannelData(h); for(i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2); } r.buffer=b; w.gain.value=.34; bus[k].connect(r); r.connect(w); w.connect(out('vo')); } } return bus[k]; }
   function duck(on){ var c=AU.ctx; if(!c||!AU.mus) return; var t=c.currentTime, k=on?.18:.7; function g(n,v){ if(n) n.gain.setTargetAtTime(v,t,k); } ducked=!!on; if(typeof BGM!=='undefined'&&BGM) BGM.duck(on); g(AU.mus,on?.16:.55); g(AU.sfx,on?.5:.8); g(AU.amb,on?.3:.6); g(bus.fx,on?.42:.75); g(bus.amb,on?.16:.32); } var ducked=false;
   /* 'v/해시' 는 목소리, 'f/이름' 은 효과음 */
-  function load(id){
+  /* 새끼 양(lamb) 녹음은 사람 웃음처럼 들려서 쓰지 않는다: 어른 양 소리를 조금 높여 대신한다 */
+  function real(id){ return id==='f/lamb'?'f/sheep':id; }
+  function load(id){ id=real(id);
     var v=id[0]==='v', n=id.slice(2), m=v?man.voice[n]:man.sfx[n]; if(!m||st[id]||!AU.ctx) return; st[id]=1; var sg=sig;
     var p='audio/'+(v?'voice/'+n.replace(':','_'):'sfx/'+n)+'.mp3', ver=v?m[1]:m;
     (man.pack?packed(v?CHAR_ID:'sfx',v?n.split(':')[1]:n):get(p+'?v='+ver).catch(function(){ return get(p); })).then(function(b){ return new Promise(function(ok,no){ AU.ctx.decodeAudioData(b,ok,no); }); }).then(function(b){ if(st[id]!==1) return; buf[id]=b; st[id]=2; delete tri[id]; order.push(id); for(var i=0;order.length>80&&i<order.length;){ var o=order[i]; if(keep[o]||cur&&cur.id===o){ i++; continue; } order.splice(i,1); delete buf[o]; delete st[o]; } },
@@ -20,7 +22,7 @@ var SND=(function(){
   }
   /* 지금 나오는 목소리의 크기와 밝기 (입 모양에 쓴다). 소리를 기다리는 중이면 0, 목소리가 없으면 null */
   var AN=null, AD=null; function voice(){ if(!cur) return null; if(!cur.e) return 0; if(!AN||AU.ctx.state!=='running') return null; AN.getByteTimeDomainData(AD); var s=0, z=0, i, v, p=0; for(i=0;i<1024;i++){ v=(AD[i]-128)/128; s+=v*v; if(v*p<0) z++; if(v) p=v; } return [Math.sqrt(s/1024),Math.max(-1,Math.min(1,(z/1024-.030)*26))]; }
-  function start(id,k,o){ o=o||{}; var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); if((k==='vo'||k==='god')&&c.createAnalyser){ if(!AN){ AN=c.createAnalyser(); AN.fftSize=1024; AD=new Uint8Array(1024); } g.connect(AN); } s.start(t);
+  function start(id,k,o){ o=o||{}; if(id==='f/lamb'){ id='f/sheep'; o.rate=(o.rate||1)*1.12; } var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); if((k==='vo'||k==='god')&&c.createAnalyser){ if(!AN){ AN=c.createAnalyser(); AN.fftSize=1024; AD=new Uint8Array(1024); } g.connect(AN); } s.start(t);
     if(o.len){ if(o.len>d){ s.loop=true; s.loopStart=Math.min(.12,d*.1); s.loopEnd=d-.12; } g.gain.setValueAtTime(g.gain.value,t+Math.max(.05,o.len-.7)); g.gain.linearRampToValueAtTime(.0001,t+o.len); s.stop(t+o.len+.05); }
     var e={s:s,g:g,id:id}; live.push(e); s.onended=function(){ var i=live.indexOf(e); if(i>=0) live.splice(i,1); }; log.push(id); if(log.length>400) log.shift(); return e; }
   function fade(e,sec){ if(!e||e.off) return; e.off=1; var t=AU.ctx.currentTime; try{ e.g.gain.cancelScheduledValues(t); e.g.gain.setTargetAtTime(0,t,sec/3); e.s.stop(t+sec*1.6); }catch(_){} }
@@ -37,7 +39,7 @@ var SND=(function(){
     (function go(){ if(cur!==me) return; if(!st[id]) load(id); if(buf[id]){ duck(true); me.e=start(id,god?'god':'vo'); if(begin) begin(buf[id].duration); me.w=setTimeout(function(){ if(cur===me){ cur=null; rest(); } },buf[id].duration*1000+60); } else if(st[id]===3||me.n++>190){ cur=null; if(begin) begin(0); } else me.w=setTimeout(go,80); })(); return true; }
 
   /* ---------- 효과음 ---------- */
-  function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[id]){ load(id); return false; } return start(id,'fx',o); }
+  function fx(n,o){ var id='f/'+n; if(!AU.ctx||!man.sfx[n]) return false; if(!buf[real(id)]){ load(id); return false; } return start(id,'fx',o); }
   var MAP={hit:['stonehit',.8],coin:['coins',.7],eat:['eat',.9],water:['pour',.8],roar:['lion',.95],growl:['growl',.8],swing:['cloth',.35]}, synth=sfx;
   sfx=function(n,v){ if(CINE.on()){ if(shotCue&&(n==='roar'||n==='hit'||n==='water'||n==='coin')) return; if(n==='roar'&&fx('quake',{g:.8})) return; }
     var m=MAP[n]; if(n==='roar'&&camp.ch!=null&&!IS_DAVID&&!enemies.length) m=['quake',.8]; if(m&&fx(m[0],{g:m[1]*(v==null?1:v),rate:.95+Math.random()*.1})) return; synth(n,v); };
@@ -81,7 +83,7 @@ var SND=(function(){
   function sceneOff(){ live.forEach(function(e){ if(e.scene) fade(e,.9); }); }
   function shot(c,h){ if(!c.i) scene(c); else live.forEach(function(e){ if(e.scene) fade(e,.7); }); hush();
     var Q=(T[c.name]||[]).filter(function(q){ return q.i===c.i; }); shotCue=Q.length&&Q.some(function(q){ return man.sfx[q.n]; }); 
-    if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf['f/'+q.n]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st['f/'+q.n]!==3&&n++<25) setTimeout(go,100); })(); });
+    if(AU.ctx&&!AU.muted) Q.forEach(function(q){ var n=0; (function go(){ if(c.shots[c.i]!==h||c.fin) return; if(buf[real('f/'+q.n)]){ var e=start('f/'+q.n,'fx',{at:n?0:q.at,g:q.g,len:q.len}); e.scene=1; } else if(st[real('f/'+q.n)]!==3&&n++<25) setTimeout(go,100); })(); });
     var t=h.sub&&h.sub[1], d=dur(t); if(!d) return; h.t=Math.max(h.t,d+.5); if(say(t,function(b){ if(c.shots[c.i]!==h) return; c.hold0=0; if(b) h.t=Math.max(h.t,c.t+b+.45); },h.sub[0])&&!(cur&&cur.e)&&AU.ctx.state==='running') c.hold0=d+.45; }
   function end(){ shotCue=null; hush(.4,1); sceneOff(); }
 
@@ -91,8 +93,8 @@ var SND=(function(){
 
   /* ---------- 땅에서 늘 나는 소리 ---------- */
   var LAND={redsea:'waves',shittim:'river',cherith:'river',den:'growl',carmel:'wind',midian:'wind',valley:'wind'}, tA=2, tB=6, _s=SG&&Object.keys(SG.A).forEach(function(k){ if(SG.A[k].snd) LAND[k]=SG.A[k].snd; }), _amb=ambTick, _bl=bleat;
-  bleat=function(v){ if(CINE.on()) return; var h=Math.random(); if(!fx(h<.75?'lamb':'sheep',{g:.4*v,rate:.88+Math.random()*.2})) _bl(v); };
-  function amb(n,g,len,pan){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[id]){ load(id); return; } start(id,'amb',{g:g,len:len,pan:pan,rate:.94+Math.random()*.12}); }
+  var blT=0; bleat=function(v){ var n=Date.now(); if(CINE.on()||n<blT) return; blT=n+14000+Math.random()*16000; if(!fx('sheep',{g:.34*v,rate:.94+Math.random()*.14})) { if(!man.sfx.sheep) _bl(v); } };
+  function amb(n,g,len,pan){ var id='f/'+n; if(!man.sfx[n]) return; if(!buf[real(id)]){ load(id); return; } start(id,'amb',{g:g,len:len,pan:pan,rate:.94+Math.random()*.12}); }
   ambTick=function(dt){ if(!AU.ctx) return; var real=man.sfx.birds, b=AU.bird, c=AU.cric; if(real){ AU.bird=AU.cric=9; } _amb(dt); if(!real) return; AU.bird=b; AU.cric=c; if(CINE.on()||AU.muted) return; var A=AREAS[where], room=A&&A.room||where==='hall'||where==='home'||where==='house', nk=1-dayK();
     if((tA-=dt)<=0){ tA=9+Math.random()*12; if(!room) amb(nk>.6?'crickets':'birds',nk>.6?.5:.55); } if((tB-=dt)<=0){ var n=LAND[where]; tB=n==='waves'||n==='river'?6.2:11+Math.random()*9; if(n) amb(n,n==='growl'?.6:.8,n==='waves'||n==='river'?7:0); else if(!room) amb('windsoft',.5); } };
 
