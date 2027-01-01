@@ -82,7 +82,7 @@ var VL=null;
   function heroSrc(id,cb){ if(id===CHAR_ID&&src.hero) return cb(src.hero); if(id==='david'&&window.__davidSrc) return cb(window.__davidSrc); if(HS[id]) return cb(HS[id]); if(HWAIT[id]) return HWAIT[id].push(cb); HWAIT[id]=[cb];
     var sc=document.createElement('script'), dv=id==='david', V=dv?'DAVID_GLB':'HERO_GLB'; sc.src='models/'+(dv?'david':'h_'+id)+'.js'; function out(S){ var L=HWAIT[id]; delete HWAIT[id]; if(S){ HS[id]=S; HORD.push(id); if(HORD.length>(LOW?3:6)){ var old=HORD.shift(); HS[old].traverse(function(o){ if(o.isMesh){ o.geometry.dispose(); ['map','normalMap'].forEach(function(k){ if(o.material[k]) o.material[k].dispose(); }); } }); delete HS[old]; } } L.forEach(function(f){ f(S); }); }
     sc.onload=function(){ var b=atob(window[V]||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window[V]=null; if(!u.length) return out(null); new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ prep(gl.scene); if(dv){ var P0=THREE.SkeletonUtils.clone(gl.scene); fixDavid(gl.scene,makeWalker(gl.scene)); out(P0); } else { puff(gl.scene); slim(gl.scene); drape(gl.scene); out(gl.scene); } },function(){ out(null); }); }; sc.onerror=function(){ out(null); }; document.head.appendChild(sc); }
-  VL.src=heroSrc;
+  VL.src=heroSrc; if(DEVMODE&&window.__dev) window.__dev.VL=VL;
   VL.hero=function(id,sk,cb){ heroSrc(id,function(S){ if(!S) return cb(null); var m=THREE.SkeletonUtils.clone(S), g=new THREE.Group(); paint(m,id,wearOf(id,sk)); g.add(m); var W=makeWalker(m); bodyOf(m,W,id); FACE.apply(m,id,W); if(sk&&sk.x) headGear(m,W,sk.x); cb({id:id,g:g,m:m,W:W}); }); };
   VL.folk=function(o){ var f={o:o,g:new THREE.Group(),base:[]}; if(o.scale) f.g.scale.setScalar(o.scale); return build(f)?{g:f.g,m:f.real.m,W:f.real.W}:null; };
   /* 게임 속 주인공에게 고른 옷을 입힌다 */
@@ -110,7 +110,7 @@ var VL=null;
   }
   VL.pose=function(W,a,t,talk){ var y=0, S=Math.sin;
     if(a==='sit'){ y=-.44; W.rot('LeftUpLeg',-1.5,0,-.10); W.rot('RightUpLeg',-1.42,0,.10); W.rot('LeftLeg',1.42); W.rot('RightLeg',1.36); W.rot('Spine',.10+S(t*.7)*.02); W.rot('LeftArm',-.35,0,-.72); W.rot('RightArm',-.35,0,.72); W.rot('LeftForeArm',-.35); W.rot('RightForeArm',talk?-.7+S(t*3)*.25:-.35); }
-    else if(a==='talk'){ W.rot('RightArm',-.18+S(t*2.1)*.10,0,.60); W.rot('RightForeArm',-.75+S(t*2.9)*.28,.2,.15); W.rot('Head',S(t*2.2)*.05,S(t*.9)*.08); }
+    else if(a==='talk'){ var k0=W.spk||{}; MOUTH.gest(W,t,k0.lv||0,!!k0.on,k0.txt); }
     else if(a==='work'){ W.rot('LeftArm',-.35,0,-.70); W.rot('RightArm',-.42+S(t*1.4)*.12,0,.70); W.rot('LeftForeArm',-.55); W.rot('RightForeArm',-.7+S(t*1.4+1)*.25); W.rot('Head',.12+S(t*.5)*.08,S(t*.37)*.35); }
     else if(a==='wave'){ W.rot('RightArm',-.5,0,-1.15); W.rot('RightForeArm',-.3,0,-.5+S(t*8)*.35); }
     else if(a==='cheer'){ var j=Math.abs(S(t*5)); y=j*.10; W.rot('RightArm',-.4,0,-1.5-S(t*9)*.2); W.rot('LeftArm',-.4,0,1.5+S(t*9)*.2); }
@@ -156,19 +156,32 @@ var VL=null;
   function drive(f,dt){ var S=Math.sin;
     var r=f.real, W=r.W, p=f.g.position, d=Math.hypot(p.x-r.x,p.z-r.z), s=dt>0?d/dt:0, sc=f.g.scale.x; r.x=p.x; r.z=p.z; if(s>14) s=0;
     var want=gaitSp(s/sc); r.sp+=(want-r.sp)*Math.min(1,dt*7); r.t+=dt; if(s>.12) r.ph+=dt*gaitRate(s/sc);
-    W.pose(r.ph,r.sp,r.t); var a=f.act||(f.talking?'talk':null), y=VL.pose(W,a,r.t,f.talking)+VL.lift(f.g,a,r);
-    /* 가만히 서 있을 때: 무게 옮기기, 손 모으기, 허리에 손, 수염 만지기 */
-    if(!f.arms&&!a&&r.sp<.5&&!f.carryM){ var w1=1-r.sp*2, md=(r.h+Math.floor((r.t+r.h%9)/11))%6, wq=S(r.t*.42+r.h)*.05*w1; W.rot('Hips',0,0,wq); W.rot('Spine',.01,0,-wq*1.3); W.rot('LeftUpLeg',-.03-Math.max(0,wq)*2.2,0,-.05-wq); W.rot('LeftLeg',.05+Math.max(0,wq)*3.6); W.rot('RightUpLeg',-.03+Math.min(0,wq)*2.2,0,.05-wq); W.rot('RightLeg',.05-Math.min(0,wq)*3.6);
-      r.im=r.im||0; if(md!==r.md){ r.md=md; r.im=0; } r.im=Math.min(1,r.im+dt*.9); var e1=r.im*r.im*(3-2*r.im)*w1;
+    var V=MOUTH.V, sk=MOUTH.speaks(f), lv=sk?(f===V.fig?V.lvl:MOUTH.babble(r.t+r.h,r.h)*.8):0, wd=V.w, a=f.act||(f.talking||sk?'talk':null); W.pose(r.ph,r.sp,r.t); W.spk={lv:lv,on:sk&&V.on,txt:V.txt}; var y=VL.pose(W,a,r.t,f.talking)+VL.lift(f.g,a,r);
+    /* 가만히 서 있을 때: 한쪽 다리에 무게를 싣고, 몇 초마다 다른 몸짓을 하고, 곁에 사람이 있으면 서로 이야기한다 */
+    var cin=CINE.on(), still=!a&&r.sp<.5; r.iu=(r.iu==null?r.h%5:r.iu)-dt; r.im=r.im||0; if(!still&&a!=='talk') r.cm=null;
+    if(still&&!f.arms&&!f.carryM){ var w1=1-r.sp*2, ws=S(r.t*.34+r.h), wq=ws*Math.abs(ws)/(Math.abs(ws)*.75+.25)*.085*w1; W.rot('Hips',0,wq*.5,wq); W.rot('Spine',.01,-wq*.4,-wq*1.3); W.rot('LeftUpLeg',-.03-Math.max(0,wq)*2.2,0,-.05-wq); W.rot('LeftLeg',.05+Math.max(0,wq)*3.6); W.rot('RightUpLeg',-.03+Math.min(0,wq)*2.2,0,.05-wq); W.rot('RightLeg',.05-Math.min(0,wq)*3.6);
+      if(r.iu<=0){ r.im-=dt*1.7; if(r.im<=0){ r.im=0; r.iu=3.2+Math.random()*5; r.cm=null; if(!cin&&f!==player){ var bp=null, bd=2.9; if(Math.random()<.65) makeFigure.all.forEach(function(n){ if(n===f||n===player||!n.real||!n.g.visible||n.act||n.talking||n.real.sp>.3) return; var e=n.g.position.distanceTo(p); if(e<bd){ bd=e; bp=n; } }); if(bp){ r.cm=bp; r.iu=6+Math.random()*7; bp.real.cm=f; bp.real.iu=r.iu; bp.real.im=0; bp.real.md=0; } } var ML=cin?[0,1,0,3]:r.k==='boy'?[0,5,0,2,8]:[0,1,2,3,4,5,6,7,8]; r.md=r.cm?0:ML[Math.floor(Math.random()*ML.length)]; if(r.md===3&&!f.o.beard) r.md=1; } } else r.im=Math.min(1,r.im+dt*1.3); var e1=r.im*r.im*(3-2*r.im)*w1, md=r.md||0;
       var ov=function(L){ var hs=L.map(function(a){ return W.B[a[0].replace('ForeArm','Hand')]; }), q0=L.map(function(a){ return W.B[a[0]].quaternion.clone(); }), h0=hs.map(function(b){ return b.quaternion.clone(); }); L.forEach(function(a){ W.rot(a[0],a[1],a[2],a[3]); }); L.forEach(function(a,i){ var b=W.B[a[0]], n=b.quaternion.clone(); b.quaternion.copy(q0[i]).slerp(n,e1); if(hs[i]!==b){ n.copy(hs[i].quaternion); hs[i].quaternion.copy(h0[i]).slerp(n,e1); } }); };
-      if(md===1&&r.k!=='boy') ov([['LeftArm',-.18,0,-.70],['RightArm',-.18,0,.70],['LeftForeArm',-.75,-.72,0],['RightForeArm',-.80,.72,0]]);
-      else if(md===3&&f.o.beard) ov([['RightArm',-.42,0,.66],['RightForeArm',-1.75+S(r.t*2.2)*.05,.40,0],['LeftArm',-.10,0,-.66],['LeftForeArm',-.9,-.75,0]]);
-      else if(md===4) ov([['RightArm',.42,0,.22],['RightForeArm',-.35,1.15,.3]]); }
+      if(r.cm){ var cf=r.cm; if(!cf.real||cf.real.cm!==f||!cf.g.visible||cf.act||cf.talking||cf.real.sp>.4) r.cm=null; else { if(f.face!=null){ f.face=turnTo(f.face,Math.atan2(cf.g.position.x-p.x,cf.g.position.z-p.z),Math.min(1,dt*9)); if(!f.fixed&&f.wait!=null) f.wait=Math.max(f.wait,.4); } var mine=(Math.floor(r.iu/2.9)+(r.h>cf.real.h||(r.h===cf.real.h&&f.g.id>cf.g.id)?1:0))%2===0; sk=mine; lv=mine?MOUTH.babble(r.t+r.h,r.h)*.75:0; wd=S(r.t*6)*.5; W.spk={lv:lv,on:mine,txt:''}; MOUTH.gest(W,r.t,lv,mine,''); } }
+      else if(md===1) ov([['LeftArm',0.26,-0.6,-0.69],['LeftForeArm',0,-1.06,0.04],['RightArm',0.28,0.6,0.76],['RightForeArm',0,0.93,-0.2]]);
+      else if(md===2) ov([['RightArm',-1.42,0.55,-0.2],['RightForeArm',-0.75,0.98,-0.14]]);
+      else if(md===3) ov([['RightArm',-0.28,0.6,0.52],['RightForeArm',-1.1+S(r.t*2.2)*.05,1.28,-0.09]]);
+      else if(md===4) ov([['RightArm',.42,0,.22],['RightForeArm',-.35,1.15,.3]]);
+      else if(md===5) ov([['RightArm',-1.86,0.12,-0.2],['RightForeArm',-0.81+S(r.t*8)*.07,1.06,-0.09]]);
+      else if(md===6) ov([['RightArm',-1.42,0.55,-0.2],['RightForeArm',-0.75+S(r.t*3)*.10,0.98,-0.14]]);
+      else if(md===7) ov([['RightArm',0.38,0.56,0.62],['RightForeArm',0+S(r.t*5)*.05,0.19,0.15],['LeftArm',0.31,-0.53,-0.6],['LeftForeArm',-0.01-S(r.t*5)*.05,-0.23,-0.17]]);
+      else if(md===8) ov([['LeftArm',.42,0,-.22],['LeftForeArm',-.35,-1.15,-.3]]); }
+    if(a!=='lie') MOUTH.add(W,'Spine2',S(r.t*1.55+r.h)*.014);
     if(f.g.userData.crown&&W.B.Head){ var cr=f.g.userData.crown; f.g.updateMatrixWorld(true); W.B.Head.getWorldPosition(cr.position); f.g.worldToLocal(cr.position); cr.position.y+=.185; cr.position.z+=.012; }
     if(f.o&&f.o.carry&&!f.carryM&&!f.arms){ f.carryM=carryM(f.o.carry); if(f.carryM) f.g.add(f.carryM); }
     if(f.carryM){ var up1=(!a||a==='talk')&&!f.cine; f.carryM.visible=up1; if(up1){ if(f.o.carry==='jar'){ W.rot('RightArm',-.25,0,-1.62); W.rot('RightForeArm',-.25,0,-1.30); W.rot('RightHand',0,0,-.5); r.m.updateMatrixWorld(true); W.B.Head.getWorldPosition(v); f.g.worldToLocal(v); f.carryM.position.set(v.x,v.y+.215,v.z+.015); f.carryM.rotation.z=S(r.ph)*.02*Math.min(1,r.sp); } else { W.rot('LeftArm',-.30,0,-.66); W.rot('RightArm',-.30,0,.66); W.rot('LeftForeArm',-1.05,-.42,0); W.rot('RightForeArm',-1.05,.42,0); r.m.updateMatrixWorld(true); W.B.LeftHandMiddle1.getWorldPosition(v); f.g.worldToLocal(v); var vy=v.y, vz=v.z; W.B.RightHandMiddle1.getWorldPosition(v); f.g.worldToLocal(v); f.carryM.position.set(0,(vy+v.y)/2-.07,(vz+v.z)/2+.05); } } }
-    /* 가까이 오면 고개를 돌려 바라본다 */
-    if(f!==player&&a!=='lie'&&a!=='dance'){ var lx=P.x-p.x, lz=P.z-p.z, ld=Math.hypot(lx,lz), wy=0; if(ld<6.5&&ld>.4){ wy=Math.atan2(lx,lz)-f.g.rotation.y; wy=Math.atan2(S(wy),Math.cos(wy)); if(Math.abs(wy)>1.75) wy=0; wy=Math.max(-1.05,Math.min(1.05,wy)); } r.hy+=(wy-r.hy)*Math.min(1,dt*3.2); if(Math.abs(r.hy)>.02){ W.rot('Spine2',0,r.hy*.15); W.rot('Neck',0,r.hy*.35); W.rot('Head',S(r.t*.9)*.03+(f.talking?S(r.t*2.4)*.05:0),r.hy*.55+S(r.t*.45)*.03,S(r.t*.6)*.03); } }
+    /* 고개: 장면에서는 말하는 사람을, 평소에는 다가온 사람이나 이야기 상대를 보고, 아무도 없으면 둘레를 살핀다 */
+    if(a!=='lie'&&a!=='dance'&&a!=='bow'&&(f!==player||cin)&&!f.arms1){ var tg=cin?(V.fig&&V.fig!==f?V.fig.g.position:null):r.cm?r.cm.g.position:f!==player?player.g.position:null, wy=0, sees=0, max=cin?10:6.5, wp=0; if(tg&&(!cin||!a||/^(talk|sit|sitg|work|held|bound|point|look|clasp)$/.test(a))){ var lx=tg.x-p.x, lz=tg.z-p.z, ld=Math.hypot(lx,lz); if(ld<max&&ld>.4){ wy=Math.atan2(lx,lz)-f.g.rotation.y; wy=Math.atan2(S(wy),Math.cos(wy)); if(Math.abs(wy)>1.9) wy=0; else sees=1; wy=Math.max(-1.05,Math.min(1.05,wy)); } }
+      if(!sees&&(still||a==='talk')){ r.lu=(r.lu||0)-dt; if(r.lu<0){ r.lu=1.3+Math.random()*3.4; r.ly=Math.random()<.3?0:(Math.random()-.5)*(cin?.5:1.5); r.lp=(Math.random()-.55)*.24; } wy=r.ly||0; wp=r.lp||0; }
+      r.hy+=(wy-r.hy)*Math.min(1,dt*3.6); r.hp=(r.hp||0)+(wp-(r.hp||0))*Math.min(1,dt*3); var nod=sees&&!sk&&(cin||r.cm||f.talking)?Math.max(0,S(r.t*.8+r.h))*Math.max(0,S(r.t*5.2))*.09:0;
+      if(Math.abs(r.hy)+Math.abs(r.hp)+nod+lv>.02&&!(a&&/^(kneel|pray|clasp|slump|up|gaze|cover|hug|eat|trump)$/.test(a))){ MOUTH.add(W,'Spine2',0,r.hy*.15); MOUTH.add(W,'Neck',r.hp*.4,r.hy*.35); MOUTH.add(W,'Head',r.hp*.6+nod+(sk&&a!=='talk'?lv*.08:0),r.hy*.5); } }
+    else if(sk&&a!=='talk') MOUTH.add(W,'Head',lv*.08);
+    if(f._d==null||f._d<18) MOUTH.face(r.m,r.fs||(r.fs={}),dt,lv,sk?wd:0,a);
     r.m.rotation.x=f.tilt!=null?f.tilt:a==='lie'?-Math.PI/2:0; r.m.position.y=y;
     if(f.arms===2){ if(r.cl!==equip.cloth){ r.cl=equip.cloth; VL.dress(); } if(P.y>.02&&!player.act&&!CINE.on()){ W.rot('LeftUpLeg',-.85); W.rot('LeftLeg',1.05); W.rot('RightUpLeg',.12); W.rot('RightLeg',.55); }
       if(sw){ W.rot('Spine1',.10,sw.type==='melee'?.30*Math.sin(f.armR.rotation.y):0); if(sw.type==='melee'){ W.rot('LeftUpLeg',-.42,0,-.06); W.rot('LeftLeg',.42); W.rot('RightUpLeg',.26,0,.08); W.rot('RightLeg',.22); } }
@@ -180,9 +193,17 @@ var VL=null;
     if(f.arms===1||(f.arms===2&&lyreT>0)){ r.m.updateMatrixWorld(true); [['RightHandMiddle1',f.armR],['LeftHandMiddle1',f.armL]].forEach(function(e,i){ W.B[e[0]].getWorldPosition(v); f.g.worldToLocal(v); q.set(0,-.55,0).applyEuler(e[1].rotation); e[1].position.set(v.x-q.x,v.y-q.y,v.z-q.z-.04); }); }
   }
   if(RW&&typeof PICKS!=='undefined') RW.model('pome',function(p){ PICKS.forEach(function(q){ if(q.kind!=='food'||!q.g||!q.g.core) return; var c=q.g.core; c.geometry=new THREE.BufferGeometry(); c.children.slice().forEach(function(x){ c.remove(x); }); p.forEach(function(e){ var m=new THREE.Mesh(e.geo,e.mat); m.scale.setScalar(2.4); m.position.y=-.1; c.add(m); }); }); });
+  /* 한자리에 서 있는 이웃도 가끔 몇 걸음 거닐고 돌아선다 (주인공이 가까이 오면 멈춘다) */
+  /* 거니는 이웃이 서 있는 이웃에게 다가가 이야기를 나눈다 */
+  var vt=3; function free0(n){ return n.g.visible&&n.real&&!n.act&&!n.talking&&!n.follow&&!n.guard&&!n.scare&&!n.arms&&!n.carryM&&!n.real.cm; }
+  function visit(dt){ npcs.forEach(function(r){ var n=r.goTo; if(!n) return; r.goT-=dt; var d=Math.hypot(n.x-r.x,n.z-r.z); if(r.goT<0||!free0(n)||!free0(r)){ r.goTo=null; return; } if(d<1.75){ r.goTo=null; r.tx=r.x; r.tz=r.z; r.wait=3; var u=9+Math.random()*9; r.real.cm=n; n.real.cm=r; r.real.iu=n.real.iu=u; r.real.im=n.real.im=0; r.real.md=n.real.md=0; n.pt=null; } });
+    vt-=dt; if(vt>0) return; vt=2+Math.random()*3; var W0=npcs.filter(function(r){ return !r.fixed&&!r.goTo&&r.tx!=null&&free0(r)&&Math.hypot(P.x-r.x,P.z-r.z)<45; }); if(!W0.length) return; var r=W0[Math.floor(Math.random()*W0.length)], b=null, bd=15; npcs.forEach(function(n){ if(n===r||n.goTo||!free0(n)||n.real.sp>.3) return; var d=Math.hypot(n.x-r.x,n.z-r.z); if(d<bd){ bd=d; b=n; } }); if(!b) return; var e=Math.max(.01,bd); r.goTo=b; r.goT=bd/(r.spd||1)+6; r.wait=0; r.tx=b.x+(r.x-b.x)/e*1.3; r.tz=b.z+(r.z-b.z)/e*1.3; }
+  function pace(dt){ if(CINE.on()||dlg||uiOpen||inCombat) return; visit(dt); npcs.forEach(function(r){ if(!r.fixed||r.talking||r.act||r.follow||r.guard||r.staffM||!r.g.visible||!r.real||r.real.cm) return; var pd=Math.hypot(P.x-r.x,P.z-r.z); if(pd>45) return; if(r.p0==null||Math.hypot(r.x-r.p0[0],r.z-r.p0[1])>2.2){ r.p0=[r.x,r.z,r.home]; r.pw=2+Math.random()*9; r.pt=null; }
+      if(pd<3.4){ r.pt=null; r.pw=Math.max(r.pw,1.5); return; } if(!r.pt){ r.pw-=dt; if(r.pw>0) return; if(Math.hypot(r.x-r.p0[0],r.z-r.p0[1])>.5&&Math.random()<.6) r.pt=[r.p0[0],r.p0[1],1]; else { var q=Math.random()*6.28, e=.7+Math.random()*.75; r.pt=[r.p0[0]+Math.sin(q)*e,r.p0[1]+Math.cos(q)*e,0]; } r.pu=0; }
+      var dx=r.pt[0]-r.x, dz=r.pt[1]-r.z, d=Math.hypot(dx,dz), s=Math.min(d,.85*dt); r.pu+=dt; if(d<.06||r.pu>4){ r.home=r.pt[2]?r.p0[2]:r.face+(Math.random()-.5)*1.6; r.pt=null; r.pw=4+Math.random()*9; return; } r.home=r.face=turnTo(r.face,Math.atan2(dx,dz),Math.min(1,dt*5)); var n={x:r.x+dx/d*s,z:r.z+dz/d*s,y:0,b:0}, x0=n.x, z0=n.z; RSELF=r; resolve(n); RSELF=null; if(Math.hypot(n.x-x0,n.z-z0)>.004){ r.pt=null; r.pw=3; return; } r.x=n.x; r.z=n.z; }); }
   VL.list=function(){ return makeFigure.all; };
   VL.update=function(dt){
-    tm+=dt; camera.getWorldDirection(dirV); if(VL.stroll) VL.stroll(dt); var L=makeFigure.all, near=[], made=false, i, f;
+    MOUTH.tick(dt); pace(dt); tm+=dt; camera.getWorldDirection(dirV); if(VL.stroll) VL.stroll(dt); var L=makeFigure.all, near=[], made=false, i, f;
     adapt();
     for(i=0;i<L.length;i++){ f=L[i]; if((f===player&&IS_DAVID)||!f.g.parent||!f.g.visible) continue; var dx=f.g.position.x-camera.position.x, dz=f.g.position.z-camera.position.z, d=Math.hypot(dx,dz); f._d=d; if(d<(LOW?60:85)*(f.g.scale.x>1.4?1.6:1)) near.push(f); else { if(f.real) f.real.m.visible=false; else if(!f.hid){ f.hid=1; f.base.forEach(function(c){ c.visible=false; }); } } }
     near.sort(function(a,b){ return a._d-b._d; });

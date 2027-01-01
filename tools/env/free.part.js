@@ -189,12 +189,13 @@ var FR=null;
     var bt=FR.heat?'고발 '+'●●●'.slice(0,FR.heat)+'○○○'.slice(FR.heat)+(FR.away>1&&FR.guards.length?'  숨는 중 '+Math.ceil(14-FR.away):''):''; if(badge._t!==bt){ badge._t=bt; badge.textContent=bt; badge.style.display=bt?'block':'none'; }
   };
   /* 다윗의 자세 */
-  var LY=null; var hook=function(){ var np=player.newPose; if(!np||np.fr) return; player.newPose=function(dt){ var D=window.__david, W=D.W, y=0, t=last*.001; np(dt);
+  var LY=null; var hook=function(){ var np=player.newPose; if(!np||np.fr) return; player.newPose=function(dt){ var D=window.__david, W=D.W, y=0, t=last*.001; np(dt); var V=MOUTH.V, sk=MOUTH.speaks(player), lv=sk?V.lvl:0; W.spk={lv:lv,on:sk&&V.on,txt:V.txt};
       if(FR.ride){ y=.47+S(player.phase*1.0)*.012*Math.min(1,P.speed); W.pose(0,0,t); W.rot('LeftUpLeg',-1.05,0,.52); W.rot('RightUpLeg',-1.05,0,-.52); W.rot('LeftLeg',1.0); W.rot('RightLeg',1.0); W.rot('Spine',.10+Math.min(.22,P.speed*.022)); W.rot('LeftArm',-.45,0,-.62); W.rot('RightArm',-.45,0,.62); W.rot('LeftForeArm',-.55,-.2); W.rot('RightForeArm',-.55,.2); }
       else if(FR.carry){ W.rot('LeftArm',-.75,0,-.35); W.rot('RightArm',-.75,0,.35); W.rot('LeftForeArm',-1.75); W.rot('RightForeArm',-1.75); W.rot('Spine1',.10); }
       else if(FR.act==='reach'){ W.rot('RightArm',-1.25,0,.35); W.rot('RightForeArm',-.35); W.rot('Spine1',.12); }
       else if(FR.act==='pray') y=VL.pose(W,'kneel',t,true);
-      else if(player.act) y=VL.pose(W,player.act,t,true); else if(FR.act) y=VL.pose(W,FR.act,t,true);
+      else if(player.act) y=VL.pose(W,player.act,t,true); else if(FR.act) y=VL.pose(W,FR.act,t,true); else if(sk) y=VL.pose(W,'talk',t,true);
+      MOUTH.face(D.m,D.fs||(D.fs={}),dt,lv,sk?V.w:0,player.act||FR.act); if(player.act!=='lie'&&FR.act!=='lie') MOUTH.add(W,'Spine2',S(t*1.55)*.014);
       y+=VL.lift(player.g,player.act||(FR.act==='pray'?'kneel':FR.act),D); D.m.position.y=y; D.m.position.z=FR.ride?-.10:0; D.m.rotation.x=player.tilt!=null?player.tilt:(FR.act==='lie'||player.act==='lie')?-Math.PI/2:0; if(FR.carry||FR.act==='lie') backLyre.visible=false; WMESH.staff.parent.visible=!(FR.ride||FR.carry||FR.act||(player.act&&player.act!=='talk'&&player.act!=='raise')); }; player.newPose.fr=1; };
   function wool(){ sheep.forEach(function(s){ if(!s.model||s.wool||s.model.R) return; s.wool=1; s.g.traverse(function(e){ if(!e.isMesh||!e.material||!e.isSkinnedMesh) return; var m=e.material=e.material.clone(); if(m.name==='White'){ m.color.setRGB(.50,.43,.33); RW.fur(m,1.7,1.2,.018); } else RW.fur(m,2.2,.6,.02); }); }); }
   var _mu=modelsUpdate; modelsUpdate=function(dt){ hook(); wool(); _mu(dt); };

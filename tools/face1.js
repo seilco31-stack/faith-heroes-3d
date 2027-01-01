@@ -1,0 +1,10 @@
+// face1.js 출력.jpg 이름… : 얼굴을 크게, 다문 입 / 벌린 입 / 오므림 / 눈 감음 (HEAD 확대)
+const {chromium}=require('playwright'),fs=require('fs');const [,,out,...L]=process.argv;
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:400,height:300}});p.on('pageerror',e=>console.log('E',e.message.slice(0,300)));p.on('console',m=>{if(/WARN|rror|DBG/.test(m.text()))console.log(m.text().slice(0,300))});
+await p.addInitScript(()=>{try{localStorage.setItem('bible-char','moses')}catch(e){};window.requestAnimationFrame=f=>0;});
+await p.goto('http://localhost:8123/game/index.html#dev');await p.waitForTimeout(2500);
+const u=await p.evaluate(async L=>{const T=THREE,W=L.length>5?190:300,H=L.length>5?215:340,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;const S=new T.Scene();S.background=new T.Color(.5,.55,.6);S.add(new T.HemisphereLight(0xdfe8f0,0x8a7a60,.8));const d=new T.DirectionalLight(0xfff0d8,1.8);d.position.set(1,2,3);S.add(d);
+const V=L.length>5?[[.15,0,0,0],[0,.06,1,0]]:[[0,0,0,0],[.16,0,0,0],[.09,-.14,0,.25],[0,.06,1,0]],C=document.createElement('canvas');C.width=W*V.length;C.height=H*L.length;const q=C.getContext('2d'),cam=new T.PerspectiveCamera(20,W/H,.05,20),I=[];
+for(let i=0;i<L.length;i++){const t0=performance.now();const a=await new Promise(k=>__dev.VL.hero(L[i],null,k));if(!a){I.push(L[i]+' 없음');continue}S.add(a.g);a.g.updateMatrixWorld(true);const h=a.W.B.Head.getWorldPosition(new T.Vector3()),f=a.m._fr;I.push([L[i],f&&f.lip.toFixed(2),f&&f.ln,f&&f.E.map(e=>e?[e.x,e.y,e.z,e.r].map(v=>+v.toFixed(2)):0),Math.round(performance.now()-t0)]);
+for(let n=0;n<V.length;n++){if(a.m._fx)a.m._fx.set(...V[n]);cam.position.set(.22,h.y+.06,1.15);cam.lookAt(0,h.y+.05,0);r.render(S,cam);q.drawImage(r.domElement,n*W,i*H)}S.remove(a.g)}
+return [C.toDataURL('image/jpeg',.9),I]},L);fs.writeFileSync(out,Buffer.from(u[0].split(',')[1],'base64'));console.log(JSON.stringify(u[1]));await b.close()})()

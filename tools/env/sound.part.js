@@ -18,7 +18,9 @@ var SND=(function(){
       /* 못 받으면 조금 뒤에 다시 받는다. 네 번 다 안 되면 20초 쉬었다가 다음에 또 해 본다 */
       function(){ if(sg!==sig||st[id]!==1) return; var n=tri[id]=(tri[id]||0)+1; if(n<5){ st[id]=4; setTimeout(function(){ if(st[id]===4){ delete st[id]; load(id); } },500*Math.pow(2,n-1)); } else { st[id]=3; setTimeout(function(){ if(st[id]===3){ delete st[id]; delete tri[id]; } },20000); } });
   }
-  function start(id,k,o){ o=o||{}; var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); s.start(t);
+  /* 지금 나오는 목소리의 크기와 밝기 (입 모양에 쓴다). 소리를 기다리는 중이면 0, 목소리가 없으면 null */
+  var AN=null, AD=null; function voice(){ if(!cur) return null; if(!cur.e) return 0; if(!AN||AU.ctx.state!=='running') return null; AN.getByteTimeDomainData(AD); var s=0, z=0, i, v, p=0; for(i=0;i<1024;i++){ v=(AD[i]-128)/128; s+=v*v; if(v*p<0) z++; if(v) p=v; } return [Math.sqrt(s/1024),Math.max(-1,Math.min(1,(z/1024-.030)*26))]; }
+  function start(id,k,o){ o=o||{}; var oi=order.indexOf(id); if(oi>=0){ order.splice(oi,1); order.push(id); } var c=AU.ctx, s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+(o.at||0), d=buf[id].duration; s.buffer=buf[id]; if(o.rate) s.playbackRate.value=o.rate; g.gain.value=o.g==null?1:o.g; s.connect(g); if(o.pan&&c.createStereoPanner){ var pn=c.createStereoPanner(); pn.pan.value=o.pan; g.connect(pn); pn.connect(out(k)); } else g.connect(out(k)); if((k==='vo'||k==='god')&&c.createAnalyser){ if(!AN){ AN=c.createAnalyser(); AN.fftSize=1024; AD=new Uint8Array(1024); } g.connect(AN); } s.start(t);
     if(o.len){ if(o.len>d){ s.loop=true; s.loopStart=Math.min(.12,d*.1); s.loopEnd=d-.12; } g.gain.setValueAtTime(g.gain.value,t+Math.max(.05,o.len-.7)); g.gain.linearRampToValueAtTime(.0001,t+o.len); s.stop(t+o.len+.05); }
     var e={s:s,g:g,id:id}; live.push(e); s.onended=function(){ var i=live.indexOf(e); if(i>=0) live.splice(i,1); }; log.push(id); if(log.length>400) log.shift(); return e; }
   function fade(e,sec){ if(!e||e.off) return; e.off=1; var t=AU.ctx.currentTime; try{ e.g.gain.cancelScheduledValues(t); e.g.gain.setTargetAtTime(0,t,sec/3); e.s.stop(t+sec*1.6); }catch(_){} }
@@ -105,7 +107,7 @@ var SND=(function(){
   /* 화면을 가렸다 돌아오거나 전화가 오면 소리가 멈춘 채로 있다. 다음에 누를 때 다시 켠다 */
   function wake(){ var c=AU.ctx; if(c&&c.state!=='running'&&c.state!=='closed') try{ var p=c.resume(); if(p&&p.catch) p.catch(function(){}); }catch(_){} }
   ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){ window.addEventListener(n,wake,true); }); document.addEventListener('visibilitychange',function(){ if(!document.hidden) wake(); });
-  return {pre:pre,talk:function(on){ talking=on; if(!on) hush(.4,1); },ducked:function(){ return ducked; },bus:out,amb:amb,shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
+  return {voice:voice,pre:pre,talk:function(on){ talking=on; if(!on) hush(.4,1); },ducked:function(){ return ducked; },bus:out,amb:amb,shot:shot,end:end,fx:fx,say:say,hush:hush,dur:dur,pull:pull,cues:T,log:log,man:function(){ return man; },state:function(){ return {st:st,cur:cur&&cur.id,live:live.map(function(e){ return e.id; })}; }};
 })();
 /* 여는 글: 줄마다 목소리가 끝날 때까지 글을 띄워 둔다. 소리가 꺼져 있으면 예전처럼 3.6초씩 */
 (function(){ var D=['유다 땅, 베들레헴.','나는 다윗.\n이새의 여덟 아들 가운데 막내다.','형들이 집안의 일을 맡는 동안\n나는 들에서 아버지의 양을 친다.','아무도 눈여겨보지 않는 목동.\n그러나 주님은 사람의 중심을 보신다.'];
