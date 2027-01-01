@@ -1,11 +1,11 @@
 { /*CH*/{n:'노아',sub:'당대에 완전한 의인',title:'하나님과 동행한 사람',place:'홍수 전의 땅',look:{tunic:0x9a7a52,sash:0x4a3320,hair:0xc8c0b0,beard:true,mantle:0x5a6a4a,skin:0xcf9c70},
   intro:['땅에 사람의 악이 가득하던 때.','나는 노아.\n세 아들 셈과 함과 야벳의 아버지다.','마을은 점점 거칠어지지만\n나는 하나님과 함께 걷기를 원한다.','그런 나에게 하나님이 말씀하신다.\n방주를 만들라고.'],
-  pray:['"노아는 여호와께 은혜를 입었더라." — 창세기 6장에서','"노아가 하나님이 자기에게 명하신 대로 다 준행하였더라." — 창세기 6장에서','"내가 내 무지개를 구름 속에 두었나니." — 창세기 9장에서']}/**/:0,
+  pray:['"노아는 여호와께 은혜를 입었더라." — 창세기 6장에서','"노아가 그와 같이 하여 하나님이 자기에게 명하신 대로 다 준행하였더라." — 창세기 6장에서','"내가 내 무지개를 구름 속에 두었나니." — 창세기 9장에서']}/**/:0,
  cl:{linen:[0xa58a62,1,0x4a3a22],mantle:[0x5f6b48,2,0x2c3420,0xc9a35a],sash:0x4a3320},
- P:{wife:['노아의 아내','g 7a5a6a d8c8a8','당신 곁에서 돕겠어요.'],shem:['셈','m 6f7f55 - b a5a3a22','아버지, 무엇이든 시키세요.'],ham:['함','m 8a5a3a - b','나무가 정말 큽니다.'],japheth:['야벳','m 7a8fa6 -','역청 냄새가 코를 찌르네요!'],mocker:['구경꾼','m a6694a 9a3d2f b m5a3a4a','산 위에 배라니, 하하!'],worker:['일꾼','m b89a5a -','벽돌을 더 가져와라!']},
+ P:{wife:['노아의 아내','g 7a5a6a d8c8a8','당신 곁에서 돕겠어요.'],shem:['셈','m 6f7f55 - b a5a3a22','아버지, 무엇이든 시키세요.'],ham:['함','m 8a5a3a - b','나무가 정말 큽니다.'],japheth:['야벳','m 7a8fa6 -','역청 냄새가 코를 찌르네요!'],worker:['일꾼','m b89a5a -','벽돌을 더 가져와라!']},
  A:{
-  yard:{n:'방주를 짓는 언덕',k:'hill',r:42,sp:[0,20],set:'arkframe -4 -16 1 90 ?#1; ark -4 -16 1 -90 ?#2-; tentbig 16 6 1; logs 12 -6 1 20 ?#1; planks 9 -4 1 ?#1; pitch 6 -5 1 ?#1; scaffold 8 -16 1 ?#1; house -24 12 5 5 3 0; house -29 4 5 6 3 1; fire 10 8',pc:'oak rocks oak wheat oak rocks',shop:[-16,16],bed:[16,6],pop:'goat 3 -16 6 4; hen 4 12 12 3; camel 1 24 -4 3',
-   npc:[['wife',12,4],['shem',5,-5,null,{c:'#1-2'}],['ham',9,-8,null,{c:'#1',act:'work'}],['japheth',1,-8,null,{c:'#1',act:'work'}],['mocker',-12,9,null,{c:'#1'}]]},
+  yard:{n:'방주를 짓는 언덕',k:'hill',r:42,sp:[0,20],set:'arkframe -4 -16 1 90 ?#1,@wood; ark -4 -16 1 -90 ?#2-; tentbig 16 6 1; logs 12 -6 1 20 ?#1,@plan; planks 9 -4 1 ?#1,@plan; pitch 6 -5 1 ?#1,@wood; scaffold 8 -16 1 ?#1,@wood; house -24 12 5 5 3 0; house -29 4 5 6 3 1; fire 10 8',pc:'oak rocks oak wheat oak rocks',shop:[-16,16],bed:[16,6],pop:'goat 3 -16 6 4; hen 4 12 12 3; camel 1 24 -4 3',
+   npc:[['wife',12,4],['shem',5,-5,null,{c:'#1-2'}],['ham',9,-8,null,{c:'#1,@plan',act:'work'}],['japheth',1,-8,null,{c:'#1,@plan',act:'work'}]]},
   ararat:{n:'아라랏 산',k:'green',r:38,sp:[0,12],set:'ark -6 -22 1 -90; altar 4 -4 1 0 ?@altar; tentbig 16 4 1; rock -14 2 1.4; rock 18 -10 1.6; bush 6 10; bush -9 9',pc:'rocks olive rocks olive rocks',bed:[16,5],pop:'goat 4 -12 6 6; bird 6 6 6 5; camel 2 14 -10 4',
    npc:[['shem',6,2,null,{id:'shem2'}],['wife',11,2,null,{id:'wife2'}],['japheth',-3,3,null,{id:'jap2'}]]},
   shinar:{n:'시날 평지',k:'sand',r:42,sp:[0,20],set:'tower 0 -20 5; house -20 4 5 5 3 0; house 22 6 5 6 3 1; stall 12 12; fire -8 6',pc:'palms cart palms rocks palms',crowd:[[-6,4],[7,2],[4,9],[-10,10],[10,-4]],pop:'camel 2 -18 14 4; hen 3 14 16 3',
@@ -13,10 +13,10 @@
  },
  C:[
   {n:'노아의 방주',a:'yard',rw:8,end:'노아는 하나님이 자기에게 명하신 대로 다 준행하였다.',s:[
-   {t:'talk',npc:'shem',o:'맏아들 셈과 이야기하기',p:['@1:6'],y:'@1:8',cut:'call'},
-   {t:'collect',kind:'sack',pts:[[20,-4],[-18,-6],[2,12]],l:'잣나무 옮기기',noun:'잣나무',o:'방주 지을 잣나무 재목 세 묶음 모으기'},
+   {t:'talk',npc:'shem',o:'맏아들 셈과 이야기하기',p:['@1:6'],y:'@1:8',cut:'call',set:'plan'},
+   {t:'collect',kind:'sack',pts:[[20,-4],[-18,-6],[2,12]],l:'고페르 나무 옮기기',noun:'고페르 나무',o:'방주 지을 고페르 나무 세 묶음 모으기',set:'wood'},
    {t:'act',at:[4,-10],r:4,l:'방주 뼈대 맞추기',o:'방주 뼈대로 가서 나무 맞추기',cut:'build'},
-   {t:'talk',npc:'mocker',o:'구경꾼의 말 들어 보기',p:['@1:21'],q:[['@1:24',1,1],['그렇군요, 그만두겠소.',0]],wrong:'@1:23',cut:'scoff'},
+   {t:'voice',at:[-3,-5],r:6,l:'방주를 바라보며 생각하기',who:'노아',o:'아직 보이지 않는 일을 생각해 보기',p:['@1:22'],q:[['하나님이 말씀하신 대로 끝까지 짓자',1,1],['이제 그만두자',0]],wrong:'(보이지 않아도 하나님의 말씀은 반드시 이루어진다.)',cut:'press'},
    {t:'collect',kind:'basket',pts:[[-20,8],[18,10],[12,-14]],l:'양식 모으기',noun:'양식',o:'사람과 짐승이 먹을 양식 모으기',pre:'food'},
    {t:'talk',npc:'shem',o:'셈에게 양식을 확인하기',p:['@1:19'],y:'@1:20',cut:'done'}]},
   {n:'홍수와 비둘기',a:'yard',rw:10,ret:['yard',0,14,3.14],end:'노아와 그 가족, 그리고 모든 짐승과 새가 종류대로 방주에서 나왔다.',s:[
@@ -41,7 +41,7 @@
   call:`# at=4,2 clear=14
 & me 0 0 180 kneel
 @1:9 cam:1.3,1.25,-2.7,0,.95,0,.9,1.1,-1.9,0,1.0,0 fx:glow,0,5,3,14,.6 ~holy:0:.6:8 ~thunderfar:.5:.5
-@1:10 cam:1.5,1.9,3.9,-.8,1.9,-12,1.9,2.2,4.6,-.8,2.1,-12
+@1:10 cam:-1.5,1.5,-3.0,0,1.15,0,-1.1,1.4,-2.3,0,1.15,0
 @1:12 me=gaze cam:-1.0,1.45,-2.1,0,1.4,0,-.7,1.45,-1.6,0,1.45,0
 @1:13 me=0 quiet c:me`,
   build:`# at=0,-10 clear=16
@@ -49,10 +49,9 @@
 @1:14 cam:13,7,14,-2,2.6,-6,11,6,12,-2,2.6,-6 ~hammer:0:.6:7 ~saw:1.5:.5:6
 @1:15 cam:-9,3,7,-2,2.6,-6,-7,2.6,7.5,-1,2.6,-6 ~chop:0:.6:7 ~hammer:2:.4:6
 @1:16 +pitch,3.2,1.0 c:me ~woodbreak:.5:.3 ~hammer:0:.4:6`,
-  scoff:`# at=-10,6 clear=9
-& man*6 0 3 2.4 180 cheer; me 2 -1 -40; mocker -.4 .6 130 point
-@1:22 c:me me=slump ~laugh:0:.7 ~murmur:0:.4:7
-@1:23 to:yard,0,-10 &me,2.4,.8,200,work cam:6,2.4,8,-1,2.4,-6,5,2.2,7,-1,2.4,-6 h17 ~hammer:0:.7:8`,
+  press:`# at=0,-10 clear=16
+& me 2.4 .8 200 work; shem .2 1.0 180 work; ham 4.6 .2 200 work; japheth -3 .8 160 work
+@1:23 cam:6,2.4,8,-1,2.4,-6,5,2.2,7,-1,2.4,-6 h17 ~hammer:0:.7:8 ~saw:2:.4:5`,
   food:`# at=2,2 clear=10
 & me 0 0 180 look
 @1:17 cam:2.4,2.4,-4.4,0,1.3,1,2.0,2.2,-3.8,0,1.3,1 fx:glow,0,5,4,12,.5 ~holy:0:.4:6

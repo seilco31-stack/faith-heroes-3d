@@ -14,6 +14,7 @@ OV={
  'daniel':[('뜻을 정하다',0),('금지된 기도',['기도하면 벌을 받는다는 것을 알고도 다니엘은 어떻게 했나요?',['전에 하던 대로 하루 세 번 기도했다','창문을 닫고 숨었다','왕에게 대신 기도했다']],'다니엘은 전에 하던 대로 하루 세 번씩 무릎을 꿇고 기도하며 그의 하나님께 감사하였다.','다니엘 6:10'+Z),('사자 굴',2)]}
 HB={'elijah':['열왕기상','열왕기상','열왕기상'],'moses':['출애굽기']*3}
 CL=dict(joseph=dict(linen=[0xf0e0bc,1,0x9c3b26],mantle=[0xffffff,4,0xffffff],sash=0x8a3b24),moses=dict(linen=[0xb89a70,1,0x6b3a2a],mantle=[0x7a3f2c,2,0x2c1a14,0xb58a4a],sash=0x3a2618),joshua=dict(linen=[0xb8763a,1,0x6a2016],mantle=[0x8f2018,1,0xc99a3a],armor=[0x8a6a3a,5,0x8a6230,0x5a3a1c],sash=0x3a2214),elijah=dict(linen=[0x8f7a5c,1,0x4a3826],mantle=[0x6a5038,6,0x3a2a1a],sash=0x2a1a10),daniel=dict(linen=[0x2f5688,7,0xd6a53a,0xd6a53a],mantle=[0x6a2f4a,7,0xd6a53a,0xd6a53a],sash=0xc9973c),david=dict())
+EX=json.load(open(R+'/exact.json'))   # 개역개정 본문 그대로인 구절(인물|장 또는 V)
 H={}
 for k in ORD:
     d=D['h'][k]; T=[]
@@ -30,7 +31,9 @@ for k in ORD:
             o=OV[k][i]
             if len(o)==2: c=d['ch'][o[1]]; T.append([o[0],c['q'],c['end']['v'],c['end']['c'],''])
             else: T.append([o[0],o[1],o[2],o[3],''])
-    H[k]=dict(n=d['name'],v=d['verse'],ch=T,bk=HB.get(k) or D['hb'][k][:3])
+    for i in range(3):
+        if '%s|%d'%(k,i+1) in EX: T[i][2],T[i][3]=EX['%s|%d'%(k,i+1)]
+    H[k]=dict(n=d['name'],v=EX.get(k+'|V') or d['verse'],ch=T,bk=HB.get(k) or D['hb'][k][:3])
 MO={'m_goliath':('david',2),'m_sea':('moses',2),'m_carmel':('elijah',1),'m_jericho':('joshua',2),'m_den':('daniel',2),'m_fish':('jonah',0),'m_esther':('esther',2),'m_tomb':('jesus',2),'m_damascus':('paul',0)}
 A=[]
 for a in D['ach']:

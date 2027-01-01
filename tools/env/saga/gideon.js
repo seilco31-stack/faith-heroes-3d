@@ -1,11 +1,11 @@
 { /*CH*/{n:'기드온',sub:'요아스의 아들 · 사사',title:'큰 용사여',place:'오브라',look:{tunic:0xb89a6a,sash:0x6a2f20,hair:0x2c1c12,beard:true,mantle:0x7a4a2a,skin:0xcf9a68},
   intro:['미디안의 손에 넘어간 지 일곱 해.\n오브라 마을.','나는 기드온.\n요아스의 아들, 집에서 가장 작은 자다.','씨를 뿌리면 미디안 사람이 와서\n모두 빼앗아 간다.','그래서 나는 포도주 틀에 숨어\n밀을 타작한다.'],
-  pray:['"큰 용사여, 여호와께서 너와 함께 계시도다." — 사사기 6장에서','"안심하라 두려워하지 말라 네가 죽지 아니하리라." — 사사기 6장에서','"여호와께서 너희를 다스리시리라." — 사사기 8장에서']}/**/:0,
+  pray:['"큰 용사여, 여호와께서 너와 함께 계시도다." — 사사기 6장에서','"너는 안심하라 두려워하지 말라 죽지 아니하리라." — 사사기 6장에서','"여호와께서 너희를 다스리시리라." — 사사기 8장에서']}/**/:0,
  cl:{linen:[0xc9ae7c,1,0x6a2f20],mantle:[0x7a4a2a,2,0x3a1f12,0xc99a4a],sash:0x6a2f20},
  P:{pro:['선지자','o 7a6a50 - s m4a3a2a','하나님의 말씀을 잊지 마십시오.'],angel:['여호와의 사자','m f6efdc - p0 b s','……'],joash:['요아스','o a8744a 6a3a2a b m5a3a26','내 아들이 큰일을 하였소.'],serv:['종','m 9a8a5a -','무엇이든 돕겠습니다.'],pura:['부라','m 8a9a6a - b','제가 함께 가겠습니다.'],town:['성읍 사람','m 6a5a7a 8a3a2a b','누가 바알의 제단을 헐었소?'],eph:['에브라임 사람','m 5a7a5a 7a5a2a b','왜 우리를 부르지 않았소?'],suk:['숙곳의 방백','m 7a3f5a e6dcc6 b m3a2a4a','떡을 달라고?'],isr:['이스라엘 사람','m b08a4a 5c3a2a b','당신이 우리를 구원하셨습니다.'],mid1:['미디안 병사','m 5a2a2a 2a2a30 b','……'],mid2:['미디안 병사 둘','m 6a3a2a 3a2a2a b','……']},
  guard:{tunic:0x5a2a2a,cover:0x2a2a30,sash:0xc99a3a},
  A:{
-  oph:{n:'오브라',k:'hill',r:40,sp:[0,16],set:'press 0 -6 1; bigtree 11 -4 1; flatstone 8.4 -1 1.2; altar 7 6 .9 0 ?#1,@shalom; altar 7 6 .9 0 ?#3; cave -20 -14; house -14 4 6 5 3 1; house 18 10 6 5 3.2 3 1; house -8 20 5 5 3 1; baal -16 -8 1 60 ?!torn,#1; altar -14 -7 1 0 ?!torn,#1; asherah -18 -5 1 60 ?!torn,#1; rubble -15 -7 1 0 ?@torn; altarfire -11 -12 1 0 ?@torn; well 4 16 1; fire 14 6',pc:'wheat olive rocks oak rocks olive',shop:[0,24],bed:[-22,4],pop:'goat 4 14 14 5; hen 4 -10 10 3',crowd:[[-6,12],[12,14]],
+  oph:{n:'오브라',k:'hill',r:40,sp:[0,16],set:'pressdry 0 -6 1; bigtree 11 -4 1; flatstone 8.4 -1 1.2; altar 7 6 .9 0 ?#1,@shalom; altar 7 6 .9 0 ?#3; cave -20 -14; house -14 4 6 5 3 1; house 18 10 6 5 3.2 3 1; house -8 20 5 5 3 1; baal -16 -8 1 60 ?!torn,#1; altar -14 -7 1 0 ?!torn,#1; asherah -18 -5 1 60 ?!torn,#1; rubble -15 -7 1 0 ?@torn; altarfire -11 -12 1 0 ?@torn; well 4 16 1; fire 14 6',pc:'wheat olive rocks oak rocks olive',shop:[0,24],bed:[-22,4],pop:'goat 4 14 14 5; hen 4 -10 10 3',crowd:[[-6,12],[12,14]],
    npc:[['pro',-5,9,null,{c:'#1,!shalom'}],['serv',6,10,null,{c:'#1'}],['joash',-10,6],['isr',3,3,null,{c:'#3'}]]},
   harod:{n:'하롯 샘',k:'green',r:42,sp:[0,20],riv:-14,snd:'river',set:'tentbig -14 12 1; tentbig 16 14 1; tentbig 24 2 .8; rock -10 -4 1.6; rock 12 -5 1.3; fire 4 14; fire -8 18; trumpetpot 8 10 1 0 ?@three; bigtree -22 0 1',pc:'rocks oak rocks olive oak',crowd:[[-6,12],[-9,8],[8,18],[10,14],[-4,17],[12,10]],shop:[-24,14],bed:[-14,12.6],
    npc:[['pura',3,9]]},
@@ -48,14 +48,14 @@
 @1:10 c:angel angel=0
 @1:11 me=slump c:me
 @1:12 fx:glow,0,5,-3,10,.5 high ~holy:0:.6:7
+@1:18 me=pray c:me
 @1:13 me=kneel two:angel
 @1:14 c:angel ~harp:.3:.4`,
   offer:`# at=8.4,-1 clear=11
 & me 0 2.2 180 give; angel -1.7 .6 100
 : breads 0 0 1 0 .5; basket -.5 .3 .7 0 .42; jar=pots .9 1.2 .1
 @1:15 -breads -basket me>.2,2.2 cam:-3.4,2.0,4.6,0,.9,.6 ~steps:0:.5:4
-@1:16 +breads=br,0,0,1,0,.5 +basket=bk,-.45,.2,.7,0,.42 c:angel
-@1:18 me=pray c:me ~pour:.2:.5
+@1:16 +breads=br,0,0,1,0,.5 +basket=bk,-.45,.2,.7,0,.42 c:angel ~pour:1:.5
 @1:19 me=0 angel=point +altarfire=af,0,0,.8,0,-.4 -br -bk fx:sparks,0,0,3 cam:2.8,1.7,3.6,-.4,1.1,.4 ~ignite:.1:.9 ~bigfire:.5:.7:6
 @1:20 -angel me=kneel cam:2.5,1.35,3.0,.1,1.0,2.1,2.2,1.3,2.9,.1,1.05,2.1 ~wind:0:.4:4
 @1:21 -af fx:glow,0,5,-4,12,.5 me=kneel high ~holy:0:.6:6
@@ -64,7 +64,7 @@
 & me 1.8 2.4 200 pull; man*8 4 1.6 2.0 240 pull
 : torch=t1 3 3 1; torch=t2 -1 3.4 1; cow=w1 6 4 1 -120
 @1:27 baal=0 cam:7,2.6,7,-1,1.4,0,5.6,2.4,6,-1.4,1.3,0 ~rope:0:.6 ~hammer:.6:.6:4 ~collapse:3:.8
-@1:28 to:oph,-14,-7 h7 +rubble,0,0,1.1 +altarfire,3,-5,1 &townA=man4,0,3,180 &man*7,1,5,2,190 cam:-4,2.4,6.6,.6,1,1,-3,2.2,5.8,.6,1,1 ~rooster:0:.6 ~murmur:.6:.7:6
+@1:28 to:oph,-14,-7 h7 hid:baal,altar,asherah +rubble,0,0,1.1 +altarfire,3,-5,1 &townA=man4,0,3,180 &man*7,1,5,2,190 cam:-4,2.4,6.6,.6,1,1,-3,2.2,5.8,.6,1,1 ~rooster:0:.6 ~murmur:.6:.7:6
 @1:29 &town,3.4,2,100,point &joash,5.2,1.6,-80 c:town ~shout:0:.4
 @1:30 joash=give c:joash
 @1:31 &me,6.6,2.6,-100 c:me ~harp:.3:.5`,
@@ -82,7 +82,7 @@
 @2:6 +dew=d2,0,1,2 me=raise h6.4 cam:-1.81,1.55,-1.41,0,1.21,1.17,-1.63,1.55,-1.15,0,1.21,1.17 ~harp:.2:.5`,
   home:`# at=0,2 clear=16
 & me 0 0 0; man*14 2 7 3.6 180; pura -1.8 .4 0
-@2:11 mans^20,20 mans>12,18 cam:-3,2.6,-3.4,2,1,6,-2.6,2.8,-4,4,1,8 ~steps:0:.7:7 ~murmur:0:.5:7
+- t4.4 mans^20,20 mans>12,18 cam:-3,2.6,-3.4,2,1,6,-2.6,2.8,-4,4,1,8 ~steps:0:.7:7 ~murmur:0:.5:7
 @2:12 -mans &man*7,2,5,2.4,180 me=look fx:glow,0,6,6,14,.4 high ~holy:0:.4:7`,
   drink:`# at=0,-6.4 clear=16
 & me 0 3.4 180; pura 1.6 3.8 180; man=d1 -3 -.2 180 kneel; man3=d2 -1.6 -.3 180 kneel; man4=d3 0 -.2 180 bow; man5=d4 1.6 -.3 180 kneel; man6=d5 3.2 -.2 180 bow; man7=d6 4.6 -.3 180 kneel; man8=d7 -4.6 -.2 180 bow

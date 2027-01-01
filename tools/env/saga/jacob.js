@@ -44,22 +44,24 @@
 @1:2 esau>9,12 cam:-3,1.9,3,3,1.1,3 ~steps:.3:.5:4
 @1:3 to:beer,-6,-4 &reb,0,0,90,point &me,1.4,.4,-100 c:reb`,
   dress:`# at=-6,-5 clear=9
-& me 0 0 60; reb 1.1 .6 -120 work
-@1:10 two:reb ~cloth:.5:.8 ~cloth:3:.6
+& me 0 0 60; reb 1.1 .6 -120
+@1:8 cam:-2,1.9,3,.5,1.1,.2 ~harp:0:.3
+@1:10 reb=work two:reb ~cloth:.5:.8 ~cloth:3:.6
 @1:11 c:me me=slump ~cloth:.3:.7
 @1:12 me=0 reb=give +jar=pot,.55,.35,.5,0,1.0 ~pots:.6:.5
-@1:8 -pot me>8,-2 cam:-2,2,3,4,1.1,-1 ~steps:0:.5:4`,
+- t3.2 -pot me>8,-2 cam:-2,2,3,4,1.1,-1 ~steps:0:.5:4`,
   bless:`# at=8,-8 clear=9
 & isaac 0 -.7 0 sit; me 0 .9 180 kneel
 @1:13 isaac=give cam:2.4,1.3,1.6,0,.9,0
 @1:14 quiet c:me
 @1:17 me@0,.2,180 me=kneel cam:-2.2,1.4,1.4,0,.9,-.2 ~harp:.4:.4
-@1:18 isaac=raise cam:0,1.1,3.4,0,1.0,-.4,0,1.1,2.9,0,1.1,-.6 fx:glow,0,3,-1,6,.35
+@1:18 isaac=raise cam:1.5,1.5,2.5,0,1.05,-.4,1.2,1.45,2.1,0,1.1,-.5 fx:glow,0,3,-1,6,.35
 @1:20 -glow me=0 me>-14,2 &esau,10,9,-140 esau>1.2,1.4 cam:4,2.4,6,0,1.1,0 ~steps:0:.5:7
 @1:22 esau=give two:esau
 @1:23
-@1:24 esau=cover quiet c:esau
+@1:24/1 quiet c:esau
 @1:26 c:isaac
+@1:24/2 esau=cover quiet c:esau
 @1:27 esau=kneel quiet cam:1.6,1.5,-2.0,1.0,.8,1.4
 @1:28 esau=slump cam:3.6,2.2,4.4,.8,.7,1 h18 ~wind:0:.6:9`,
   leave:`# at=7,-6 clear=10
@@ -88,9 +90,9 @@
 & me 0 1.9 180 pushd; rachel 7 5 -110; shep -3.4 2 120
 @2:9 rachel>3.4,3.6 s1>3.4,2 s2>4,1.6 s3>4.6,2.4 cam:-4,2.6,6.4,1,1,1,-3.4,2.3,5.6,2,1,1.4 ~sheep:.3:.7 ~lamb:2:.5
 @2:10 fs>-2.4,.6 me>-.2,1.3 cam:3.4,2.2,4.2,0,.8,0 ~slide:.2:.9 ~stone:1.4:.7 ~pour:3:.8
-@2:11 me@1.8,3.2,80 me=0 rachel^me c:me
-@2:12 me^rachel c:rachel
-@2:13 me=cover two:rachel ~harp:.2:.4 cam:2.9,1.46,6.39,2,1.11,3.25,2.81,1.46,6.07,2,1.11,3.25
+@2:13 me@1.8,3.2,80 me=0 rachel^me me=cover ~harp:.2:.4 cam:2.9,1.46,6.39,2,1.11,3.25,2.81,1.46,6.07,2,1.11,3.25
+@2:11 me=0 me^rachel c:me
+@2:12 c:rachel
 @2:14 -s1 &laban,10,-5,0 laban>2.8,1.8 rachel@4.6,3.6,-100 cam:4.23,1.46,5.82,2,1.1,3.25,4.01,1.46,5.56,1.99,1.1,3.25 ~run:0:.7
 @2:15 laban=hug me=hug me@2.1,2.5,150 c:laban`,
   seven:`# at=6,-8 clear=11
@@ -104,7 +106,7 @@
 : camel=c1 4.4 1.6 1 -90; camel=c2 6.4 -1.6 1 -90; sheep=s1 5 3.4 1 -90; sheep=s2 6 3.8 1 -90; donkey=d1 3.6 3 1 -90
 @2:29 me>-14,2 rachel>-12.6,2.6 leah>-12.2,1 boy1>-11.4,3.4 boy2>-11,2 boy3>-10.6,.6 c1>-9.6,3.6 c2>-7.6,.4 s1>-9,5.4 s2>-8,5.8 d1>-10.4,5 cam:-6,3,9,0,1.2,0,-12,3,10,-7,1.2,2 ~camels:.4:.7 ~sheep:2:.5 ~kidlaugh:3:.4
 @2:30 to:bethel,6,6 h17 &me,0,0,0 &laban,1.4,9,190 &man*4,3,11,1.6,190 laban>.6,1.6 mans>2.4,4 me^laban cam:-4,2.4,5,.6,1.1,1,-3.4,2.2,3.6,.4,1.2,.8 ~hoof:0:.6:6
-@2:31 h22 laban=lie laban@.6,1.6,190 me@-8,-2 fx:glow,.6,3,1.6,7,.6 cam:2.8,1.9,4,.6,.4,1.4
+@2:31 h19.4 laban=lie laban@.6,1.6,10 mans@-7,9 me@-8,-2 fx:glow,.6,3,1.6,7,.6 cam:3.3,1.8,3.0,.6,.4,1.8
 @2:32 cam:1.6,2.8,3.2,.6,.3,1.6 ~holy:0:.5:6
 @2:33 h9 -glow laban=0 me@-.9,1.2,80 laban^me c:laban
 @2:34 +stonepile,0,-1.2,1 +pillarstone,-1.6,-1.6,1 me=work laban=work mans@0,3.4 cam:3.6,2.4,4,-.4,.7,-.4 ~stone:.4:.8 ~stones:2:.6
@@ -143,16 +145,16 @@
 @3:21 me=0 esau>>.8,1.0 me=hug/.5 esau=hug/.5 cam:3.4,1.7,2.6,.3,1.2,.4,2.6,1.6,1.8,.4,1.25,.5 ~run:0:.7 ~harp:2.6:.6
 @3:22 esau@1.6,1.2,-130 esau=0 me=0 me^esau rachel>-1.4,-.6 leah>-.4,-1.2 c:esau
 @3:23 c:me me=give
-@3:24 me=pray c:me
 @3:25 c:esau
+@3:24 me=pray c:me
 @3:27 c:me
 @3:28 esau>4,18 mans>2,24 esau=0 me=wave cam:-2.2,2,-2.6,2,1.2,8 ~march:0:.4:6
 @3:30 to:jabbok,6,22 &me,0,2.8,180,raise &rachel,1.6,3.4,190,pray &leah,-1.6,3.4,170,pray &boy1,.8,4.4,180,pray &boy2,-.6,4.4,180,pray +altarfire,0,0,1 cam:1.95,1.93,-0.11,0,1.21,2.68,1.75,1.89,0.17,0,1.2,2.67 ~fire:0:.6:7`,
   oak:`# at=13,22 clear=13
 & me 0 0 180 work; rachel -1.6 .8 130 give; leah 1.8 .8 220 give; serv -2.6 -.4 100 give; boy1 2.6 0 240 look
-: baal .5 -.4 .4 30; basket .1 -.9 .9
+: baal .55 -.35 .34 30; baal=b2 -.5 -.4 .26 -20; coins .05 -.75 1
 @3:34 cam:-3.6,2.2,4.8,.2,.8,0,-3,2,4,.2,.8,0 ~dig:.3:.8 ~coins:1.4:.5
-@3:33 -baal -basket me=raise c:me
+@3:33 -baal -b2 -coins me=raise c:me
 @3:35 h18 me=kneel fx:glow,0,6,-4,12,.6 cam:1.8,2.4,-2.6,0,.7,0 ~holy:0:.6:8
 @3:36 h9 -glow to:jabbok,0,14 &me,0,0,0 &man*11,0,-1.6,2.4,0 &boy1,1.2,.4,0 cam:0,2.4,7,0,1.2,-1,0,3.4,10,0,1.2,-1 ~harp:.4:.6`
  },

@@ -16,7 +16,7 @@ def prep(x):
 HAVE={e['hero']+':'+fnv(e['text']) for e in json.load(open(HERE+'/lines.json'))}   # 2D 녹음이 있는 줄은 건드리지 않는다
 def one(j):
     k=j['hero']+':'+fnv(j['text']+j['tag'])
-    if k in HAVE: print('2D 것 사용',k,j['text'][:20]); return None
+    if k in HAVE and not j.get('force'): print('2D 것 사용',k,j['text'][:20]); return None
     f=W+'/takes/%s.flac'%j.get('take',j['k'])
     if not os.path.exists(f): print('! 녹음 없음',j['k'],j['say'][:30]); return None
     x=prep(np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32))

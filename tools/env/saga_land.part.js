@@ -7,7 +7,7 @@ var SG=null, LKIND={
 };
 /* '이름 0xRRGGBB…' 꼴의 옷 설명: m/w/k/o/g(할머니) 겉옷색 쓰개(-는 없음) 그 밖에 b수염 s지팡이 c왕관 m띠색… */
 function sgLook(q){ var s=q[1].split(' '), k=s[0], o={name:q[0],tunic:parseInt(s[1],16),hair:/[og]/.test(k)?0xd9d2c6:0x2a1c12,carry:'',vk:{m:'manA',w:'womA',k:'boy',o:'old',g:'womB'}[k]}; if(s[2]&&s[2]!=='-') o.cover=parseInt(s[2],16); if(k==='k') o.scale=.7; if(k==='o') o.beard=true;
-  s.slice(3).forEach(function(t){ var v=t.slice(1); if(t==='n') o.nc=1; else if(/^p\d$/.test(t)) o.wv=+v; else if(t==='b') o.beard=true; else if(t==='s') o.staff=true; else if(t==='c') o.crown=true; else if(t[0]==='m'){ o.mantle=parseInt(v,16); if(k==='m') o.vk='manB'; } else if(t[0]==='z') o.scale=+v; else if(t[0]==='a') o.sash=parseInt(v,16); else if(t[0]==='h') o.hair=parseInt(v,16); }); return o; }
+  s.slice(3).forEach(function(t){ var v=t.slice(1); if(t==='n') o.nc=1; else if(t[0]==='H'){ o.hero=v; if(window.VL&&VL.src) VL.src(v,function(){}); } else if(/^p\d$/.test(t)) o.wv=+v; else if(t==='b') o.beard=true; else if(t==='s') o.staff=true; else if(t==='c') o.crown=true; else if(t[0]==='m'){ o.mantle=parseInt(v,16); if(k==='m') o.vk='manB'; } else if(t[0]==='z') o.scale=+v; else if(t[0]==='a') o.sash=parseInt(v,16); else if(t[0]==='h') o.hair=parseInt(v,16); }); return o; }
 function sgCond(t){ if(!t) return null; var L=t.split(','); return function(){ return L.every(function(q){ if(q[0]==='#'){ if(q[1]==='<') return camp.ch<=+q.slice(2)-1; if(q[1]==='.'){ return true; } var r=q.slice(1).split('-'), a=+r[0]-1, b=r[1]==null?a:r[1]===''?9:+r[1]-1; return camp.ch>=a&&camp.ch<=b; } if(q[0]==='@') return !!camp.f[q.slice(1)]||false; if(q[0]==='!') return !camp.f[q.slice(1)]; return true; }); }; }
 /* '이름 x z 숫자… ?조건' 을 ; 로 이은 목록 */
 function sgList(s){ return (s||'').split(';').map(function(q){ q=q.trim(); if(!q) return null; var c=q.split('?'), a=c[0].trim().split(/\s+/); return {k:a[0],v:a.slice(1).map(function(t){ return isNaN(+t)?t:+t; }),c:sgCond(c[1]&&c[1].trim())}; }).filter(Boolean); }
@@ -44,4 +44,4 @@ function buildSaga(){
   })(id,SG.A[id]);
   CAMPS[CHAR_ID]={ch:SG.C}; QUIZ_SG=SG.Q; if(!SG.staff) SG.nostaff=1;
 }
-var QUIZ_SG=null, SGR={altar:1.4,well:1.4,ark:0,bigtree:.8,sycam:.8,table:1.1,manger:.7,tomb:0,cross:0,trough:.8,idol:.8,boat:1.6,press:1.2,heap:1.2,stonepile:1};
+var QUIZ_SG=null, SGR={altar:1.4,well:1.4,ark:0,bigtree:.8,sycam:.8,table:1.1,manger:.7,tomb:0,cross:0,trough:.8,idol:.8,boat:1.6,press:1.2,pressdry:1.2,rockspring:1.2,heap:1.2,stonepile:1};

@@ -2,17 +2,17 @@
   intro:['갈릴리 호수의 새벽.','나는 시몬,\n요한의 아들이고 어부다.','밤새 그물을 던지는 것이\n내가 아는 전부였다.','어느 날 동생 안드레가\n숨이 차게 달려왔다.'],
   pray:['"주는 그리스도시요 살아 계신 하나님의 아들이시니이다." — 마태복음 16장에서','"주님 모든 것을 아시오매 내가 주님을 사랑하는 줄을 주님께서 아시나이다." — 요한복음 21장에서','"은과 금은 내게 없거니와 내게 있는 이것을 네게 주노니." — 사도행전 3장에서']}/**/:0,
  cl:{linen:[0x6a7c9c,1,0x3a2c1c],mantle:[0x8f7e50,1,0x4a3a20],sash:0x6b4a2a},
- P:{and:['안드레','m 5a7a8a - b','형님, 메시야를 만났어요!'],jes:['예수','m f0e8d4 - p0 b m7a3f38 h3a2416','나를 따라오너라.'],joh:['요한','m 6a8a6a - m3a5a3a','주님을 따르겠습니다.'],jam:['야고보','m 8a5a4a - b m4a3a5a','함께 갑시다.'],maid:['여종','w 7a6a5a b8a890','이 사람도 그와 함께 있었어요.'],kin:['말고의 친척','m 5a4a4a 6a5a4a b','어디서 본 얼굴인데…'],mag:['막달라 마리아','w 8a4a5a c8a07a','주님이 무덤에 안 계셔요!'],mal:['말고','m 6a5a6a 4a3a3a b','아, 내 귀!'],jud:['유다','m 5a5a4a 3a3a2a b','……'],par:['바대 사람','m 4a7a7a 8a5a2a b m2a4a4a a c9a03a','우리 고향 말로 들린다!'],egy:['애굽 사람','m f0ead8 - a 2a6a8a','하나님의 큰일을 말하는구나!'],lame:['못 걷는 사람','m 8a7a5a 6a5a3a b','한 푼만 주십시오.'],ser:['고넬료의 하인','m 9a5a3a -','백부장께서 보내셨습니다.'],cor:['고넬료','m 8a2a22 - m6a1f1a a c9a03a','주의 말씀을 듣기 원합니다.'],angel:['주의 사자','m ffffff - p0 ae2c878','급히 일어나라.'],rho:['로데','k c08a7a e8d0b0','누구세요?'],mom:['마리아','w 6a5a7a e0d4bc','쉬지 않고 기도하고 있어요.'],disc:['제자','m 7a6a4a - b','기도합시다.']},
+ P:{and:['안드레','m 5a7a8a - b','형님, 메시야를 만났어요!'],jes:['예수','m f0e8d4 - p0 b m7a3f38 h3a2416 Hjesus','나를 따라오너라.'],joh:['요한','m 6a8a6a - m3a5a3a','주님을 따르겠습니다.'],jam:['야고보','m 8a5a4a - b m4a3a5a','함께 갑시다.'],maid:['여종','w 7a6a5a b8a890','이 사람도 그와 함께 있었어요.'],kin:['말고의 친척','m 5a4a4a 6a5a4a b','어디서 본 얼굴인데…'],mag:['막달라 마리아','w 8a4a5a c8a07a','주님이 무덤에 안 계셔요!'],mal:['말고','m 6a5a6a 4a3a3a b','아, 내 귀!'],jud:['유다','m 5a5a4a 3a3a2a b','……'],par:['바대 사람','m 4a7a7a 8a5a2a b m2a4a4a a c9a03a','우리 고향 말로 들린다!'],egy:['애굽 사람','m f0ead8 - a 2a6a8a','하나님의 큰일을 말하는구나!'],lame:['못 걷는 사람','m 8a7a5a 6a5a3a b','한 푼만 주십시오.'],ser:['고넬료의 하인','m 9a5a3a -','백부장께서 보내셨습니다.'],cor:['고넬료','m 8a2a22 - m6a1f1a a c9a03a','주의 말씀을 듣기 원합니다.'],angel:['주의 사자','m ffffff - p0 ae2c878','급히 일어나라.'],rho:['로데','k c08a7a e8d0b0','누구세요?'],mom:['마리아','w 6a5a7a e0d4bc','쉬지 않고 기도하고 있어요.'],disc:['제자','m 7a6a4a - b','기도합시다.']},
  guard:{tunic:0x7a2a22,cover:0x8a8a92,sash:0xc9a03a},
  A:{
   lake:{n:'갈릴리 호숫가',k:'shore',sea:10,r:46,sp:[0,8],set:'boat -6 -18.6 1 15; boat 5 -19.4 1 -10; net -2 -8 1.4; net 4 -8 1.2; house -16 8 6 5 3 1; house 16 9 6 5 3 3; fishes 7 -9 1.4; basket 8 -8.6; fire -4 -4; bush -10 -4',pc:'palms cart palms rocks',shop:[8,14],bed:[-16,14],pop:'bird 9 0 -8 10; hen 3 10 6 3',crowd:[[-8,2],[8,1],[-5,10],[10,-3]],npc:[['and',2,3,null,{c:'#1,!met'}],['jes',0,-9,null,{c:'#1,@met,!caught'}],['jes',1.6,-6,null,{id:'jes4',c:'#2,@dawn'}]]},
-  phil:{n:'가이사랴 빌립보',k:'green',r:38,sp:[0,14],set:'rock -6 -12 3; rock 0 -14 3.6; rock 7 -12 3; cave 0 -10 1.2; river 0 -4 .5; bigtree -12 2 1; bigtree 13 3 1; bush 5 -2',pc:'oak olive oak rocks',pop:'bird 7 0 0 9; goat 4 -14 8 4',crowd:[],npc:[['jes',.6,3,null,{id:'jes2',c:'#1,@boat'}],['joh',-2,3.6],['and',2.6,4,null,{id:'and2'}]]},
+  phil:{n:'빌립보 가이사랴',k:'green',r:38,sp:[0,14],set:'rock -6 -12 3; rock 0 -14 3.6; rock 7 -12 3; cave 0 -10 1.2; river 0 -4 .5; bigtree -12 2 1; bigtree 13 3 1; bush 5 -2',pc:'oak olive oak rocks',pop:'bird 7 0 0 9; goat 4 -14 8 4',crowd:[],npc:[['jes',.6,3,null,{id:'jes2',c:'#1,@boat'}],['joh',-2,3.6],['and',2.6,4,null,{id:'and2'}]]},
   up:{n:'다락방',k:'town',like:'dhouse',room:[14,12,4],rr:5,sp:[0,3.6],set:'longtable 0 -3 .9; lampstand -5 -4 1; lampstand 5 -4 1',npc:[['jes',.6,-.4,null,{id:'jes3',c:'#2,@wash'}],['joh',-3,.4,null,{id:'joh3'}],['jam',3,.6,null,{id:'jam3'}]]},
   geth:{n:'겟세마네 동산',k:'green',r:36,sp:[0,14],set:'bigtree -6 -4 .9; bigtree 7 -5 .9; bigtree -9 5 .9; bigtree 10 4 .9; rock 0 -5 1.4; press 5 6 1',pc:'olive oak olive oak',npc:[]},
-  yard:{n:'대제사장 집 뜰',k:'city',r:30,sp:[0,12],set:'house 0 -14 12 7 4.4 0 1; wall -16 -10 -16 14 4; wall 16 -10 16 14 4; bigfire 0 0 .5; pillar -4 -8 4; pillar 4 -8 4; torch -4 -7; torch 4 -7; bigjar -9 -6; stairs -8 -9 1',pc:'columns stall columns',npc:[['maid',2,1.6,null,{c:'#2,!deny1'}],['kin',-2,1.4,null,{c:'#2,@deny1'}]]},
+  yard:{n:'대제사장 집 뜰',k:'city',r:30,sp:[0,12],set:'house 0 -14 12 7 4.4 0 1; wall -16 -10 -16 14 4; wall 16 -10 16 14 4; bigfire 0 0 .5; pillar -4 -8 4; pillar 4 -8 4; torch -4 -7; torch 4 -7; bigjar -9 -6; steps -8 -7.4 1.1',pc:'columns stall columns',npc:[['maid',2,1.6,null,{c:'#2,!deny1'}],['kin',-2,1.4,null,{c:'#2,@deny1'}]]},
   gar:{n:'동산의 무덤',k:'green',r:34,sp:[0,14],set:'tomb 0 -9 1.2; rollstone 4.6 -6.4 1.1; bigtree -9 2 .9; bigtree 10 4 .9; bush -4 -3; bush 6 0',pc:'olive oak olive',pop:'bird 8 0 0 8',npc:[['mag',1.6,8]]},
   jer:{n:'예루살렘 거리',k:'city',r:46,sp:[0,20],set:'temple 0 -26 1; wall -30 -6 -4 -6 4.4; wall 4 -6 30 -6 4.4; gate 0 -6 4.6 5.4; house -14 10 7 6 3.4 1 1; house 15 10 7 6 3.4 3 1; well 8 4 1; pillar -5 -4 4.6; pillar 5 -4 4.6',pc:'palms stall palms columns',shop:[12,20],bed:[-14,18],pop:'bird 8 0 6 10; hen 3 8 18 3',crowd:[[-6,6],[7,8],[-4,14],[9,14]],npc:[['par',1.6,8,null,{c:'#3,!bapt'}],['egy',-2,8.6,null,{c:'#3,!bapt'}],['lame',2.8,-3,null,{c:'#3,@bapt,!leap',act:'sitg'}]]},
-  jop:{n:'욥바, 무두장이 시몬의 집',k:'shore',sea:22,r:40,sp:[0,14],set:'house 0 -4 9 7 3.4 0; stairs 6.4 -2 1.2; net -6 4 1.2; boat -12 -31 1; jar 5 1; mat -5 -1',pc:'palms rocks palms',pop:'bird 8 0 -8 10',crowd:[[-8,8],[9,8]],npc:[['ser',1.6,3,null,{c:'#3,@vis'}]]},
+  jop:{n:'욥바, 무두장이 시몬의 집',k:'shore',sea:22,r:40,sp:[0,14],set:'house 0 -4 9 7 3.4 0; steps 6 -1 1.1; net -6 4 1.2; boat -12 -31 1; jar 5 1; mat -5 -1',pc:'palms rocks palms',pop:'bird 8 0 -8 10',crowd:[[-8,8],[9,8]],npc:[['ser',1.6,3,null,{c:'#3,@vis'}]]},
   corn:{n:'고넬료의 집',k:'city',like:'hall',room:[14,16,6],rr:6,sp:[0,5],set:'pillar -5 -4 5; pillar 5 -4 5; lampstand -4 -6 1; lampstand 4 -6 1; table 5 4 .8',npc:[['cor',1,-.6]]},
   pris:{n:'헤롯의 옥',k:'city',like:'prison',room:[9,9,4],rr:2.8,sp:[0,1.5],set:'mat 0 -1.6 1.2; jar 2.6 -2.6 .8',npc:[]},
   mark:{n:'마리아의 집 앞',k:'town',r:32,sp:[0,12],set:'house 0 -5 9 7 3.6 0 1; wall -14 -1 -1.6 -1 2.8; wall 1.6 -1 14 -1 2.8; gates 0 -1 1; house -14 10 6 5 3 1; house 14 9 6 5 3 3; well 6 6 1; torch -2.4 0; torch 2.4 0',pc:'olive palms cart',npc:[]},
@@ -83,7 +83,7 @@
 @1:21 fx:flat,-.6 me@.5,-23.4,180,.7 and@-.6,-24,180,.7 joh@.4,-25,180,.7 -jes cam:-5,3,-14,0,1.3,-24,-5.6,3.2,-13,0,1.3,-25 ~waves:0:.6:9 ~oar:.6:.6
 @1:22 h19 fx:rain shake &jes,0,-34,0 jes@0,-36,0,.3 jes>0,-31 fx:glow,0,3,-37,6,.7 cam:2.4,2.6,-19.6,0,1.2,-30,2,2.5,-20.4,0,1.2,-30 ~storm:0:.7:9 ~waves:0:.8:9 ~wind:0:.6:9
 @1:23 me=0 and=0 joh=0 me^jes and^jes joh^jes and=cover joh=flee cam:-1.8,2.6,-27.6,0,1.6,-24.2,-1.6,2.5,-27.2,0,1.6,-24.2 ~storm:0:.6 ~shout:0:.4
-@1:24 jes@0,-30,0,.3 jes=give fx:glow,0,3.4,-32,6,.7 cam:1.6,1.9,-26.6,0,1.5,-30,1.2,1.8,-27.2,0,1.55,-30 ~wind:0:.5 ~harp:.2:.4
+@1:24 jes@0,-30,0,.3 jes=give fx:glow,0,4.4,-36,5,.35 cam:1.6,1.9,-26.6,0,1.5,-30,1.2,1.8,-27.2,0,1.55,-30 ~wind:0:.5 ~harp:.2:.4
 @1:25 me=raise and=0 joh=0 c:me ~storm:0:.5
 @1:26 jes=0 jes=raise cam:-1.4,1.8,-27,0,1.5,-30,-1.1,1.7,-27.6,0,1.55,-30 ~harp:0:.5
 @1:27 me=0 me@.9,-26.2,180,.4 cam:3.6,2,-24,.6,1.2,-27,3.2,1.9,-24.6,.5,1.2,-27.6 ~waves:0:.7:8 ~heart:.4:.6
@@ -110,7 +110,7 @@
 @2:0 cam:-4,2.4,4.6,0,1,-.4,-3.4,2.1,3.8,0,1.1,-.6 ~harp:0:.6:9`,
   wash:`# area=up at=0,0 clear=0 h=13
 & jes .6 .1 60; me 1.4 .4 -120 sitg; joh -1.4 .4 110 sitg; jam -2.6 1.4 120 sitg; and 2.6 1.4 -130 sitg; man*7 0 2.8 1.8 180 sitg
-: linen=ln .2 .6 .4; basket=bs 1.05 1 .7
+: linen=ln .2 .6 .4; basin=bs 1.05 1 1
 @2:1 jes=kneel cam:-2,1.7,2.4,.8,.7,.3,-1.6,1.5,1.9,.8,.7,.3 ~pour:.2:.7 ~drip:1.4:.5
 @2:2 me^jes cam:-.6,1.4,1.4,1.4,.9,.4,-.3,1.35,1.2,1.4,.95,.4
 @2:3 jes^me cam:2.8,1.5,1.6,1,.9,.2,2.4,1.4,1.3,1,.9,.2 ~harp:0:.4
@@ -134,7 +134,7 @@
 @2:20 -jud +sword=sw,1.5,.6,.8,40,1.2 me@1.5,.9,180 me=throw mal=cover mal@1.4,-.6,0 shake cam:-1.4,1.7,1.8,1.3,1.3,.2,-1.1,1.6,1.4,1.3,1.3,.2 ~sword:.2:.9 ~shout:.6:.5
 @2:21 -sw me=0 me^jes jes^me jes=point c:jes
 @2:22 me=look jes=0 jes@.8,.2,150 jes=give mal@1.3,-.7,-30 mal=kneel fx:glow,1.3,1.2,-.7,2,.5 cam:-1.2,1.6,-2,1.1,1,-.3,-.9,1.5,-1.6,1.1,1,-.3 ~holy:.2:.6 ~harp:0:.4
-@2:23 fx:none -mal jes=0 jes@0,-.6,180 jes=bound jes>0,-4.6 guards>0,-8 me>8,9 joh>-8,9 jam>2,13 cam:3.4,2.4,-1,0,1.2,1,4,2.8,.6,0,1.2,-1 ~run:0:.6:3 ~march:.6:.5 ~wind:0:.5`,
+@2:23 fx:none -mal jes=0 jes@0,-.6,180 jes=bound jes>0,-4.6 guards>0,-8 me>8,9 joh>-8,9 jam>2,13 cam:3.6,2.4,2.4,0,1.2,-2.5,4,2.8,3,0,1.2,-4.5 ~run:0:.6:3 ~march:.6:.5 ~wind:0:.5`,
   coals:`# area=yard at=0,2 clear=9 h=18.8
 & jes 0 -4 180 bound; guard*6 0 -4.6 1.8 180; me 0 9 180; joh -1.2 5 180; maid -2.4 4 90
 @2:24 jes>0,-8 guards>0,-8.6 me>0,6 cam:-3.4,2.2,9.6,0,1.2,2,-3,2.1,9,0,1.2,1 ~march:0:.5 ~wind:0:.4:8
@@ -202,7 +202,7 @@
 @3:16 -me -par -mans -joh to:riv,0,0 &me,.6,-1,-90,give me@.6,-1,-90,-.55 &man5,-.4,-1,90,bow man5@-.4,-1,90,-.55 &joh,4,-1.4,-90,give joh@4,-1.4,-90,-.55 &man4,3.2,-1.4,90,pray man4@3.2,-1.4,90,-.55 &man*16,0,4.6,4,180 &woman*8,-5,4,2.2,160 cam:-4,2.4,-6,.6,.9,1,-3.4,2.2,-5.4,.8,1,1 ~splash:.4:.7 ~river:0:.6:8 ~cheer:1:.4
 @3:17 -me -man5 -joh -man4 -mans -womans to:up,0,0 h13 &me,0,-.6,0,give &man*8,0,2,2.2,180,sitg &woman*5,-3.4,.8,1.4,110,sitg &kid2,1.6,.4,-130,sitg +breads=bb,0,.5,1 cam:-3.4,2.1,-3,0,.9,1.2,-2.8,1.9,-2.4,0,.9,1.2 ~eat:.4:.4 ~laugh:.6:.3 ~harp:0:.6:8
 @3:18 -me -mans -womans -kid2 -bb to:jer,0,0 h15 &me,.6,14,180 &joh,-.6,14,180 me>.6,4 joh>-.6,4 cam:-3,2,4,0,1.4,10,-3,2,1,0,1.4,5 ~steps:0:.6:6 ~murmur:0:.3:6
-@3:19 me@.6,3,180 joh@-.6,3,180 &lame,2.8,-3,-40,sitg lame=give +mat=mt,2.8,-3,1 +basket=bk,2.2,-2.4,.6 cam:-.4,1.7,.6,2.8,.8,-3,0,1.6,0,2.8,.8,-3 ~murmur:0:.4:8 ~harp:0:.3`,
+@3:19 me@.6,3,180 joh@-.6,3,180 &lame,2.8,-3,-40,sitg +mat=mt,2.8,-3,1 +bowl=bk,2.3,-2.5,1 cam:-.4,1.7,.6,2.8,.8,-3,0,1.6,0,2.8,.8,-3 ~murmur:0:.4:8 ~harp:0:.3`,
   gate:`# area=jer at=2,-2 clear=9 h=15
 & me -.5 0 100; joh -1.6 .4 100; lame .8 -.4 -80 sitg; man*7 1 4 2.6 190; woman*4 -4 3 1.4 140
 : mat=mt .8 -.4 1
@@ -215,7 +215,7 @@
 @3:28 -me to:corn,0,-1 h13 &cor,0,0,180,kneel &woman3,-2,1.6,180,kneel &kid2,-1.2,2,180,kneel &man4,1.8,1.8,180,kneel cam:-3,2,-3.4,0,1,.6,-2.5,1.8,-2.8,0,1,.6 ~harp:0:.5:9
 @3:29 &angel,0,-3,0,give cor=0 cor=look fx:glow,0,2.4,-3.8,5,.8 cam:2.6,1.9,2.6,0,1.4,-1.6,2.2,1.8,2.1,0,1.45,-1.8 ~holy:0:.8:8
 @3:30 -cor -woman3 -kid2 -man4 -angel fx:none to:jop,0,-4 h12 &me,0,0,180,kneel me@0,0,180,3.62 me@0,0,180,.12/.1 cam:-1.95,4.62,-2.92,0,4.25,-0.14,-1.76,4.61,-2.64,0,4.25,-0.12 ~waves:0:.5:8 ~birds:0:.4
-@3:31 me=0 me=look +bigsheet=sh,0,-6,1.2,0,10 +sheep=a1,-.9,-6,.8,60,10.1 +goat=a2,.8,-6.3,.8,-60,10.1 +hen=a3,0,-5.6,1.6,0,10.1 sh>0,-6,4.6 a1>-.9,-6,4.7 a2>.8,-6.3,4.7 a3>0,-5.6,4.65 fx:glow,0,10,-9,10,.6 cam:3.4,5.4,4.6,0,6.4,-4,3,5.3,4,0,5.6,-4 ~holy:0:.7:9 ~wings:.6:.4 ~sheep:2:.4
+@3:31 me=0 me=look +bigsheet=sh,0,-6,1.2,0,10 +sheep=a1,-.9,-6,.8,60,10.1 +goat=a2,.8,-6.3,.8,-60,10.1 +hen=a3,0,-5.6,1.6,0,10.1 sh>0,-6,4.6 a1>-.9,-6,4.7 a2>.8,-6.3,4.7 a3>0,-5.6,4.65 fx:glow,0,10,-9,10,.6 cam:3.4,7.6,3.6,0,7,-4,2.8,7.7,2.8,0,5.3,-5 ~holy:0:.7:9 ~wings:.6:.4 ~sheep:2:.4
 @3:32 cam:-1.6,5,2.4,0,5.4,-4,-1.4,4.9,2,0,5.5,-5 ~harp:0:.4
 @3:33 me=0 me=held cam:1.2,5.6,-2.2,0,5,0,1,5.5,-1.8,0,5.05,0
 @3:34 me=look cam:-2.4,5.4,3,0,5.2,-3,-2,5.3,2.6,0,5.4,-4 ~harp:0:.5

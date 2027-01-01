@@ -2,9 +2,11 @@
 import json,re,glob,os,sys
 ACTS=set('. clasp hug cover eat sitg sit pour sling throw trump shade pushd point give pull raise pray kneel bow lie look talk wave work cheer clap dance drop flee grab held bound slump up spin fall gaze'.split())
 _t=open('saga.part.js').read()+open('saga_land.part.js').read()
-PROPS=set(re.findall(r'(\w+):function\(g',_t))|set(re.findall(r'^  (\w+):(?:function|palmAt|bedAt)',_t,re.M))|set('palm rock bush stall bed fire lamp pillar throne sheep wheat flock well cart granary columns garden fountain pool obelisk statue camp olive oak acacia rocks palms jar donkey horse wolf cow cowthin snake camel goat lion bird ram hen dove'.split())
+PROPS=set(re.findall(r'(\w+):function\(g',_t))|set(re.findall(r'PR\.(\w+)=function',_t))|set(re.findall(r'^  (\w+):(?:function|palmAt|bedAt)',_t,re.M))|set('chariot palm rock bush stall bed fire lamp pillar throne sheep wheat flock well cart granary columns garden fountain pool obelisk statue camp olive oak acacia rocks palms jar donkey horse wolf cow cowthin snake camel goat lion bird ram hen dove'.split())
+LSHOW={('nehemiah','3',3):'',('paul','2',30):''}   # (인물, 장, 줄) → 사람 이름표로 녹음됐지만 글은 해설인 줄
+SHOW={('abraham','1','사라'):'사래'}   # (인물, 장, 2D 이름표) → 화면에 보일 이름. 소리는 2D 이름표로 찾는다
 def _saga():
-    D=json.load(open('/mnt/project-files/faith-heroes-2d/voice_tools/typecast/script.json')); out=[]; chars={}; fx=set(); order='adam noah abraham isaac jacob joseph moses joshua deborah gideon samson ruth hannah samuel saul david solomon elijah elisha jonah hezekiah jeremiah daniel esther nehemiah baptist mary jesus peter paul'.split()
+    D=json.load(open('/root/g3d/audio/script_now.json')); out=[]; chars={}; fx=set(); order='adam noah abraham isaac jacob joseph moses joshua deborah gideon samson ruth hannah samuel saul david solomon elijah elisha jonah hezekiah jeremiah daniel esther nehemiah baptist mary jesus peter paul'.split()
     sents=lambda t:[x.strip() for x in re.findall(r'.+?(?:[.!?…]+["\']?(?=\s|$)|$)\s*',t)]
     done=[]
     for k in order:
@@ -13,7 +15,7 @@ def _saga():
         src=open(f).read(); ch=D['H'][k]['chapters']; used={}
         def line(m):
             c,i,a,b=m.group(1),m.group(2),m.group(3),m.group(4); w,t=D['lines'][str(ch[int(c)-1])][int(i)]; s=sents(t); n=len(s); A,B=(0,n) if a is None else (int(a)-1,int(b or a))
-            x=t if (A,B)==(0,n) else ' '.join(s[A:B]); assert x,(k,m.group(0)); used[x]={'hero':k,'text':x,'who2':w,'text2':t,'part':[A,B,n]}; return w,x
+            x=t if (A,B)==(0,n) else ' '.join(s[A:B]); assert x,(k,m.group(0)); used[x]={'hero':k,'text':x,'who2':w,'text2':t,'part':[A,B,n]}; return LSHOW.get((k,c,int(i)),SHOW.get((k,c,w),w)),x
         q=lambda x:json.dumps(x,ensure_ascii=False)
         # 장면 줄: `@1:3 …` 은 SAY 표로, 대화 줄 '@1:3' 은 글자로
         say={}

@@ -1,8 +1,8 @@
 { /*CH*/{n:'히스기야',sub:'유다의 왕',title:'여호와를 의지한 왕',place:'예루살렘',look:{tunic:0xe8dcc0,sash:0xb8903a,hair:0x2a1a10,beard:true,mantle:0x2f4a7d,skin:0xd9a87a},
   intro:['남유다의 도성, 예루살렘.','나는 히스기야.\n스물다섯 살에 왕이 되었다.','아버지 아하스는 성전 문을 닫고\n우상을 섬겼다.','이제 닫힌 문을 다시 열 때다.'],
-  pray:['"여호와께서 보시기에 옳은 일을 행하였다." — 열왕기하 18장에서','"우리와 함께하시는 이가 그와 함께하는 자보다 크니." — 역대하 32장에서','"내가 네 기도를 들었고 네 눈물을 보았노라." — 열왕기하 20장에서']}/**/:0,
+  pray:['"여호와께서 보시기에 정직하게 행하여." — 열왕기하 18장에서','"우리와 함께하시는 이가 그와 함께하는 자보다 크니." — 역대하 32장에서','"내가 네 기도를 들었고 네 눈물을 보았노라." — 열왕기하 20장에서']}/**/:0,
  cl:{linen:[0xe8dcc0,1,0xb8903a],mantle:[0x3a5a96,2,0x1f2f57,0xd9b04a],sash:0xb8903a},
- P:{off:['신하','m 6a5a8a 8a5a3a b m3a3a5a','왕이여, 말씀하십시오.'],lev:['레위 사람','m f0e8d6 e8dcc0 b','성전을 깨끗하게 하겠습니다.'],post:['보발꾼','m b0703a 5c3a2a','편지를 전하러 달려가겠습니다.'],peo:['백성','m b08a4a 5c3a2a b','왕이여, 저희도 돕겠습니다.'],wat:['파수꾼','m 7a5a3a 4a3a2a b','성 밖에 앗수르 군대가 보입니다.'],rab:['랍사게','m 8a2f2a - b m2a2a4a a c9a03a','히스기야에게 속지 마라!'],elk:['엘리야김','m 5a7a6a e8d8b8 b m3a4a3a','왕의 말씀을 전하겠습니다.'],isa:['이사야','o 8a7a5a - m5a4a3a s','여호와의 말씀을 들으십시오.'],mes:['산헤립의 사자','m 6a2f3a 2a2a3a b','앗수르 왕의 편지다.'],env:['바벨론 사신','m 3a5a8a 8a2f3a b m6a3a5a','바벨론에서 왔습니다.'],ass:['앗수르 군인','m 5a2f2a 6a6a72 b a9a8a5a','……']},
+ P:{hez2:['히스기야','m e8e0d0 - b Hhezekiah',''],off:['신하','m 6a5a8a 8a5a3a b m3a3a5a','왕이여, 말씀하십시오.'],lev:['레위 사람','m f0e8d6 e8dcc0 b','성전을 깨끗하게 하겠습니다.'],post:['보발꾼','m b0703a 5c3a2a','편지를 전하러 달려가겠습니다.'],peo:['백성','m b08a4a 5c3a2a b','왕이여, 저희도 돕겠습니다.'],wat:['파수꾼','m 7a5a3a 4a3a2a b','성 밖에 앗수르 군대가 보입니다.'],rab:['랍사게','m 8a2f2a - b m2a2a4a a c9a03a','히스기야에게 속지 마라!'],elk:['엘리야김','m 5a7a6a e8d8b8 b m3a4a3a','왕의 말씀을 전하겠습니다.'],isa:['이사야','o 8a7a5a - m5a4a3a s','여호와의 말씀을 들으십시오.'],mes:['산헤립의 사자','m 6a2f3a 2a2a3a b','앗수르 왕의 편지다.'],env:['바벨론 사신','m 3a5a8a 8a2f3a b m6a3a5a','바벨론에서 왔습니다.'],ass:['앗수르 군인','m 5a2f2a 6a6a72 b a9a8a5a','……']},
  guard:{tunic:0x2f4a7d,cover:0xb0a080,sash:0xe8dcc0},
  A:{
   jer:{n:'예루살렘 왕궁 앞',k:'city',r:44,sp:[0,22],set:'palace 0 -20; pillar -6 -9 4.8; pillar 6 -9 4.8; lamp -6 -7; lamp 6 -7; house -17 0 7 6 4 1 1; house 18 -2 7 6 4 3 1; house -18 15 6 5 3.4 1; house 18 14 6 5 3.4 3 1; well 8 6 1.1; wall -34 -30 34 -30 5; asherah -9 10 1 0 ?#1,!broke; sundial 10 -5 .8 0 ?#3',pc:'palms stall cart palms olive',shop:[-12,20],bed:[13,16],pop:'hen 4 10 12 3; bird 7 0 0 9; goat 3 -24 6 4',crowd:[[-8,2],[8,1],[-4,12],[5,13],[12,8]],
@@ -12,7 +12,7 @@
   gate:{n:'예루살렘 성벽',k:'town',r:46,sp:[0,20],set:'wall -34 -6 -4 -6 5; wall 4 -6 34 -6 5; gate 0 -6 4.6 5.8; house -14 6 6 5 3.4 1 1; house 15 5 6 5 3.4 3; house -16 18 6 5 3 1; house 16 19 6 5 3 3 1; tower -20 -7 2; tower 20 -7 2; stonepile -6 0 1.2; stonepile 8 -1 1.2; scaffold 12 -3.6 1 0 ?!wall; rubble 13 -2 .8 0 ?!wall; fire -5 9; well 6 12 1',pc:'rocks olive cart rocks',shop:[-6,22],bed:[24,12],pop:'hen 4 -6 14 3; goat 3 24 24 4; bird 5 0 4 9',crowd:[[-8,3],[8,5],[-3,12],[10,10]],
    npc:[['peo',3,4,null,{c:'#2,!wall'}],['wat',-3,2,null,{c:'#2,@wall,!torn'}],['elk',3,2,null,{c:'#2,@wall'}],['mes',0,-1,null,{c:'#2,@torn'}]]},
   camp:{n:'앗수르 진영',k:'dry',r:46,sp:[0,14],set:'tentbig -10 -6 1.2; tentbig 9 -8 1.2; tentbig -2 -16 1.3; tentbig 18 2 1.1; tentbig -19 4 1.1; fire 0 0 1.2; fire 8 4; fire -9 6; torch -4 -3; torch 4 -3',pc:'rocks acacia rocks',npc:[]},
-  room:{n:'왕의 침실',k:'city',like:'hall',room:[13,14,5.6],rr:5.4,sp:[0,4],set:'bed -3.6 -3.4 1.2; lampstand -5.2 -4 1; table 4 -3 .8; bigjar 5.2 0 .8',npc:[['isa',1.4,0,null,{c:'#3,@heard'}]]}
+  room:{n:'왕의 침실',k:'city',like:'hall',room:[13,14,5.6],rr:5.4,sp:[0,4],set:'bedw -3.6 -3.4 1.2; lampstand -5.2 -4 1; table 4 -3 .8; bigjar 5.2 0 .8',npc:[['isa',1.4,0,null,{c:'#3,@heard'}]]}
  },
  C:[
   {n:'성전을 깨끗하게',a:'jer',rw:10,ret:['temp',0,20,3.14],end:'"너희 하나님 여호와는 은혜로우시고 자비하시다. 너희가 그에게로 돌아오면 그의 얼굴을 너희에게서 돌이키지 않으시리라."',s:[
@@ -127,13 +127,13 @@
 @2:33 &rab=kg,0,0,180 &ass*3,1,1,1,180,slump kg>0,-22 asss>0,-20 cam:-4,2.4,6,0,1.2,-2,-4.4,2.8,7,0,1.2,-10 ~hoof:0:.4 ~wind:0:.6:7
 @2:34 -kg -asss to:gate,0,8 h8 &me,0,-2,0,raise &man*12,0,3,3.4,180,cheer &woman*6,-4,4,1.8,170,dance cam:-2.94,1.56,-0.18,0,1.2,-1.88,-2.65,1.56,-0.35,0,1.2,-1.88 ~cheer:0:.9:7 ~trumpets:.5:.7 ~tamb:1:.6`,
   i_hezekiah2:`# at=-3.6,-3 clear=4 h=12 title
-& me 0 0 0 lie; off 1.6 .8 -110 slump
+& hez2 0 .5 0 lie; me 0 9 0; off 1.6 .6 -120 slump
 
-@3:0 me@0,-.1,0,.55 cam:2.6,1.9,2.6,0,.7,-.2,2.2,1.6,2,0,.7,-.2 ~sleep:.2:.5 ~fire:0:.2
+@3:0 me@0,40,0 hez2@0,.5,0,.62 cam:2.5,2.0,2.3,0,.75,-.3,2.1,1.8,1.9,0,.75,-.3 ~sleep:.2:.5 ~fire:0:.2
 @3:1 &isa,1.5,0,-90 -off c:isa ~thunderfar:.5:.4
-@3:2 isa=0 isa>5,4 me=0 me@.8,.4,180,0 me=slump cam:-1.6,1.6,3,.8,1,.4,-1.2,1.5,2.4,.8,1.1,.4 ~steps:.4:.5 ~door:2:.4`,
+@3:2 isa=0 isa>5,4 -hez2 me@1.3,.2,180,0 me=slump cam:-.9,1.7,3.4,1.3,.9,.2,-.5,1.6,2.8,1.3,.95,.2 ~steps:.4:.5 ~door:2:.4`,
   tears:`# at=-1,-4 clear=6 h=12
-& me 0 -1 180 kneel
+& me .4 -1 180 kneel
 @3:3 cam:2.94,1.1,-2.82,0,0.73,-1.12,2.65,1.09,-2.65,0,0.73,-1.12 ~fire:0:.2
 @3:4 cam:2.1,1.15,-2.9,0,.86,-1.1,1.8,1.12,-2.75,0,.88,-1.1 ~harp:.4:.4 ~heart:0:.3
 @3:5 me=0 me=cover c:me ~wind:0:.3:4
@@ -147,7 +147,7 @@
   dial:`# area=jer at=9,1 clear=12 hide=sundial h=16
 & me -2 1.4 140; isa -.6 2 180 raise
 : sundial=sd 1 -4 1
-@3:14 cam:-3.29,1.61,3.52,-0.71,1.28,1.94,-3.03,1.6,3.36,-0.71,1.29,1.94 h10/.5 fx:glow,1,7,-5,10,.5/.4 ~holy:0:.7:8 ~wind:0:.4
+@3:14 cam:-5.2,2.8,3.6,.3,1.3,-3,-4.6,2.7,3,.4,1.4,-3.4 h10/.5 fx:glow,1,7,-5,10,.5/.4 ~holy:0:.7:8 ~wind:0:.4
 @3:15 to:inn,0,0 h12 -sd -isa &me,0,1,180,held +harp=hp,.25,.7,1,0,1 &man*8,0,4,2.6,180 fx:none cam:-2.6,1.8,-2.4,0,1.2,1,-2.2,1.6,-1.8,0,1.2,1 ~harp:0:.8:7
 @3:16 c:me ~harp:0:.4:8
 @3:17 -hp me=0 me=raise cam:2.2,1.5,-2,0,1.45,1,1.9,1.5,-1.6,0,1.5,1 ~holy:0:.4:9

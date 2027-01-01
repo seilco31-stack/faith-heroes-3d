@@ -17,7 +17,7 @@ var VL=null;
   if(!IS_DAVID) (function(){ var sc=document.createElement('script'); sc.src='models/h_'+CHAR_ID+'.js'; sc.onload=function(){ var b=atob(window.HERO_GLB||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window.HERO_GLB=null; if(u.length) new THREE.GLTFLoader().parse(u.buffer,'',function(gl){ prep(gl.scene); puff(gl.scene); slim(gl.scene); drape(gl.scene); src.hero=gl.scene; if(player.real){ player.g.remove(player.real.m); player.real=null; } }); }; document.head.appendChild(sc); })();
   /* 긴 옷자락이 허벅지와 정강이를 따라 움직이게 뼈 무게를 다시 준다 */
   /* 겉옷 어깨를 조금 부풀려 팔을 들 때 소매가 뚫고 나오지 않게 한다 */
-  function slim(m){ var hem=9, B=null; m.traverse(function(e){ if(!e.isMesh) return; if(e.name==='body') B=e; else if(/^tunic/.test(e.name)){ var P=e.geometry.attributes.position, i; for(i=0;i<P.count;i+=7) if(Math.abs(P.getX(i))<.3) hem=Math.min(hem,P.getY(i)); } }); if(!B||hem>.7||B.geometry.userData.slim||!B.geometry.index) return; var g=B.geometry, P=g.attributes.position, I=g.index, o=[], a, b, c, i, lo=Math.max(.2,hem+.07), hi=1.03; g.userData.slim=1; function in_(k){ var y=P.getY(k); return y>lo&&y<hi&&Math.abs(P.getX(k))<.26; } for(i=0;i<I.count;i+=3){ a=I.getX(i); b=I.getX(i+1); c=I.getX(i+2); if(in_(a)&&in_(b)&&in_(c)) continue; o.push(a,b,c); } g.setIndex(o); }
+  function slim(m){ var hem=9, B=null; m.traverse(function(e){ if(!e.isMesh) return; if(e.name==='body') B=e; else if(/^tunic/.test(e.name)&&e.material&&e.material.name==='linen'){ /* 신발과 띠는 빼고 옷자락 끝만 잰다 */ var P=e.geometry.attributes.position, i; for(i=0;i<P.count;i+=7) if(Math.abs(P.getX(i))<.3) hem=Math.min(hem,P.getY(i)); } }); if(!B||hem>.7||B.geometry.userData.slim||!B.geometry.index) return; var g=B.geometry, P=g.attributes.position, I=g.index, o=[], a, b, c, i, lo=Math.max(.2,hem+.07), hi=1.03; g.userData.slim=1; function in_(k){ var y=P.getY(k); return y>lo&&y<hi&&Math.abs(P.getX(k))<.26; } for(i=0;i<I.count;i+=3){ a=I.getX(i); b=I.getX(i+1); c=I.getX(i+2); if(in_(a)&&in_(b)&&in_(c)) continue; o.push(a,b,c); } g.setIndex(o); }
   function puff(m){ m.traverse(function(e){ if(!e.isMesh||!e.material||e.material.name!=='mantle'||e.geometry.userData.puff) return; var g=e.geometry, P=g.attributes.position, N=g.attributes.normal, i, x, y, z, l, k, sg=0; g.userData.puff=1; for(i=0;i<P.count;i+=3) sg+=P.getX(i)*N.getX(i)+(P.getY(i)-1.1)*N.getY(i)*.3+P.getZ(i)*N.getZ(i); sg=sg<0?-1:1; for(i=0;i<P.count;i++){ y=P.getY(i); k=.009*Math.max(0,Math.min(1,(y-1.12)/.14))+.009*Math.max(0,Math.min(1,(Math.abs(P.getX(i))-.11)/.08))*Math.max(0,Math.min(1,(y-1.0)/.1)); if(!k) continue; x=N.getX(i); z=N.getZ(i); l=N.getY(i); var d=Math.sqrt(x*x+z*z+l*l)||1; d*=sg; P.setXYZ(i,P.getX(i)+x/d*k,y+l/d*k,P.getZ(i)+z/d*k); } P.needsUpdate=true; }); }
   function drape(root){ root.updateMatrixWorld(true); var B={}, v=new THREE.Vector3(); root.traverse(function(o){ if(o.isBone) B[o.name.replace(/^mixamorig:?/,'')]=o; }); function Y(n){ return v.setFromMatrixPosition(B[n].matrixWorld).y; } var y0=Y('LeftUpLeg')-.05, ky=Y('LeftLeg'), sm=function(t){ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
     root.traverse(function(o){ if(!o.isSkinnedMesh||!/linen|mantle/.test(o.material.name)) return; var g=o.geometry, p=g.attributes.position, si=g.attributes.skinIndex, wt=g.attributes.skinWeight, bs=o.skeleton.bones, nm=bs.map(function(b){ return b.name.replace(/^mixamorig:?/,''); }), ix=function(n){ return nm.indexOf(n); }, L=ix('LeftUpLeg'), R=ix('RightUpLeg'), H=ix('Hips'), l=ix('LeftLeg'), r=ix('RightLeg'), n=p.count, J=new Uint16Array(n*4), W=new Float32Array(n*4), k=wt.normalized?1/255:1;
@@ -90,7 +90,10 @@ var VL=null;
     else if(player.real){ player.g.remove(player.real.m); player.real=null; } };
   function lowOf(e){ var g=e.geometry; if(!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.min.y; }
   function build(f){
-    var o=f.o, k=VL.kindOf(o,f), HR=f===player&&src.hero?wearOf(CHAR_ID,VL.skin(CHAR_ID)):null, S=HR?src.hero:src[k]; if(!S) return false;
+    var o=f.o, k=VL.kindOf(o,f), HI=CHAR_ID, HR=f===player&&src.hero?wearOf(CHAR_ID,VL.skin(CHAR_ID)):null, S=HR?src.hero:src[k];
+    /* 다른 편의 주인공이 나오면 그 편과 똑같은 얼굴과 옷으로 (예: 세례 요한 편의 예수님) */
+    if(o.hero&&f!==player&&!VL.noHero){ if(HS[o.hero]){ HI=o.hero; HR=wearOf(HI); S=HS[HI]; } else if(!f.hw){ f.hw=1; heroSrc(o.hero,function(s){ if(s&&f.real){ f.g.remove(f.real.m); f.real=null; } }); } }
+    if(!S) return false;
     var m=THREE.SkeletonUtils.clone(S), M={}, h=hash((o.name||'')+(o.tunic||0)), fem=/wom/.test(k), cov=o.nc?null:o.cover!=null?o.cover:(fem?0xd8c8a8:null), shade=.86+(h%29)/100;
     m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name, a=M[n]; if(!a){ a=M[n]=e.material.clone();
         if(n==='linen') a.color.copy(lin(o.tunic,1.25)); else if(n==='sash') a.color.copy(lin(o.sash||0x6b4a2a,1.1)); else if(n==='mantle') a.color.copy(lin(o.mantle||0x5a4636,1.25)); else if(n==='cover') a.color.copy(lin(cov||0xffffff,1.05));
@@ -100,7 +103,7 @@ var VL=null;
       e.material=a; if(HR){ if((n==='hair'&&HR.cover)||(/^(hair|locks)$/.test(n)&&HR.sk&&HR.sk.x&&(HR.sk.x.helm||HR.sk.x.nemes))||(/^headwear/.test(n)&&HR.sk&&HR.sk.x&&(HR.sk.x.crown||HR.sk.x.helm||HR.sk.x.nemes))) e.visible=false; e.userData.on=e.visible; if(/eye|brow/.test(n)) e.castShadow=false; return; }
       if(n==='cover') e.visible=cov!=null; else if(n==='cord') e.visible=cov!=null&&!fem; else if(n==='hair') e.visible=cov==null; else if(n==='beard') e.visible=!!o.beard&&(k==='old'||h%3===0); else if(n==='mantle') e.visible=o.mantle!=null;
       e.userData.on=e.visible; if(/eye|brow/.test(n)) e.castShadow=false; });
-    var W=makeWalker(m); if(HR) bodyOf(m,W,CHAR_ID); FACE.apply(m,HR?CHAR_ID:k,HR?W:null); if(HR&&HR.sk&&HR.sk.x) headGear(m,W,HR.sk.x); f.base.forEach(function(c){ c.visible=false; }); f.g.add(m);
+    var W=makeWalker(m); if(HR) bodyOf(m,W,HI); FACE.apply(m,HR?HI:k,HR?W:null); if(HR&&HR.sk&&HR.sk.x) headGear(m,W,HR.sk.x); f.base.forEach(function(c){ c.visible=false; }); f.g.add(m);
     if(k==='boy') W.B.Head.scale.setScalar(1.05); else if(!HR) W.B.Spine1.scale.x=1+((h>>3)%9-4)*.008;
     if(RW&&f!==player&&!f.staffM&&!f.arms&&o.carry===undefined&&!o.id&&k!=='boy'&&(fem?h%5<2:h%7===0)) o.carry=fem&&h%5===0?'jar':'basket';
     f.real={W:W,m:m,k:k,h:h,hy:0,sp:0,ph:h%6,t:h%17,x:f.g.position.x,z:f.g.position.z}; return true;
@@ -167,7 +170,7 @@ var VL=null;
     /* 가까이 오면 고개를 돌려 바라본다 */
     if(f!==player&&a!=='lie'&&a!=='dance'){ var lx=P.x-p.x, lz=P.z-p.z, ld=Math.hypot(lx,lz), wy=0; if(ld<6.5&&ld>.4){ wy=Math.atan2(lx,lz)-f.g.rotation.y; wy=Math.atan2(S(wy),Math.cos(wy)); if(Math.abs(wy)>1.75) wy=0; wy=Math.max(-1.05,Math.min(1.05,wy)); } r.hy+=(wy-r.hy)*Math.min(1,dt*3.2); if(Math.abs(r.hy)>.02){ W.rot('Spine2',0,r.hy*.15); W.rot('Neck',0,r.hy*.35); W.rot('Head',S(r.t*.9)*.03+(f.talking?S(r.t*2.4)*.05:0),r.hy*.55+S(r.t*.45)*.03,S(r.t*.6)*.03); } }
     r.m.rotation.x=f.tilt!=null?f.tilt:a==='lie'?-Math.PI/2:0; r.m.position.y=y;
-    if(f.arms===2){ if(r.cl!==equip.cloth){ r.cl=equip.cloth; VL.dress(); } if(P.y>.02){ W.rot('LeftUpLeg',-.85); W.rot('LeftLeg',1.05); W.rot('RightUpLeg',.12); W.rot('RightLeg',.55); }
+    if(f.arms===2){ if(r.cl!==equip.cloth){ r.cl=equip.cloth; VL.dress(); } if(P.y>.02&&!player.act&&!CINE.on()){ W.rot('LeftUpLeg',-.85); W.rot('LeftLeg',1.05); W.rot('RightUpLeg',.12); W.rot('RightLeg',.55); }
       if(sw){ W.rot('Spine1',.10,sw.type==='melee'?.30*Math.sin(f.armR.rotation.y):0); if(sw.type==='melee'){ W.rot('LeftUpLeg',-.42,0,-.06); W.rot('LeftLeg',.42); W.rot('RightUpLeg',.26,0,.08); W.rot('RightLeg',.22); } }
       if(!r.hold){ r.hg=new THREE.Group(); f.g.add(r.hg); for(var wk in WMESH) r.hg.add(WMESH[wk]); r.hold=makeHold(W,f.g); }
       if(lyreT>0){ W.rot('RightArm',f.armR.rotation.x*1.1,-f.armR.rotation.y,.5); W.rot('RightForeArm',-.35); W.rot('LeftArm',-.6,0,-.5); W.rot('LeftForeArm',-1.0); }
@@ -189,6 +192,13 @@ var VL=null;
       if(!r.m.visible){ r.x=f.g.position.x; r.z=f.g.position.z; } else if(!r.go||f._d<20) { r.go=1; drive(f,dt); } else if(((i+(tm*30|0))%(full?2:4))===0) drive(f,dt*(full?2:4)); }
   };
   /* 주인공 옷: 장비한 옷에 따라 겉옷과 색을 바꾼다 */
+  /* 이야기 흐름에 따라 달라지는 모습: 다니엘은 2장부터 나이 든 얼굴(흰 머리와 수염), 아담은 에덴 밖에서 가죽옷(창 3:21), 삼손은 머리가 밀린 뒤 짧은 머리 */
+  VL.life=function(){ var r=player.real; if(!r||!src.hero||typeof camp==='undefined') return; var k=CHAR_ID==='daniel'?(camp.ch>=1?'old':''):CHAR_ID==='adam'?((window.__fur||where==='land')?'fur':''):CHAR_ID==='samson'?((window.__shorn||camp.f.shorn)?'shorn':''):''; if(r.lk===k) return; r.lk=k;
+    r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name, m=e.material; if(!m.userData.b0) m.userData.b0=[m.color.clone(),m.map]; var b=m.userData.b0;
+      if(CHAR_ID==='daniel'){ if(n==='beardold'){ e.visible=e.userData.on=k==='old'; m.map=null; m.color.copy(lin(0xcfc9be,1)); m.needsUpdate=true; } else if(/locks|brow/.test(n)){ m.color.copy(k?lin(n==='brow'?0x9a948a:0xc4beb2,1):b[0]); m.map=k&&n==='locks'?null:b[1]; m.needsUpdate=true; } }
+      if(CHAR_ID==='adam'&&/^(linen|sash|mantle)$/.test(n)) m.color.copy(k?lin(n==='sash'?0x4a3018:0x8a5c34,n==='sash'?1:1.15):b[0]);
+      if(CHAR_ID==='samson'&&n==='locks') e.visible=e.userData.on=!k; }); };
+  if(CHAR_ID==='daniel'||CHAR_ID==='adam'||CHAR_ID==='samson') setInterval(function(){ try{ VL.life(); }catch(e){} },120);
   VL.dress=function(){ var r=player.real; if(!r||!src.hero||IS_DAVID) return; var c=equip.cloth; r.m.traverse(function(e){ if(!e.isMesh) return; var n=e.material.name; if(n==='mantle'&&CHAR_ID==='joseph') e.visible=e.userData.on=c==='coat'; if(n==='linen'&&!/linen|coat/.test(c)) e.material.color.copy(lin(ITEMS[c].color,1.2)); }); };
   /* 느린 기기에서는 화질을 스스로 한 단계씩 낮춘다 */
   var aT=0, aN=0, aS=0, aP=0, lvl=0;

@@ -2,7 +2,7 @@
   intro:['갈릴리의 작은 마을, 나사렛.','나는 마리아.\n다윗의 자손 요셉과 약혼했다.','우물가의 물소리도, 골목의 웃음소리도\n여느 날과 다르지 않다.','그러나 오늘,\n하나님이 내게 말씀을 보내신다.'],
   pray:['"주의 여종이오니 말씀대로 내게 이루어지이다." — 누가복음 1장에서','"내 영혼이 주를 찬양하며." — 누가복음 1장에서','"마리아는 이 모든 말을 마음에 새기어 생각하니라." — 누가복음 2장에서']}/**/:0,tall:.93,
  cl:{linen:[0x6a8ab4,1,0xe0d2b0],cover:0xf4ecda,sash:0xdccfae},
- P:{jos:['요셉','m 7a6a4a - b m5a4632','마리아, 내가 곁에 있겠소.'],angel:['천사','m ffffff - p0 ae2c878','……'],eli:['엘리사벳','g 7a6a8a e0d0b8','어서 오너라, 마리아.'],inn:['여관 주인','m 8a5a3a - b a4a3020','방이 다 찼소.'],shp:['목자','m 8a7a5a 5a4a3a b s','구유의 아기를 뵈었습니다.'],wis:['박사','o 5a3a7a c9a03a m8a2a4a','그의 별을 보고 왔습니다.'],wis2:['박사','m 2f5a7a - b c m1f3a5a a c9a03a','……'],wis3:['박사','m 8a5a2a e8d8b0 b m6a2a2a','……'],herd:['헤롯 왕','m 6a2a4a - b c m3a1a3a a d9b04a','……'],sim:['시므온','o e8dcc0 - m6a5a8a s','주의 구원을 보았나이다.'],anna:['안나','g 6a6a7a e0dcd0','하나님께 감사드립니다.'],kin:['친족','w b0705a d8c0a0','같이 못 보았는데요.'],boy:['소년 예수','k f0e8d4 - p0 h3a2416','……'],tea:['선생','o 6a5a4a - m2f4a7d','참으로 놀라운 아이로다.'],jes:['예수님','m f0e8d4 - p0 b m7a3f38 h3a2416','……'],serv:['하인','m 9a8a6a -','포도주가 떨어졌어요.'],mas:['연회장','m 8a3a5a c9a03a b','즐거운 날입니다!'],joh:['요한','m 6a8a6a - m3a5a3a','어머니, 제가 모시겠습니다.'],pet:['베드로','m 5a6a8a - b m8a7a4a','우리와 함께 기도해요.']},
+ P:{jos:['요셉','m 7a6a4a - b m5a4632','마리아, 내가 곁에 있겠소.'],angel:['천사','m ffffff - p0 ae2c878','……'],eli:['엘리사벳','g 7a6a8a e0d0b8','어서 오너라, 마리아.'],shp:['목자','m 8a7a5a 5a4a3a b s','구유의 아기를 뵈었습니다.'],wis:['박사','o 5a3a7a c9a03a m8a2a4a','그의 별을 보고 왔습니다.'],wis2:['박사','m 2f5a7a c9b070 b m1f3a5a a c9a03a','……'],wis3:['박사','m 8a5a2a e8d8b0 b m6a2a2a','……'],herd:['헤롯 왕','m 6a2a4a - b c m3a1a3a a d9b04a','……'],sim:['시므온','o e8dcc0 - m6a5a8a s','주의 구원을 보았나이다.'],anna:['안나','g 6a6a7a e0dcd0','하나님께 감사드립니다.'],kin:['친족','w b0705a d8c0a0','같이 못 보았는데요.'],boy:['소년 예수','k f0e8d4 - p0 h3a2416','……'],tea:['선생','o 6a5a4a - m2f4a7d','참으로 놀라운 아이로다.'],jes:['예수님','m f0e8d4 - p0 b m7a3f38 h3a2416 Hjesus','……'],serv:['하인','m 9a8a6a -','포도주가 떨어졌어요.'],mas:['연회장','m 8a3a5a c9a03a b','즐거운 날입니다!'],joh:['요한','m 6a8a6a - m3a5a3a','어머니, 제가 모시겠습니다.'],pet:['베드로','m 5a6a8a - b m8a7a4a','우리와 함께 기도해요.']},
  guard:{tunic:0x7a2a22,cover:0x8a8a92,sash:0xc9a03a},
  A:{
   naz:{n:'갈릴리 나사렛',k:'hill',r:42,sp:[0,18],set:'house 0 -10 7 6 3.4 0 1; house -14 -2 6 5 3 1; house 15 -4 6 5 3 3 1; house -15 12 5 5 3 1; house 14 13 5 5 3 3; well 6 6 1.1; jar 7.8 7; planks 3.6 -5 1.2; logs 6.4 -8 .8; fire -5 3; wheat -22 4; bigtree 20 4 1',pc:'olive wheat olive rocks oak',shop:[-6,20],bed:[-14,3],pop:'hen 5 -3 6 3; goat 4 18 20 5; bird 6 0 6 8',crowd:[[-8,6],[9,3],[-6,14],[8,16]],
@@ -10,7 +10,7 @@
   room:{n:'마리아의 방',k:'town',like:'dhouse',room:[9,9,3.4],rr:3.2,sp:[0,2.6],set:'mat -2.6 1 1; jar 3 1.6 .8; lampstand 2.8 -3 .9',npc:[]},
   jud:{n:'유대 산골 · 사가랴의 집',k:'hill',r:38,sp:[0,16],set:'house 0 -10 9 7 3.6 0 1; house -15 -2 6 5 3 1; house 15 -4 6 5 3 3; well 7 4 1; fire -6 2; jar 4 -5.6; jar -4 -5.8; bush 5 -5; bigtree -12 12 1',pc:'olive oak olive rocks',pop:'hen 5 4 0 3; bird 5 0 4 8',crowd:[[8,8]],npc:[['eli',0,-3.4,null,{c:'#1'}]]},
   beth:{n:'베들레헴',k:'town',r:44,sp:[0,20],set:'house 8 -8 8 7 4 3 1; house -4 -18 6 5 3 0; house -16 4 6 5 3 1 1; house 17 8 6 5 3 3; house -17 16 5 5 3 1; stable -10 -8 1; haystraw -10 -8 1.2; well 4 6 1; fire 2 0; lamp 4 -4; jar 11 -3.6; signboard 5 -3 1',pc:'cart olive stall olive',shop:[16,18],bed:[-16,9],pop:'hen 4 4 10 3; goat 3 22 16 4',crowd:[[8,3],[12,2],[-5,12],[9,14],[-10,10]],
-   npc:[['inn',5,-1.6,null,{c:'#2,!born'}],['shp',-6,-3,null,{c:'#2,@born,!mag'}],['jos',-5,-5,null,{id:'jos3',c:'#2,@mag'}]]},
+   npc:[['jos',-3,8,null,{id:'jos4',c:'#2,!born'}],['shp',-6,-3,null,{c:'#2,@born,!mag'}],['jos',-5,-5,null,{id:'jos3',c:'#2,@mag'}]]},
   field:{n:'베들레헴 들판',k:'hill',r:34,sp:[0,12],set:'fire 0 0 1.1; rock 7 -3 1.6; rock -8 -4 1.4; bigtree -14 4 1',pc:'olive rocks olive',npc:[]},
   pal:{n:'헤롯의 궁',k:'city',like:'hall',room:[16,16,6.4],rr:7,sp:[0,5],set:'throne 0 -4.6 1.1; torch -4 -5 1; torch 4 -5 1',npc:[]},
   temp:{n:'예루살렘 성전',k:'city',r:44,sp:[0,20],set:'temple 0 -20 1; altar -10 0 1.2; altarfire -10 0 1.2; pillar -4 -8 5; pillar 4 -8 5; pillar -9 -8 5; pillar 9 -8 5; lamp -6 -7; lamp 6 -7; wall -28 22 -5 22 4; wall 5 22 28 22 4',pc:'columns palms columns stall',shop:[14,16],bed:[-16,16],pop:'bird 8 0 6 10',crowd:[[-8,8],[8,8],[-6,14],[10,12],[13,3]],npc:[]},
@@ -30,10 +30,10 @@
    {t:'talk',a:'jud',npc:'eli',o:'친족 엘리사벳에게 문안하기',p:['@1:21','@1:22'],y:'하나님께서 큰일을 행하셨어요',cut:'magnif',set:'went',go:['naz',0,8,3.14]},
    {t:'talk',a:'naz',npc:'jos2',o:'집으로 돌아와 요셉 만나기',p:['@1:32'],y:'네, 요셉. 함께 가요',cut:'wed'}]},
   {n:'베들레헴의 밤',a:'beth',rw:14,ret:['naz',0,14,3.14],end:'아기는 자라며 강하여지고 지혜가 충만하였으며, 하나님의 은혜가 그의 위에 있었다.',s:[
-   {t:'talk',npc:'inn',o:'여관 주인에게 방을 부탁하기',p:['@2:4'],y:'괜찮아요. 그곳이라도 감사합니다'},
-   {t:'collect',kind:'wood',pts:[[-4,4],[3,3]],l:'짚과 땔감 모으기',noun:'짚',o:'마구간에 깔 짚과 땔감 모으기'},
-   {t:'act',at:[-8,-4],r:4,l:'마구간에서 쉬기',o:'짐승 우리로 들어가기',cut:'birth',set:'born'},
-   {t:'talk',npc:'shp',o:'달려온 목자의 이야기 듣기',p:['@2:15','@2:16'],y:'(그 말을 마음에 깊이 새긴다)',cut:'magi',set:'mag',go:['temp',0,18,3.14]},
+   {t:'talk',npc:'jos4',o:'머물 곳을 찾는 요셉과 이야기하기',p:['@2:3'],y:'괜찮아요, 요셉. 하나님이 함께하세요'},
+   {t:'collect',kind:'wood',pts:[[-4,4],[3,3]],l:'짚과 땔감 모으기',noun:'짚',o:'구유에 깔 짚과 땔감 모으기'},
+   {t:'act',at:[-8,-4],r:4,l:'구유 곁에서 쉬기',o:'구유가 있는 곳에서 쉬기',cut:'birth',set:'born'},
+   {t:'talk',npc:'shp',o:'달려온 목자의 이야기 듣기',p:['@2:15'],y:'(그 말을 마음에 깊이 새긴다)',cut:'magi',set:'mag',go:['temp',0,18,3.14]},
    {t:'act',a:'temp',at:[0,4],r:4,l:'아기를 하나님께 드리기',o:'성전에 올라가 아기를 주께 드리기',cut:'simeon',go:['beth',-4,2,3.14]},
    {t:'talk',a:'beth',npc:'jos3',o:'급히 깨우는 요셉의 말 듣기',p:['@2:35','@2:36'],y:'지금 바로 떠나요',cut:'flight'}]},
   {n:'나사렛에서 십자가까지',a:'road',rw:18,ret:['naz',0,14,3.14],end:'"모든 말씀이 한 가지도 헛되지 않았습니다."',s:[
@@ -87,8 +87,7 @@
 : donkey=d1 0 2 1 180
 @2:0 to:pal,0,0 -me -jos -d1 &herd,0,-3.6,0,sit herd@0,-3.7,0,.5 &guard2,-2.4,-2.6,20 &guard3,2.4,-2.6,-20 &man4,.8,-.6,190,held +scroll=sc,.75,-1.1,1,0,1.1 cam:-2.6,2,2.4,0,1.3,-2.6,-2.1,1.9,1.8,0,1.3,-2.8 ~trumpets:.2:.5 ~scroll:1:.5
 @2:1 -herd -guard2 -guard3 -man4 -sc to:beth,0,22 +donkey=d1,0,6,1,180 &me,0,6,180,sit me@0,6,180,1.0 &jos,1.2,5,180 me>0,-1 d1>0,-1 jos>1.2,-2 cam:-4,2.2,-3,0,1.3,4,-4,2.1,-4,0,1.3,1 ~hoof:0:.6:7 ~wind:0:.4:9
-@2:2 c:me ~harp:0:.5:9 ~wind:0:.3
-@2:3 -d1 to:beth,4,1 &me,-.9,.4,120,hug &jos,.2,-.6,140,give &inn,1,-2,-30 cam:-2.4,1.8,1.8,.4,1.3,-1,-2,1.7,1.3,.4,1.35,-1.2 ~door:.1:.6 ~murmur:0:.4`,
+@2:2 c:me ~harp:0:.5:9 ~wind:0:.3`,
   birth:`# at=-10,-8 clear=0 h=18.3
 & me -.4 1.4 60 sitg; jos .9 .9 -100 kneel
 : manger=mg .2 .4 1; lampsmall=lm 1.5 .1 1.6 0 .9; donkey=dk -2.2 -.6 1 60; cow=cw 2.4 -.8 1 -60; sheep=s1 3 2.2 1 -100
@@ -111,7 +110,7 @@
 @2:20 -wis -wis2 -wis3 -c1 -c2 to:pal,0,0 h12 &herd,0,-3.6,0,sit herd@0,-3.7,0,.5 &tea,1.4,-1.4,-150,held &man5,-1.4,-1.2,150 +scroll=sc,1.2,-1.8,1,30,1.1 cam:-2.6,2,2,0,1.3,-2.6,-2.1,1.9,1.4,0,1.35,-2.8 ~scroll:.4:.5 ~murmur:0:.5
 @2:21 herd=give c:herd ~thunderfar:.6:.4
 @2:22 -herd -tea -man5 -sc to:field,0,6 h22 fx:none &wis,0,0,180,point &wis2,-1.4,.6,180 &wis3,1.5,.7,180 +camel=c1,-3.4,1,1,180 +camel=c2,3.6,1.2,1,180 +star=st,0,-20,1.8,0,14 cam:-1,1.8,5,0,2.6,-3,-1,1.5,4.4,0,3.6,-5 ~harp:0:.7:8 ~wind:0:.3
-@2:23 -c1 -c2 -st to:room,0,0 h12 &me,0,-1.8,0,sitg +swaddle=bb,.05,-1.4,1,90,.62 &jos,-1.5,-1.8,20 &wis,-.3,.9,180,kneel &wis2,-1.6,1,160,kneel &wis3,1.1,1,200,kneel +coins=co,-.3,.1,1,0,.12 +cup=c1,.5,.2,1.4,0,.1 +jar=j1,.9,.3,.5,0,.1 cam:2.8,2.1,2.6,0,.7,-.6,2.4,1.9,2.1,0,.7,-.6 fx:glow,0,2,-1.6,3,.5 ~harp:0:.7:9 ~coins:.6:.5
+@2:23 -c1 -c2 -st to:room,0,0 h12 &me,0,-1.8,0,sitg +swaddle=bb,.05,-1.4,1,90,.62 &jos,-1.5,-1.8,20 &wis,-.3,.9,180,kneel &wis2,-1.6,1,160,kneel &wis3,1.1,1,200,kneel +coins=co,-.3,.1,1,0,.12 +cup=c1,.5,.2,.8,0,.1 +jar=j1,.9,.3,.5,0,.1 cam:2.8,2.1,2.6,0,.7,-.6,2.4,1.9,2.1,0,.7,-.6 fx:glow,0,2,-1.6,3,.5 ~harp:0:.7:9 ~coins:.6:.5
 @2:24 -me -bb -jos -co -c1 -j1 to:field,0,4 h5.4 fx:none &wis,0,0,120 &wis2,-1.4,.6,120 &wis3,1.5,.7,120 +camel=c1,-3,1,1,120 wis>10,-6 wis2>9,-5 wis3>11,-5 c1>8,-4 cam:-4,2.4,4,0,1.3,0,-4,2.8,4.6,3,1.3,-2 ~camels:0:.6 ~steps:0:.4:7`,
   simeon:`# area=temp at=0,4 clear=12 h=10
 & me 0 1 180 hug; jos 1.2 1.2 180; sim -.4 -5 0
@@ -122,8 +121,8 @@
 @2:28 bb@0,-.62,90,1.05 sim=hug me=0 me=look cam:2.2,1.7,-1.4,0,1.3,-.8,1.8,1.6,-1.2,0,1.3,-.8 ~harp:0:.6:7 ~baby:.6:.3
 @2:29 fx:glow,0,6,-4,9,.5 c:sim ~holy:0:.5:9
 @2:30 cam:-2.2,1.6,.4,0,1.35,-.8,-1.8,1.55,.1,0,1.4,-.8 ~holy:0:.6:9 ~harp:0:.4
-@2:32 fx:none sim^me c:sim ~heart:.4:.5
-@2:31 bb@0,.7,90,1.02 sim=0 me=hug c:me ~harp:0:.4
+@2:31 fx:none sim=0 bb@0,.7,90,1.02 me=0 me=hug c:me ~harp:0:.4
+@2:32 sim^me c:sim ~heart:.4:.5
 @2:33 &anna,1.4,-1,-20,raise &woman*4,3,2,1.2,-120 cam:-2.6,1.9,2.6,.8,1.2,-.6,-2.2,1.8,2,.9,1.2,-.8 ~harp:0:.5:8`,
   flight:`# area=beth at=-5,-2 clear=12 h=21
 & jos -1 0 60; me .6 .2 -80 hug
@@ -134,11 +133,10 @@
 @2:41 -me -ch h21 jos=0 jos=lie &angel,1,-3,0,give fx:glow,1,3,-3.4,5,1 cam:-2.4,1.7,2,.8,.9,-1.6,-2,1.6,1.6,.9,1,-1.8 ~holy:0:.7:7
 @2:42 -angel -p1 -p2 -p3 -pk fx:none to:naz,0,8 h9 +donkey=d1,0,6,1,180 &me,0,6,180,sit me@0,6,180,1.0 &jos,1.2,5.4,180 &kid2=ch,-1.2,5,180 me>0,-1 d1>0,-1 jos>1.2,-2 ch>-1.2,-2 cam:-4,2.2,-4,0,1.3,3,-4,2.1,-5,0,1.3,1 ~hoof:0:.5:7 ~birds:0:.5:9
 @2:43 -d1 me@-1.4,-1,60,0 me=sitg jos@1.6,-2,-60 jos=work ch=0 ch@.4,-.2,40 ch=raise +planks=pk,2,-2.6,1 cam:-2.6,1.8,3,.2,1,-1,-2.2,1.7,2.4,.2,1,-1 fx:glow,.4,5,-3,8,.35 ~hammer:.4:.4 ~kidlaugh:1:.5 ~harp:0:.6:9`,
-  i_mary2:`# at=0,8 clear=13 h=17 title
-& me -.6 0 180; jos .8 .2 180; man*6 -3 3 2 180; woman*6 3 3 2 180
-: donkey=d1 -2.4 1 1 180
-@3:0 me>-.6,-4 jos>.8,-4 mans>-3,-1 womans>3,-1 d1>-2.4,-3 cam:-4.4,2.4,-7,0,1.3,1,-4.6,2.3,-8,0,1.3,-1 ~steps:0:.6:8 ~murmur:0:.5:8
-@3:4 to:temp,0,4 h10 -me -jos -mans -womans -d1 &boy,0,0,180,look cam:-2.4,1.5,3,0,1.3,-1,-2,1.4,2.4,0,1.8,-3 ~birds:0:.4:9 ~harp:0:.4:9`,
+  i_mary2:`# area=temp at=0,4 clear=12 h=10 title
+& boy 0 0 180 look
+@3:4 cam:-2.4,1.5,3,0,1.3,-1,-2,1.4,2.4,0,1.8,-3 ~birds:0:.4:9 ~harp:0:.4:9
+@3:0 -boy to:road,0,8 h17 &me,-.6,0,180 &jos,.8,.2,180 &man*6,-3,3,2,180 &woman*6,3,3,2,180 +donkey=d1,-2.4,1,1,180 me>-.6,-4 jos>.8,-4 mans>-3,-1 womans>3,-1 d1>-2.4,-3 cam:-4.4,2.4,-7,0,1.3,1,-4.6,2.3,-8,0,1.3,-1 ~steps:0:.6:8 ~murmur:0:.5:8`,
   search:`# at=0,4 clear=12 h=18
 & me -.4 0 200 look; jos .9 .2 170 look; woman*3 3 2 1.2 -100
 @3:3 me>-2,-6 jos>-.8,-6 >> cam:3,2,4,0,1.3,0,3,2.1,2,-1,1.3,-4 ~run:0:.6:4 ~heart:.4:.5

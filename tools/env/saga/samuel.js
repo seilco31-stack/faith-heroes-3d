@@ -2,7 +2,7 @@
   intro:['실로, 여호와의 집.','나는 사무엘.\n어머니 한나가 기도로 얻은 아들이다.','젖을 떼던 날부터 이곳에서 자라\n여호와를 섬겼다.','머리가 희어진 지금도\n그 밤에 들은 목소리를 잊지 못한다.'],
   pray:['"말씀하옵소서 주의 종이 듣겠나이다." — 사무엘상 3장에서','"여호와께서 여기까지 우리를 도우셨다." — 사무엘상 7장에서','"사람은 외모를 보거니와 나 여호와는 중심을 보느니라." — 사무엘상 16장에서']}/**/:0,
  cl:{linen:[0xe4dac0,1,0x8a6a3c],mantle:[0x6f5d48,1,0xc9ab72],sash:0x7a5230},
- P:{boy:['사무엘','k f2ead8','제가 여기 있습니다.'],eli:['엘리','o e8e0cc c9b06a b p0 m3a5a8a','내 아들 사무엘아.'],dan:['단에서 온 사람','m 6a7a5a 8a5a34 b','먼 북쪽에서 왔습니다.'],elder:['장로','o 8a6a4a 5a3a2a b m4a4a5a s','드릴 말씀이 있습니다.'],isr:['이스라엘 사람','m b08a4a 5c3a2a b','선지자의 말씀을 듣겠습니다.'],iswo:['이스라엘 여인','w 9a5a5a e8dcc0','이제 여호와만 섬기겠어요.'],saul:['사울','m 6a2f34 - b c m4a2440 z1.08','선지자여, 오셨습니까.'],msg:['어떤 사람','m 8a8a5a d8c8a8','길갈로 가는 길입니다.'],belo:['베들레헴 장로','o 7a7a5a e6dcc6 b s','평강을 빕니다.'],jesse:['이새','o a8844a 5c3a2a b m5a4a34','제 아들들입니다.'],elia:['엘리압','m 7a4a3a - b z1.08','……'],dav:['다윗','k c48a4a - h7a3a18 z1.12','양을 지키다 왔습니다.']},
+ P:{boy:['사무엘','k f2ead8','제가 여기 있습니다.'],eli:['엘리','o e8e0cc c9b06a b p0 m3a5a8a','내 아들 사무엘아.'],dan:['단에서 온 사람','m 6a7a5a 8a5a34 b','먼 북쪽에서 왔습니다.'],elder:['장로','o 8a6a4a 5a3a2a b m4a4a5a s','드릴 말씀이 있습니다.'],isr:['이스라엘 사람','m b08a4a 5c3a2a b','선지자의 말씀을 듣겠습니다.'],iswo:['이스라엘 여인','w 9a5a5a e8dcc0','이제 여호와만 섬기겠어요.'],saul:['사울','m 6a2f34 - b c m4a2440 z1.08 Hsaul','선지자여, 오셨습니까.'],msg:['어떤 사람','m 8a8a5a d8c8a8','길갈로 가는 길입니다.'],belo:['베들레헴 장로','o 7a7a5a e6dcc6 b s','평강을 빕니다.'],jesse:['이새','o a8844a 5c3a2a b m5a4a34','제 아들들입니다.'],elia:['엘리압','m 7a4a3a - b z1.08','……'],dav:['다윗','k c48a4a - h7a3a18 z1.12','양을 지키다 왔습니다.']},
  guard:{tunic:0x5a4a6a,cover:0x8a3a2a,sash:0xc9a03a},
  A:{
   shil:{n:'실로 · 여호와의 집',k:'hill',r:42,sp:[0,22],set:'tabernacle 0 -12 1; altarfire 0 0 1.1; bronzesea -5 -2 .8; throne 5 -5.4 .7 -40; tentbig -20 8 1; tentbig 22 6 1; tentbig 24 -10 .9; fire -14 12; torch -4 -6 1; torch 4 -7 1; flatstone 12 14 1.1; rock -16 -14 1.6',pc:'olive oak rocks olive oak',shop:[14,20],bed:[-20,8.6],pop:'goat 4 -14 18 5; bird 6 4 8 5; camel 2 20 16 4',crowd:[[-8,8],[8,8],[-10,2],[10,2]],
@@ -53,7 +53,7 @@
 @1:4 fx:glow,0,6,-5,12,.01 eli@6.4,1.4,-100 eli=0 boy=0 boy@-1,1,90 boy>5.2,1.2 cam:4.4,1.6,5.4,4.6,.9,.8 ~run:0:.6:3
 @1:5 cam:4.4,1.6,4.4,6.2,1.2,1.4
 @1:6 boy@0,0,60 boy=sitg eli@40,0,0 fx:glow,0,6,-5,12,.35 cam:2.8,1.6,2.2,0,.5,0,2.4,1.5,1.9,0,.5,0 ~holy:.2:.5 ~crickets:0:.4:7
-@1:7 boy=look cam:1.3,.9,1.8,0,.6,0
+@1:7 boy=lie cam:1.9,1.3,2.3,0,.35,.1
 @1:8 boy=lie cam:2.4,2.2,2.8,0,.3,0 ~wind:0:.3:7
 @1:9 fx:glow,0,6,-5,12,.01 boy=0 boy@5.2,1.2,90 eli@6.4,1.4,-100 eli=0 cam:3.4,1.7,3.8,5.8,1.1,1.2 ~run:0:.4:2 ~heart:2:.4
 @1:10 eli=point cam:4.6,1.6,3.8,6.2,1.25,1.4`,
@@ -84,7 +84,7 @@
 & me 40 0 0; eli .8 -1.4 -20 sit
 @1:32 to:miz,0,6 h17 fx:dust fx:dark,.35 &man*10,0,2,4,180,flee mans>>3,14 cam:-6,2.4,-7,0,1,2,-6,2.8,-6,1,1,6 ~run:0:.9:5 ~shout:0:.6 ~clash:0:.6
 @1:33 -mans +sword=spear,1,1,1 +shoes,-1,1.4,1 +linen,0,.4,1 cam:3,1.4,4,0,.3,.6,3.6,2.2,5,0,.3,.6 ~wind:0:.7:7
-@1:34 fx:none -spear -shoes -linen to:shil,5,-3 h16 &eli,0,-1.2,-10,slump cam:-2.4,1.7,2.6,0,1.1,-1 ~wind:0:.4:7 ~heart:.4:.5
+@1:34 fx:none -spear -shoes -linen to:shil,5,-3 h16 &eli,-.05,-2.35,-40,sit eli@-.05,-2.35,-40,.3 cam:-2.4,1.7,1.4,0,1.0,-2 ~wind:0:.4:7 ~heart:.4:.5
 @1:35 eli@0,-1,0 eli=0 &man3=run,3,8,200,cover run>1.6,1.4 &woman*5,-3,3,1.8,60,cover cam:-3,2,-3.4,.6,1.1,1.6 ~run:0:.7:3 ~murmur:2:.7
 @1:36 -run -womans -eli h19 &me,0,1,0,bow me=pray cam:-2.4,1.7,4,0,1.1,1,-1.8,1.6,3.2,0,1.2,1 ~harp:.2:.6 ~wind:0:.3:7`,
   i_samuel1:`# at=0,6 clear=12 title
@@ -111,11 +111,11 @@
 @2:18 -guards &isr,0,0,20,raise fx:bolt cam:1.6,1.2,2.4,0,1.6,0 ~thunder:.2:.9
 @2:19 fx:none fx:noclouds isr=point &man*10,0,-2,3.4,0 mans>>1,30 isr>>0,28 cam:-7,2.8,10,0,1,0,-8,3.4,10,0,1,19 ~shout:0:.8 ~run:0:.8:6`,
   stone:`# at=12,-10 clear=12
-& me 0 0 200; man*6 0 3.4 2.6 190; man2=a -1.6 -1 90; man4=b 2 -1.4 -90
-: pillarstone=st .2 -1.6 1.9 0 -1.1
+& me 1.4 .2 210; man*6 3.4 3.8 2.0 200; man2=a -1.6 -1 90; man4=b 2 -1.4 -90
+: pillarstone=st .2 -1.6 1.05 0 -.9
 @2:20 a=work b=work me=point st>.2,-1.6,0/2.4 cam:-3.4,1.8,3.4,.2,1,-1.2,-2.8,1.6,2.8,.2,1,-1.2 ~stone:.2:.9 ~stone:1.6:.7 ~rope:0:.4
 @2:21 a=0 b=0 me=raise me^30 cam:1.8,1.4,2.8,.1,1.4,0 ~harp:.2:.7
-@2:22 mans=bow a=kneel b=kneel me=0 cam:2.21,1.14,1.21,1.89,0.86,-1.32,2.18,1.13,0.95,1.89,0.86,-1.33 ~wind:0:.3:8
+@2:22 mans=bow a=kneel b=kneel me=0 cam:-2.0,1.3,2.6,.2,1.1,-1.6,-1.6,1.2,1.9,.2,1.2,-1.6 ~wind:0:.3:8
 @2:23 -a -b -mans me^0 h17 cam:-2.6,2.4,-5.4,0,1.3,3,-3.2,3,-6.4,0,1.3,4 ~birds:0:.5:8
 @2:24 to:beth,0,10 h9 &man*6,0,2,3,0,cheer &kid*4,1,5,2,180,dance &woman*4,-3,4,1.6,160,clap cam:4,2.2,9,0,1,2 ~cheer:.2:.5 ~kidlaugh:.6:.5
 @2:25 -mans -kids -womans to:rama,2,-2 h16 &me,0,.6,180,pray &man*5,0,3.6,2.4,180,pray cam:-1.95,1.61,-2.31,0,1.25,0.48,-1.76,1.61,-2.03,0,1.25,0.47 ~fire:0:.4:8 ~harp:.3:.4`,

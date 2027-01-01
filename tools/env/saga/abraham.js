@@ -1,11 +1,11 @@
 { /*CH*/{n:'아브라함',sub:'데라의 아들 · 믿음의 조상',title:'갈 바를 알지 못하고',place:'하란',look:{tunic:0xb89a70,sash:0x6a3a1a,hair:0xd9d2c6,beard:true,mantle:0x7a4a2a,skin:0xcf9c70},
   intro:['갈대아 우르를 떠나 머문 땅, 하란.','나는 아브람.\n아내 사래와 조카 롯과 함께 산다.','내 나이 일흔다섯.\n이제 편히 쉴 나이라고들 한다.','그런데 여호와께서 나를 부르셨다.\n보여 줄 땅으로 가라고.'],
-  pray:['"내가 네게 보여 줄 땅으로 가라." — 창세기 12장에서','"아브람이 여호와를 믿으니 여호와께서 이를 그의 의로 여기시고." — 창세기 15장에서','"여호와 이레, 여호와께서 준비하신다." — 창세기 22장에서']}/**/:0,
+  pray:['"내가 네게 보여 줄 땅으로 가라." — 창세기 12장에서','"아브람이 여호와를 믿으니 여호와께서 이를 그의 의로 여기시고." — 창세기 15장에서','"여호와의 산에서 준비되리라." — 창세기 22장에서']}/**/:0,
  me:['아브람'], cl:{linen:[0xc2a67c,1,0x6a2a1e],mantle:[0x7a4a2c,2,0x3a2014,0xd0a050],sash:0x5a2f1a},
- P:{sarah:['사라','g b07a5a e8dcc0 p1','장막 살림은 제게 맡기세요.'],lot:['롯','m 6f8f75 - b m4a5a3a','삼촌, 양 떼가 참 많아졌어요.'],mel:['멜기세덱','m f0eadc f4f0e6 b me2c878 p1','지극히 높으신 하나님을 찬송합니다.'],sodom:['소돔 왕','m 6a2f3a - b c m3a2a5a','잃은 것을 되찾아 주다니 대단하오.'],guest:['나그네','m f2ecdc - m c9b48a p0 b','평안하시오.'],guest2:['나그네 둘째','m efe6d2 - me0d4b4 p0','……','나그네2'],guest3:['나그네 셋째','m ece2cc - mc0b090 p0 b','……','나그네3'],abim:['아비멜렉','m 7a3a5a - b c m2f4a6a','하나님이 너와 함께 계시는구나.'],isaac:['이삭','k d8c49a - z.82 p1','아버지, 오늘은 어디로 가요?'],angel:['천사','m ffffff - p0 ae2c878','……'],baby:['아기','k fff'],ser:['종 하나','m 9a8a6a 5c3a2a','짐은 다 실었습니다.'],elder:['하란의 노인','o 8a7a5a -','이 나이에 길을 떠난다고?']},
+ P:{sarah:['사라','g b07a5a e8dcc0 p1','장막 살림은 제게 맡기세요.','사래'],sarai:['사래','g b07a5a e8dcc0 p1','장막 살림은 제게 맡기세요.'],lot:['롯','m 6f8f75 - b m4a5a3a','삼촌, 양 떼가 참 많아졌어요.'],mel:['멜기세덱','m f0eadc f4f0e6 b me2c878 p1','지극히 높으신 하나님을 찬송합니다.'],sodom:['소돔 왕','m 6a2f3a - b c m3a2a5a','잃은 것을 되찾아 주다니 대단하오.'],guest:['나그네','m f2ecdc - m c9b48a p0 b','평안하시오.'],guest2:['나그네 둘째','m efe6d2 - me0d4b4 p0','……','나그네2'],guest3:['나그네 셋째','m ece2cc - mc0b090 p0 b','……','나그네3'],abim:['아비멜렉','m 7a3a5a - b c m2f4a6a','하나님이 너와 함께 계시는구나.'],isaac:['이삭','k d8c49a - z.82 p1','아버지, 오늘은 어디로 가요?'],angel:['천사','m ffffff - p0 ae2c878','……'],baby:['아기','k fff'],ser:['종 하나','m 9a8a6a 5c3a2a','짐은 다 실었습니다.'],elder:['하란의 노인','o 8a7a5a -','이 나이에 길을 떠난다고?']},
  A:{
   haran:{n:'하란',k:'town',r:40,sp:[0,14],set:'house -14 -10 6 5 3.2 0 1; house 14 -12 5 6 3 1; house -20 6 5 5 3 1; house 22 4 6 5 3.2 3 1; house 0 -22 7 6 3.4 0 1; tentbig 8 4 .9; fire 1 5; jar 4 2; well 0 -8',pc:'olive stall cart olive flock olive',shop:[-9,9],bed:[8,3.4],pop:'camel 3 20 14 5; goat 4 -14 18 5; hen 4 4 8 3',crowd:[[-6,-4],[6,-14],[-12,1]],
-   npc:[['sarah',5,1],['elder',-4,-2],['lot',26,12]]},
+   npc:[['sarai',5,1],['elder',-4,-2],['lot',26,12]]},
   canaan:{n:'벧엘과 마므레',k:'green',r:42,sp:[0,16],set:'bigtree 10 -8 1.2; tentbig 13 -13 1; tentbig 20 -4 .8; altar -8 -14 1 0 ?@altar; altarfire -8 -14 1 0 ?#1,@altar2; rock -20 -10 1.4; fire 5 -3; table 6.5 -8.5 .8 0 ?@feast; sheep -16 8 6; sheep 14 12 5',pc:'oak rocks oak wheat oak rocks oak',bed:[13,-12.4],shop:[-20,14],pop:'camel 3 24 8 5; goat 5 -20 0 6; hen 3 16 -8 3',
    npc:[['lot',2,2,null,{c:'#1,!lotgo',id:'lot2'}],['sarah',11,-9.4,null,{c:'#1-2',id:'sarah2'}],['mel',-3,6,null,{c:'@kings,!vow'}],['sodom',0,6.6,null,{c:'@kings,!vow'}],['guest',6,-5.4,null,{c:'@guest,!gone'}],['guest2',7.6,-5.0,null,{c:'@guest,!gone'}],['guest3',8.8,-5.8,null,{c:'@guest,!gone'}]]},
   beer:{n:'브엘세바',k:'dry',r:38,sp:[0,14],set:'well 0 -4 1; bigtree 9 -10 .9 0 ?@tree; tentbig -12 -6 1; tentbig -18 2 .8; trough 2.6 -3 1; fire -6 0; sheep 10 6 7',pc:'acacia rocks acacia rocks acacia',bed:[-12,-5.4],shop:[14,14],pop:'camel 3 -20 12 5; goat 4 16 2 5',
@@ -15,7 +15,7 @@
  },
  C:[
   {n:'떠나라',a:'haran',rw:8,ret:['canaan',0,8,3.14],end:'아브람은 장막을 옮겨 헤브론에 있는 마므레 상수리 수풀에 이르러 살았다. 거기서도 여호와께 제단을 쌓았다.',s:[
-   {t:'talk',npc:'sarah',o:'아내 사래에게 부르심을 전하기',p:['무슨 일이에요? 얼굴빛이 달라 보여요.'],y:'@1:4',cut:'sarai'},
+   {t:'talk',npc:'sarai',o:'아내 사래에게 부르심을 전하기',p:['무슨 일이에요? 얼굴빛이 달라 보여요.'],y:'@1:4',cut:'sarai'},
    {t:'collect',kind:'sack',pts:[[-8,6],[12,8],[4,-4]],l:'짐 꾸리기',noun:'짐',o:'양식과 물과 장막 짐 꾸리기',th:'@1:8'},
    {t:'talk',npc:'lot',o:'동쪽 길 끝에서 기다리는 롯에게 가기',p:['@1:10'],y:'@1:11',cut:'depart',go:['canaan',0,14,3.14]},
    {t:'collect',a:'canaan',kind:'stone',pts:[[-14,-4],[-2,-20],[-18,-16]],l:'제단 돌 모으기',noun:'돌',o:'모레 상수리나무 곁에 제단 쌓을 돌 모으기',pre:'shechem',set:'altar'},
@@ -31,7 +31,8 @@
    {t:'act',at:[18,6],r:5,l:'여호와 앞에 서서 간구하기',o:'나그네들을 배웅하며 동쪽 언덕으로 가기',cut:'plead',set:'gone'},
    {t:'talk',npc:'sarah2',o:'장막의 사라에게 가기',p:['여보, 이리 와 보세요. 어서요!'],y:'(장막으로 들어간다)',cut:'isaac'}]},
   {n:'모리아 산',a:'beer',rw:15,end:'아브라함은 이삭과 함께 종들에게로 돌아와 브엘세바로 내려갔다.',s:[
-   {t:'talk',npc:'abim',o:'그랄 왕 아비멜렉 만나기',p:['@3:1','@3:3'],y:'@3:4',cut:'oath',set:'oath'},
+   {t:'talk',npc:'abim',o:'그랄 왕 아비멜렉 만나기',p:['@3:1'],y:'@3:2'},
+   {t:'talk',npc:'abim',o:'빼앗긴 우물 이야기 마치기',p:['@3:3'],y:'@3:4',cut:'oath',set:'oath'},
    {t:'act',at:[9,-6.5],r:3.6,l:'에셀 나무 심기',o:'우물 동쪽에 에셀 나무 심기',cut:'tree',set:'tree'},
    {t:'act',at:[-6,3],r:3.6,l:'밤의 음성 듣기',o:'장막 앞 불가에서 하나님의 음성 듣기',cut:'test',set:'night'},
    {t:'talk',npc:'isaac',o:'이삭을 깨우기',p:['으음… 아버지, 벌써 아침이에요?'],q:[['@3:12',1,1],['며칠 더 미루어야겠다.',0]],wrong:'@3:11',cut:'go',go:['moriah',0,26,3.14]},
@@ -61,10 +62,11 @@
 @1:15 c:me fx:glow,0,5,-3,10,.6 ~holy:0:.5:5
 @1:16 fx:none c:me`,
   altar:`# at=-8,-14 clear=12 hide=altar
-: altarfire 0 0 1
-& me 0 2.8 180 raise; sarah 1.4 3.4 190 pray; lot -1.5 3.4 170 pray
-@1:17 cam:1.95,1.68,-0.12,0,1.31,2.67,1.75,1.67,0.16,0,1.32,2.69 fx:smoke,0,0,1.2 ~fire:0:.6:8 ~stone:0:.4
-@1:18 me=0 me@4.6,3.4,120 me>7,2.4 sarah=0 sarah@9.4,2.2,-60 lot=0 lot@10.4,3.4,-90 +tentbig=tt,9,-1.5,1,0 cam:2.4,3.0,10,7.6,1.2,1,3.4,2.5,8.6,8,1.2,1 h17 ~windsoft:0:.5:7`,
+: altar 0 0 1; tentbig=tt 9 -1.5 1 0
+& me 4.6 3.4 120; sarah 9.4 2.2 -60; lot 10.4 3.4 -90
+@1:18 me>7,2.4 cam:2.4,3.0,10,7.6,1.2,1,3.4,2.5,8.6,8,1.2,1 h17 ~windsoft:0:.5:7 ~cloth:.4:.5
+- t2.6 -altar +altarfire,0,0,1 me@0,2.8,180 me=raise sarah@1.4,3.4,190 sarah=pray lot@-1.5,3.4,170 lot=pray cam:5,2.6,7,0,1,1.4,4.2,2.4,6,0,1,1.4 ~stone:0:.4 ~fire:.2:.5
+@1:17 cam:1.95,1.68,-0.12,0,1.31,2.67,1.75,1.67,0.16,0,1.32,2.69 fx:smoke,0,0,1.2 ~fire:0:.6:8 ~harp:.3:.5`,
   lot:`# at=2,0 clear=9
 & me 0 0 90; lot 1.5 0 -90 look
 @1:25 lot^20,-4 me^20,-4 cam:-2.4,1.9,2.2,8,1.6,-1.6,-1.8,1.9,1.6,10,1.6,-2 ~windsoft:0:.5:7
@@ -105,6 +107,7 @@
 @2:29 two:guest ~harp:.3:.4
 @2:30 c:sarah sarah=cover ~laugh:.3:.3
 @2:31 guest^sarah c:guest
+@2:32 c:sarah
 @2:33 c:guest`,
   plead:`# at=18,6 clear=14
 & me 0 0 90 raise; guest 5 0 90; guest2 6.4 .8 90; guest3 6.8 -.8 90
@@ -113,10 +116,10 @@
 @2:36 cam:2.4,2.6,2.2,0,.8,0 fx:glow,4,4,0,10,.5 ~holy:0:.4:6
 @2:37 c:me
 @2:38 cam:1.9,1.3,1.9,0,.75,0,1.6,1.25,1.6,0,.78,0 ~holy:0:.4:5
-@2:41 h7 -guest -guest2 -guest3 -glow me@0,0,90 me=0 +city,60,0,1.4,0,-1 fx:smoke,58,0,9 fx:smoke,66,6,8 fx:brim,60,0 cam:-3.2,2.0,2.2,20,4,0,-2.6,1.9,1.8,22,4.6,0 ~bigfire:0:.6:9 ~quake:0:.5:6
+@2:41 h7 -guest -guest2 -guest3 -glow me=0 +city,60,0,1.4,0,-1 me@-1.9,.2,95 fx:smoke,52,-10,1.5,0,3,1 fx:smoke,50,0,2.2,0,3,1 fx:smoke,52,8,1.7,0,3,1 cam:-4.4,2.6,1.6,22,5.4,-.6,-4.0,2.6,1.4,22,6.2,-.4 ~bigfire:0:.6:9 ~quake:0:.5:6
 @2:42 c:me me=slump
 @2:43 cam:1.6,1.2,2.6,0,1.2,0`,
-  isaac:`# at=9,-9 clear=12
+  isaac:`# at=3,-9 clear=12
 & me -.8 0 40 look; sarah .8 .2 -30 hug
 : baby .72 .55 1 60 1.12
 @2:44 cam:0,1.7,3.8,0,1.2,0,0,1.6,3.0,0,1.25,0 h9 ~baby:.6:.5 ~birds:0:.4:7
@@ -138,7 +141,7 @@
 & me 0 0 180 look
 @3:7 h22 cam:4.4,2.6,5,0,1.0,-1 ~crickets:0:.6:8 ~fire:0:.4:8
 @3:8 c:me fx:glow,0,6,-5,9,.4 ~holy:0:.6:9
-@3:9 -glow me=slump cam:2,1.2,-2.6,0,.8,0 ~wind:0:.5:8 ~heart:.5:.5:6`,
+- t4.5 -glow me=slump cam:2,1.2,-2.6,0,.8,0 ~wind:0:.5:8 ~heart:.5:.5:6`,
   go:`# at=-4,4 clear=14
 & me 0 0 90; isaac 1.0 .8 90; ser -2 1.6 90; man3 -2.4 .2 90
 : donkey=d -1 1.8 1 90
