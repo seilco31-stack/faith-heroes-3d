@@ -3611,7 +3611,7 @@ var SCEN={pillar:null};
     A.paths=drawn.map(function(s){ return [s[0]-A.x,s[1]-A.z,s[2]-A.x,s[3]-A.z]; });
     // 바닥 얼룩
     for(i=0;i<B.patch.length*5;i++){ var a=rnd3()*6.283, r=rnd3()*R*0.95, px=A.x+Math.cos(a)*r, pz=A.z+Math.sin(a)*r; if(inWater(px,pz,3)) continue;
-      var pm=mesh(new THREE.CircleGeometry(3+rnd3()*6,18),new THREE.MeshLambertMaterial({color:B.patch[i%B.patch.length],transparent:true,opacity:0.32}),px,0.05+i*0.0004,pz,scene,true); pm.rotation.x=-Math.PI/2; pm.scale.y=0.6+rnd3()*0.6; pm.rotation.z=rnd3()*3; pm.receiveShadow=true; }
+      var pm=mesh(new THREE.CircleGeometry(3+rnd3()*6,18),new THREE.MeshLambertMaterial({color:B.patch[i%B.patch.length],transparent:true,opacity:0.5,depthWrite:false,map:(window.__softPatch||(window.__softPatch=canvasTex(128,function(g,s2){ g.clearRect(0,0,s2,s2); for(var k=0;k<90;k++){ var a2=k*2.399, r2=Math.sqrt(k/90)*s2*0.30, x2=s2/2+Math.cos(a2)*r2, y2=s2/2+Math.sin(a2)*r2, rr=s2*(0.10+0.09*((k*7)%5)/5), gd=g.createRadialGradient(x2,y2,0,x2,y2,rr); gd.addColorStop(0,'rgba(255,255,255,.22)'); gd.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gd; g.fillRect(x2-rr,y2-rr,rr*2,rr*2); } })))}),px,0.05+i*0.0004,pz,scene,true); pm.rotation.x=-Math.PI/2; pm.scale.y=0.6+rnd3()*0.6; pm.rotation.z=rnd3()*3; pm.receiveShadow=true; }
     // 묶음 소품
     var slots=[], want=B.pc.length; tries=0;
     while(slots.length<want&&tries<1400){ tries++;
