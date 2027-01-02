@@ -2197,7 +2197,7 @@ var VSTONES=[], VTENTS=[];
   var cx=VAL.x, cz=VAL.z;
   var gr=mesh(new THREE.CircleGeometry(38,40), new THREE.MeshLambertMaterial({color:0x9aab60,map:texClone(TEX.grass,14,14)}), cx,0.04,cz, scene, true); gr.rotation.x=-Math.PI/2; gr.receiveShadow=true;
   var st=mesh(new THREE.PlaneGeometry(70,3.2), new THREE.MeshLambertMaterial({color:0x4f8fb0,transparent:true,opacity:0.85}), cx,0.07,cz+4, scene, true); st.rotation.x=-Math.PI/2;
-  [[-52,0,15,17,46],[52,0,15,17,46],[0,54,50,13,16],[-30,-62,34,16,20],[30,-60,34,15,20]].forEach(function(h){ var m=mesh(new THREE.SphereGeometry(1,12,8), flat(0xa9a566), cx+h[0],-5,cz+h[1], scene, true); m.scale.set(h[2],h[3],h[4]); });
+  [[-52,0,15,17,46],[52,0,15,17,46],[0,54,50,13,16],[-30,-62,34,16,20],[30,-60,34,15,20]].forEach(function(h){ var m=mesh(hillGeo(h[0]*0.21+h[1]*0.13+2), flat(0xa9a566), cx+h[0],-5,cz+h[1], scene, true); m.scale.set(h[2],h[3],h[4]); });
   function tent(x,z,col){ var t=mesh(new THREE.ConeGeometry(2.1,2.7,6), flat(col), x,1.35,z); VTENTS.push({k:'tent',a:[x,z,col],objs:[t]}); t.rotation.y=Math.random()*3; circles.push({x:x,z:z,r:1.9}); }
   tent(cx-8,cz-19,0xe6dcc0); tent(cx-2,cz-21,0xdcd2b4); tent(cx+10,cz-20,0xe6dcc0); tent(cx+6,cz-24,0xd8ccb0); tent(cx-12,cz-13,0xdcd2b4);
   tent(cx-7,cz+26,0x5a3a3a); tent(cx+1,cz+28,0x4a2f38); tent(cx+9,cz+25,0x5a3a3a);
@@ -2207,7 +2207,7 @@ var VSTONES=[], VTENTS=[];
   decor(sol,cx-6,cz-11,0.1); decor(sol,cx+8,cz-12,-0.2); decor(sol,cx+1,cz-10,0); decor(sol,cx-10,cz-9,0.3);
   for(var i=0;i<26;i++){ var a=Math.random()*6.28, r=8+Math.random()*26, x=cx+Math.cos(a)*r, z=cz+Math.sin(a)*r, s=0.2+Math.random()*0.5;
     if(Math.abs(z-cz-4)<3) continue; var rk=mesh(new THREE.DodecahedronGeometry(s,0), flat(0xa39780), x,s*0.3,z); rk.scale.y=0.7; NATQ.push({k:'rock',x:x,z:z,s:s,hide:rk}); }
-  [-8,-4,0,4,8].forEach(function(dx,i){ var m=mesh(new THREE.DodecahedronGeometry(0.17,0), flat(0xa8a294), cx+dx,0.17,cz+2.2); VSTONES.push({x:cx+dx,z:cz+2.2,m:m,i:i}); });
+  [-8,-4,0,4,8].forEach(function(dx,i){ var m=mesh(new THREE.SphereGeometry(0.15,14,10), new THREE.MeshStandardMaterial({color:[0x9a958a,0x8d8578,0xa39c8c,0x8f8a80,0x989080][i],roughness:0.42,metalness:0}), cx+dx,0.09,cz+2.2); m.scale.set(1.15,0.55,0.9); m.rotation.y=i*1.3; VSTONES.push({x:cx+dx,z:cz+2.2,m:m,i:i}); });
 })();
 addNpc({id:'eliab',name:'맏형 엘리압',fixed:true,x:VAL.x-3,z:VAL.z-14,face:Math.PI,tunic:0x6f5238,armor:'isr',hair:0x1c1410,beard:true,staff:true}); addMark(NPCID.eliab);
 (function(){ var o={id:'saul2',name:'사울 왕',fixed:true,x:VAL.x+5.5,z:VAL.z-17.5,face:Math.PI,armor:'king'}; for(var k in SAUL_LOOK) o[k]=SAUL_LOOK[k]; var r=addNpc(o); addCrown(r.g); addMark(r); })();
@@ -2531,7 +2531,8 @@ var camp={ch:0,st:0,got:[],f:{},done:false,t:0,lock:false,en:[],away:0}, CAMPS={
 var DISCQ=[];
 function gDisc(cx,cz,r,col,tex,rep,y){ DISCQ.push([cx,cz,r,tex===TEX.grass?1:tex===TEX.cobble?2:0]); var m=mesh(new THREE.CircleGeometry(r,40), new THREE.MeshLambertMaterial({color:col,map:tex?texClone(tex,rep,rep):null}), cx,y||0.04,cz, scene, true); m.rotation.x=-Math.PI/2; m.receiveShadow=true; return m; }
 function gPlane(cx,cz,w,d,col,y,op){ var m=mesh(new THREE.PlaneGeometry(w,d), new THREE.MeshLambertMaterial({color:col,transparent:op!=null,opacity:op==null?1:op}), cx,y,cz, scene, true); m.rotation.x=-Math.PI/2; m.receiveShadow=true; return m; }
-function hill(x,z,sx,sy,sz,col){ var m=mesh(new THREE.SphereGeometry(1,12,8), flat(col||0xb9a26c), x,-sy*0.3,z, scene, true); m.scale.set(sx,sy,sz); return m; }
+function hillGeo(seed){ var g=new THREE.SphereGeometry(1,44,22), p=g.attributes.position, i, x, y, z, n, k=seed||1; for(i=0;i<p.count;i++){ x=p.getX(i); y=p.getY(i); z=p.getZ(i); if(Math.abs(y)>0.999) continue; n=1+0.055*Math.sin(x*5.1+k)*Math.cos(z*4.3+k*1.7)+0.04*Math.sin(y*9.0+x*3.0+k*2.3)+0.028*Math.sin(z*11.0+y*6.0+k)+0.02*Math.cos(x*17.0-z*13.0+k*3.1); p.setXYZ(i,x*n,y*(1+0.03*Math.sin(x*6.0+z*5.0+k)),z*n); } g.computeVertexNormals(); return g; }
+function hill(x,z,sx,sy,sz,col){ var m=mesh(hillGeo(x*0.37+z*0.11), flat(col||0xb9a26c), x,-sy*0.3,z, scene, true); m.scale.set(sx,sy,sz); return m; }
 function ringHills(cx,cz,R,col){
   var A=null, bd=1e9, k; for(k in AREAS){ var q=AREAS[k], d0=Math.hypot(q.x-cx,q.z-cz); if(d0<bd){ bd=d0; A=q; } }
   var ax=A?A.x:cx, az=A?A.z:cz, ar=A?A.r:30, ox=cx-ax, oz=cz-az, off=Math.hypot(ox,oz);
