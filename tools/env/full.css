@@ -42,3 +42,5 @@ html.tx1 #dlgText{font-size:19px}html.tx2 #dlgText{font-size:23px;line-height:1.
 #txCine{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(11vh + 10px);min-width:46px;height:40px;padding:0 12px;border-radius:20px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.45);pointer-events:auto;align-items:center}
 #txTip{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:80;background:rgba(20,14,6,.88);color:#fff4d6;border:1px solid var(--gold-dim);border-radius:20px;padding:8px 18px;font-size:17px;opacity:0;pointer-events:none;transition:opacity .25s}#txTip.on{opacity:1}
 html.tx1 #dlgName{font-size:18px}html.tx2 #dlgName{font-size:21px}html.tx1 #dlgBtns button{font-size:17px}html.tx2 #dlgBtns button{font-size:20px}html.tx1 #tracker{font-size:15px}html.tx2 #tracker{font-size:17.5px}
+/* 가로 화면: 속마음 글이 위 단추와 겹치지 않게 아래 가운데로 */
+.land #thought{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(540px,calc(100vw - 350px));max-width:none}
