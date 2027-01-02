@@ -1,6 +1,7 @@
 """real.py 이름… : 진짜 사람 얼굴(마이크로소프트 로켓박스, MIT)을 바탕으로, 영화 그림 같은 얼굴을 새로 만든다. 몸·옷·뼈대는 env/glb0 의 것.
   rb/geo/X.json(점) + rb/tex/X_head_*.png(그림) -> 얼굴 다듬기, 붓 느낌 칠하기, 굵은 머리 가닥 -> env/glbR/X.glb"""
 import sys,zlib
+import os
 _a=sys.argv; exec(open('/root/g3d/mk/reface.py').read().split('def run(K)')[0])
 import cv2
 from scipy.ndimage import map_coordinates
@@ -161,7 +162,7 @@ def paint(c,P0,U0,rng):
     S=2048; A=np.asarray(Image.open(G+'rb/tex/%s_head_color.png'%c['src']).convert('RGB')).astype(np.float32)/255; pm=bake(P0,U0,S//2); pm=np.stack([cv2.resize(np.nan_to_num(pm[...,i],nan=-999),(S,S),interpolation=cv2.INTER_NEAREST) for i in range(3)],-1); on=pm[...,1]>-900; q=pm.copy(); q[...,0]=np.abs(q[...,0]); x,y,z=q[...,0],q[...,1],q[...,2]; v=np.mgrid[0:S,0:S][0]/S; uu=np.mgrid[0:S,0:S][1]/S; q=look(q,c); y=q[...,1]; face=on&~((v>.585)&(uu<.225))&(v<.80)
     # 사진 속 눈썹을 지운다(눈썹은 따로 얹는 판에 입힌다)
     rg=(x<6.8)&(y>169.35)&(y<172.3)&(z>3.5)&(v<.45)&on; r0,r1=np.where(rg.any(1))[0][[0,-1]]; c0,c1=np.where(rg.any(0))[0][[0,-1]]; sl=(slice(r0-40,r1+40),slice(c0-40,c1+40)); a_=A[sl].copy(); l_=a_.mean(-1); bg=cv2.GaussianBlur(cv2.morphologyEx(cv2.GaussianBlur(l_,(0,0),2),cv2.MORPH_CLOSE,np.ones((75,45),np.uint8)),(0,0),10); dk=(((bg-l_)/bg>.055)&rg[sl]).astype(np.uint8); dk=cv2.dilate(cv2.morphologyEx(dk,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)),np.ones((15,15),np.uint8)); h2,w2=dk.shape[0]//2,dk.shape[1]//2; sm_=cv2.inpaint((cv2.resize(a_,(w2,h2),interpolation=cv2.INTER_AREA)*255).astype(np.uint8),cv2.resize(dk,(w2,h2),interpolation=cv2.INTER_NEAREST),7,cv2.INPAINT_TELEA); f_=cv2.GaussianBlur(cv2.resize(sm_,(dk.shape[1],dk.shape[0]),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255,(0,0),5); f_*=(1+.018*rng.normal(0,1,dk.shape))[...,None]; mk_=cv2.GaussianBlur(dk.astype(np.float32),(0,0),5)[...,None]; A=A.copy(); A[sl]=a_*(1-mk_)+f_*mk_
-    K=kuwa(kuwa(A,7),5); k=c.get('K',.62)*face[...,None]; B=A*(1-k)+K*k; L=B.mean(-1,keepdims=True)
+    RL=float(os.environ.get('REAL',0)); K=kuwa(kuwa(A,7),5); k=c.get('K',.62)*(1-RL)*face[...,None]; B=A*(1-k)+K*k; L=B.mean(-1,keepdims=True)
     if c.get('beard') or c.get('stub'):   # 사진 속 수염 자리
         yb=np.interp(np.degrees(np.arctan2(x,z)),[0,12,25,40,55,70,80,90],[159.7,159.5,159.6,160.6,162.4,165.2,167.5,168])+(np.interp(np.degrees(np.arctan2(x,z)),[0,14,30,50,70],[-.2,.5,1.3,1.4,0]) if c.get('beard',(1,))[0]<4 else 0); bdm=np.maximum.reduce([sm((yb-y)/1.2+.3)*sm((y-152.5)/3)*sm((86-np.degrees(np.arctan2(x,z)))/8),sm((3.9-x)/.8)*sm((.62-np.abs(y-162.72+.05*x*x)+.05*x)/.5)*(z>7),(np.exp(-((x-3.55)/.62)**2-((y-160.9)/1.7)**2)+.8*np.exp(-(x/.8)**2-((y-159.6)/.5)**2))*(z>7)*(c.get('beard',(1,))[0]<4)*.95])*face
     else: bdm=None
@@ -171,7 +172,7 @@ def paint(c,P0,U0,rng):
     if not c.get('fem'):   # 관자놀이에 남은 새까만 사진 머리를 이 사람 머리색으로
         tk=face&(np.degrees(np.arctan2(x,z))>36)&(y>164.5)&(z>-4)&(z<9)&(sk.mean(-1)<tg.mean()*c.get('tone',1.)*.55); tk=cv2.GaussianBlur(cv2.morphologyEx(tk.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((31,31),np.uint8)).astype(np.float32),(0,0),7)[...,None]*(1-hm[...,None]); l_=L/max(float(np.median(L[tk[...,0]>.5])) if (tk>.5).any() else .1,.03); sk=sk*(1-tk)+np.maximum(sk*.9,hc*.60*(np.clip(l_,.5,1.5)*.3+.45))*tk
     fh=face&(y>170.8)&(hm<.35)&(z>4)&(x<7.2)&((sk.mean(-1)<tg.mean()*c.get('tone',1.)*.72)|(y>174.5)&(sk.mean(-1)<tg.mean()*.85)); fh=cv2.GaussianBlur(cv2.dilate(fh.astype(np.uint8),np.ones((25,25),np.uint8)).astype(np.float32),(0,0),9)*sm((y-170.9)/.7); g0=tg*c.get('tone',1.)*(1+.03*cv2.resize(rng.normal(0,1,(S//8,S//8)).astype(np.float32),(S,S)))[...,None]; sk=sk*(1-fh[...,None])+g0*fh[...,None]   # 이마로 내려온 사진 속 머리카락 지우기
-    def tint(mask,col,mul=True): nonlocal sk; m=np.clip(mask,0,1)[...,None]*face[...,None]; sk=sk*(1-m)+(sk*np.array(col) if mul else np.asarray(col))*m
+    def tint(mask,col,mul=True): nonlocal sk; m=np.clip(mask,0,1)[...,None]*face[...,None]*(1-.55*RL if mul else 1); sk=sk*(1-m)+(sk*np.array(col) if mul else np.asarray(col))*m
     if c['blush']: b=c['blush']; tint(b*.34*np.exp(-((x-4.6)/3.0)**2-((y-165.6)/2.2)**2)*(z>4),(1.02,.56,.50)); tint(b*.24*gs(q,(0,164.6,14.6),(1.7,1.4,3)),(1.04,.58,.50)); tint(b*.5*sm((x-8.6)/.8)*sm((3.4-np.abs(y-166.4))/1.)*(z<4)*(z>-4),(1.12,.66,.58))
     tint(.35*np.exp(-((x-3.35)/2.1)**2-((y-168.3)/1.2)**2)*(z>5),(.80,.62,.58)); tint(.30*sm((158.6-y)/3)*sm((z-1)/4),(.74,.66,.62)) # 눈가, 턱 밑
     if c['freck']:
@@ -195,6 +196,7 @@ def paint(c,P0,U0,rng):
     out=sk*(1-hm[...,None])+H*hm[...,None]; out=np.where(face[...,None],out,A)
     # 눈동자: 갈색으로, 조금 크게
     uy,ux=np.mgrid[0:S,0:S]/S; cx,cy_=.2625,.9315; r=np.hypot(ux-cx,uy-cy_); k=1.24; mx=((ux-cx)/np.where(r<.030,k,1)+cx)*S; my=((uy-cy_)/np.where(r<.030,k,1)+cy_)*S; big=cv2.remap(A,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR); e=(r<.075)[...,None]; iris=sm((.0218-r)/.002)[...,None]; pl=big.mean(-1,keepdims=True); ir=rgb(c['iris']); eb=np.clip(big*np.array([1.05,1.0,.95])*1.04,0,1); out=np.where(e,eb*(1-iris)+np.clip(pl/.40*ir*.85,0,1)*iris,out)
+    if RL: hl_=np.exp(-(((ux-cx+.0085)/.0042)**2+((uy-cy_+.0085)/.0036)**2))[...,None]*.92+np.exp(-(((ux-cx-.007)/.0022)**2+((uy-cy_-.008)/.002)**2))[...,None]*.45; rim_=sm((r-.0195)/.003)[...,None]*sm((.0235-r)/.002)[...,None]*.35; out=np.where(e,np.clip(out*(1-rim_)*(1-hl_)+hl_,0,1),out)
     return np.clip(out,0,1),hm,pm
 def sweep(pts,rad,nrm,flat,u0,m=7):
     """머리 한 가닥: 납작한 관에 결 그림을 입힌다"""
@@ -204,10 +206,13 @@ def sweep(pts,rad,nrm,flat,u0,m=7):
     if (f*N[F[:,0]]).sum()<0: F=F[:,[0,2,1]]
     return V,N,UV.reshape(-1,2),F
 def hairtex(col,rng,S=512,sc=((1,.55),(3,.9),(9,1.),(24,.6)),warm=1):
-    c=rgb(col); n=rng.rand(S); h=np.zeros((S,S)); 
+    W0=bool(warm); c=rgb(col); n=rng.rand(S); h=np.zeros((S,S)); 
     for r_,w in sc:
         a=rng.rand(4,S); a=np.stack([gaussian_filter(r,r_,mode='wrap') for r in a]); a=(a-a.mean())/a.std(); y=np.linspace(0,4,S,endpoint=False); i=y.astype(int); f=(y-i)[:,None]; f=f*f*(3-2*f); h+=w*(a[i%4]*(1-f)+a[(i+1)%4]*f)
-    h/=h.std(); L=np.clip(.94+.13*h,.5,1.5)[...,None]; warm=warm*np.clip((h-.6)/1.6,0,1)[...,None]; T_=np.clip(c*L*(1-warm)+np.clip(c*1.45+np.array([.05,.02,.0]),0,1)*warm,0,1); g=np.gradient(h,axis=1); N=np.dstack([-g*.9,np.zeros_like(g),np.ones_like(g)]); N=nz(N)*.5+.5; return Image.fromarray((T_*255).astype('u1')),Image.fromarray((N*255).astype('u1'))
+    h/=h.std(); L=np.clip(.94+.13*h,.5,1.5)[...,None]; warm=warm*np.clip((h-.6)/1.6,0,1)[...,None]; T_=np.clip(c*L*(1-warm)+np.clip(c*1.45+np.array([.05,.02,.0]),0,1)*warm,0,1); g=np.gradient(h,axis=1); N=np.dstack([-g*.9,np.zeros_like(g),np.ones_like(g)]); N=nz(N)*.5+.5
+    if W0 and float(os.environ.get('REAL',0)):   # 가닥 사이가 비쳐 보이게: 가는 결을 따라 틈을 내고 가장자리는 흩어지게
+        f_=rng.rand(4,S); f_=np.stack([gaussian_filter(r,1.6,mode='wrap') for r in f_]); f_=(f_-f_.mean())/f_.std(); y=np.linspace(0,4,S,endpoint=False); i=y.astype(int); t=(y-i)[:,None]; t=t*t*(3-2*t); fz=f_[i%4]*(1-t)+f_[(i+1)%4]*t; xx=np.linspace(0,1,S)[None,:]; edge=np.clip(np.minimum(xx,1-xx)/.16,0,1); al=np.clip((fz+.55+1.5*(edge-1))*3+.5,0,1)*np.ones((S,1)); T4=np.dstack([T_,al]); return Image.fromarray((T4*255).astype('u1'),'RGBA'),Image.fromarray((N*255).astype('u1'))
+    return Image.fromarray((T_*255).astype('u1')),Image.fromarray((N*255).astype('u1'))
 def curls(V,F,c,rng):
     """곱슬머리: 뿌리에서 부풀어 나와 끝이 말리는 굵은 가닥(cm)"""
     N=normals(V,F); C=np.array([0,170.,0.]); t=cKDTree(V); out=[]; X_=lambda p:np.abs(p[0])
@@ -398,6 +403,7 @@ def run(K):
     nm=np.asarray(Image.open(G+'rb/tex/%s_head_normal.png'%c['src']).convert('RGB').resize((1024,1024),Image.LANCZOS)).copy(); nm[int(1024*.735):,int(1024*.36):]=(128,128,255)
     BV=g.rd(pr['attributes']['POSITION']).astype(float)-UP; BF_=g.rd(pr['indices']).reshape(-1,3).astype(int); q=V[np.unique(F)]; q=q[q[:,1]<162]; az=np.degrees(np.arctan2(q[:,0],q[:,2])); A_=np.arange(-180,181,10); D_=lambda a:np.abs((az-a+180)%360-180); lo_=np.array([q[D_(a)<12][:,1].min() if (D_(a)<12).any() else 152. for a in A_]); lo_=np.maximum(lo_,np.maximum(np.roll(lo_,1),np.roll(lo_,-1))*.5+lo_*.5); ba=np.degrees(np.arctan2(BV[:,0],BV[:,2]-hj[2])); cut=np.interp(ba,A_,(lo_+1.8-canon(c)['hj'][1])*SC); cut=np.clip(cut,-.062,np.interp(np.abs(ba),[0,50,90,180],[-.012,-.008,.012,.035])); print('목',lo_[[0,9,18]].round(1)); BF_=BF_[~((BV[BF_][:,:,1]>(hj[1]+cut)[BF_]).any(1))]; pr['indices']=g.add(BF_.astype('u4').reshape(-1),'SCALAR'); bu=g.rd(pr['attributes']['TEXCOORD_0']).astype(float); bu=np.stack([(ox+np.clip(bu[:,0],0,1)*bs)/S,(oy+np.clip(bu[:,1],0,1)*bs)/S],-1); pr['attributes']['TEXCOORD_0']=g.add(bu.astype('f4'),'VEC2'); n=len(BV); pr['attributes']['COLOR_0']=g.add(np.ones((n,4),'f4'),'VEC4')
     tx=g.img(Image.fromarray((tex*255).astype('u1')).resize((1024,1024) if lite else (S,S),Image.LANCZOS),'skin',88); nx=g.img(Image.fromarray(nm).resize((512,512) if lite else (1024,1024),Image.LANCZOS),'skin_n',88); mt=g.j['materials'][pr['material']]; mt['pbrMetallicRoughness'].update(baseColorTexture={'index':tx},roughnessFactor=.50); mt['normalTexture']={'index':nx,'scale':.8}
+    if float(os.environ.get('REAL',0)): mt['pbrMetallicRoughness']['roughnessFactor']=.44; mt['normalTexture']['scale']=1.0; [m_.setdefault('extras',{}).update(real=1) for m_ in g.j['materials']]
     g.drop(['hair','locks','beard','eyebrows','eyes','eyelashes']); par=[n for n in g.j['nodes']+g.j['scenes'] if g.j['nodes'].index(node) in n.get('children',n.get('nodes',[]))][0]; par=par.get('children',par.get('nodes')); tri=0
     def put(name,V,N,U,F,C,mat):
         nonlocal tri; y=V[:,1]; J=np.zeros((len(V),4)); w_=np.zeros((len(V),4)); J[:,0]=HJ; J[:,1]=NJ; J[:,2]=SJ; a=sm((157.5-y)/5.5); b=sm((151.5-y)/3.5) if name=='skin' else 0*y; w_[:,2]=b; w_[:,1]=a*(1-b); w_[:,0]=1-w_[:,1]-w_[:,2]; tri+=len(F); g.mesh(name,W(V),N,U,C,J,w_,F,mat,skin,par)
@@ -415,7 +421,7 @@ def run(K):
         o=[[],[],[],[],[]]; b=0
         for (v,n,u,f_),t_ in L: o[0].append(v); o[1].append(n); o[2].append(u); o[3].append(f_+b); o[4].append(np.ones((len(v),3))*t_); b+=len(v)
         return [np.concatenate(x) for x in o]
-    ht,hn=hairtex(c['hair'],rng); g.j['materials'].append({'name':'hair' if lite else 'locks','normalTexture':{'index':g.img(hn,'hair_n',85),'scale':.9},'pbrMetallicRoughness':{'baseColorTexture':{'index':g.img(ht,'hair',88)},'metallicFactor':0,'roughnessFactor':.52 if c['st']=='big' and c.get('band') else .66}}); hmid=len(g.j['materials'])-1
+    ht,hn=hairtex(c['hair'],rng); g.j['materials'].append({'name':'hair' if lite else 'locks',**({'alphaMode':'MASK','alphaCutoff':.45,'doubleSided':True} if float(os.environ.get('REAL',0)) else {}),'normalTexture':{'index':g.img(hn,'hair_n',85),'scale':.9},'pbrMetallicRoughness':{'baseColorTexture':{'index':g.img(ht,'hair',88)},'metallicFactor':0,'roughnessFactor':.52 if c['st']=='big' and c.get('band') else .66}}); hmid=len(g.j['materials'])-1
     bp,bn_=[],[]
     for nd,pp,nn in g.prims():
         if nn in('linen','mantle'): bp.append((g.rd(pp['attributes']['POSITION']).astype(float)-UP-off)/SC+canon(c)['hj']); bn_.append(g.rd(pp['attributes']['NORMAL']).astype(float))
@@ -434,6 +440,8 @@ def run(K):
     if c.get('beard'): v,n,u,f_,cl=merge(beard(V,F,c,rng,body)); put('beard',v,n,u,f_,cl*(lin(rgb(c['bc']))/lin(rgb(c['hair'])) if c.get('bc') else 1),bmid)
     def cloth(L,col,nm_,rep=(1.6,.6),st=None):
         v,n,u,f_,cl=merge(L); bt,bn=hairtex(col,rng,sc=((3,.35),(9,.8),(22,1.),(40,.7)),warm=0)
+        if float(os.environ.get('REAL',0)):   # 손으로 짠 양털 천: 가로세로 실이 번갈아 보이고, 실 굵기가 고르지 않다
+            S_=512; yy,xx=np.mgrid[0:S_,0:S_]; p_=4; n1,n2=rng.rand(2,S_,S_); th_=gaussian_filter(n1,(.5,7),mode='wrap'); tv_=gaussian_filter(n2,(7,.5),mode='wrap'); th_=(th_-th_.mean())/th_.std(); tv_=(tv_-tv_.mean())/tv_.std(); ck=((yy//p_+xx//p_)%2).astype(bool); bump=np.where(ck,np.sin((yy%p_+.5)/p_*np.pi),np.sin((xx%p_+.5)/p_*np.pi)); big=gaussian_filter(rng.rand(S_,S_),30,mode='wrap'); big=(big-big.mean())/big.std(); tone=1+.10*np.where(ck,th_,tv_)+.07*big+.16*(bump-.6); T_=np.clip(rgb(col)*tone[...,None],0,1); h_=bump*1.0+.25*np.where(ck,th_,tv_); gy,gx=np.gradient(h_); bt=Image.fromarray((T_*255).astype('u1')); bn=Image.fromarray(((nz(np.dstack([-gx*1.1,gy*1.1,np.ones_like(gx)]))*.5+.5)*255).astype('u1')); rep=(rep[0]*3.2,rep[1]*3.2)
         if st: A=np.asarray(bt).astype(np.float32); X_=np.arange(512); m_=np.isin((X_//16)%8,(0,3)); A[:,m_]=A[:,m_]*.25+255*rgb(st)*.75; bt=Image.fromarray(A.astype('u1'))
         g.j['materials'].append({'name':nm_,'doubleSided':True,'normalTexture':{'index':g.img(bn,nm_+'_n',85),'scale':.9},'pbrMetallicRoughness':{'baseColorTexture':{'index':g.img(bt,nm_,85)},'metallicFactor':0,'roughnessFactor':.95}}); put(nm_,v,n,u*np.array(rep),f_,cl,len(g.j['materials'])-1)
     if c.get('hat')=='turban': cloth(turban(V,c,rng),c['hc_'],'headwear')
@@ -460,8 +468,16 @@ def run(K):
             if nn=='leather': Q=g.rd(pp['attributes']['POSITION']).astype(float)-UP; q=g.rd(pp['indices']).reshape(-1,3).astype(int); q=q[~(Q[q][:,:,1]>hj[1]+.05).all(1)]; pp['indices']=g.add(q.astype('u4').reshape(-1),'SCALAR')
     if c.get('cloth'):
         S_=512; n1,n2=rng.rand(2,S_,S_); th_=gaussian_filter(n1,(.6,5),mode='wrap'); tv_=gaussian_filter(n2,(7,.6),mode='wrap'); yy,xx=np.mgrid[0:S_,0:S_]; wv_=np.where((yy//4+xx//4)%2,th_/th_.std()-th_.mean()/th_.std(),tv_/tv_.std()-tv_.mean()/tv_.std()); big=gaussian_filter(rng.rand(S_,S_),26,mode='wrap'); big=(big-big.mean())/big.std(); T_=np.clip(rgb(c['cloth'])*(1+.09*wv_+.09*big)[...,None],0,1); h_=wv_*.5+np.sin(yy*np.pi/4)*np.sin(xx*np.pi/4)*.5; gy,gx=np.gradient(h_); Nn=nz(np.dstack([-gx*.9,gy*.9,np.ones_like(gx)]))*.5+.5
+        RLc=float(os.environ.get('REAL',0))
+        if RLc:   # 손으로 짠 양털 천: 가로세로 실이 또렷하고 굵기가 고르지 않다
+            p_=4; t1=gaussian_filter(n1,(.5,7),mode='wrap'); t2=gaussian_filter(n2,(7,.5),mode='wrap'); t1=(t1-t1.mean())/t1.std(); t2=(t2-t2.mean())/t2.std(); ck=((yy//p_+xx//p_)%2).astype(bool); bump=np.where(ck,np.sin((xx%p_+.5)/p_*np.pi),np.sin((yy%p_+.5)/p_*np.pi)); T_=np.clip(rgb(c['cloth'])*(1+.07*np.where(ck,t1,t2)+.06*big+.22*(bump-.65))[...,None],0,1); h_=bump+.2*np.where(ck,t1,t2); gy,gx=np.gradient(h_); Nn=nz(np.dstack([-gx*1.2,gy*1.2,np.ones_like(gx)]))*.5+.5
         for nd,pp,nn in g.prims():
-            if nn=='linen': pp['attributes']['TEXCOORD_0']=g.add((g.rd(pp['attributes']['TEXCOORD_0']).astype(float)*2.6).astype('f4'),'VEC2')
+            if nn=='linen': pp['attributes']['TEXCOORD_0']=g.add((g.rd(pp['attributes']['TEXCOORD_0']).astype(float)*(4.2 if RLc else 2.6)).astype('f4'),'VEC2')
+            if nn=='linen' and RLc:   # 늘어진 주름: 허리띠에 모였다가 아래로 퍼지는 세로 골, 가슴에는 얕게
+                rdx=lambda i_:(np.frombuffer(g.j['bufferViews'][g.j['accessors'][i_]['bufferView']]['_d'],'f4').reshape(-1,3) if '_d' in g.j['bufferViews'][g.j['accessors'][i_]['bufferView']] else g.rd(i_)); Vl=rdx(pp['attributes']['POSITION']).astype(float); Nl=rdx(pp['attributes']['NORMAL']).astype(float); Fl=g.rd(pp['indices']).reshape(-1,3).astype(int); y_=Vl[:,1]; y0,y1=y_.min(),y_.max(); t_=(y_-y0)/(y1-y0); az_=np.arctan2(Vl[:,0],Vl[:,2]); wst=.58; dn=np.clip((wst-t_)/wst,0,1); up_=np.clip((t_-wst)/(1-wst),0,1); amp=.024*np.sin(np.clip(dn*1.25,0,1)*np.pi*.5+.2)*(t_<wst)+.010*np.sin(up_*np.pi)*(t_>=wst); arm=np.abs(Vl[:,0])>.19; amp=np.where(arm,0.,amp)*float(os.environ.get("FOLD",1)); ph=az_*7+2.2*np.sin(az_*3+1.3)+(t_-wst)*2.5*np.sin(az_*5); d_=amp*(np.sin(ph)*.75+.35*np.sin(ph*2.3+1.)); d_=np.where(t_>=wst-.04,np.maximum(d_,0),d_); rd_=np.stack([Vl[:,0],0*Vl[:,0],Vl[:,2]],-1); rd_=rd_/np.maximum(np.linalg.norm(rd_,axis=1,keepdims=True),1e-4); Vn=Vl+np.where(arm[:,None],Nl,rd_)*d_[:,None]; key=np.round(Vl*2e4).astype(np.int64); _,inv=np.unique(key,axis=0,return_inverse=True); inv=inv.ravel(); fn=np.cross(Vn[Fl[:,1]]-Vn[Fl[:,0]],Vn[Fl[:,2]]-Vn[Fl[:,0]]); acc=np.zeros((inv.max()+1,3)); [np.add.at(acc,inv[Fl[:,k]],fn) for k in range(3)]; Nn2=nz(acc[inv]); Nn2=np.where((Nn2*Nl).sum(1,keepdims=True)<0,-Nn2,Nn2); g.B=bytearray(g.B) if not isinstance(g.B,bytearray) else g.B
+                for key_,arr in(('POSITION',Vn),('NORMAL',Nn2)):   # 뒤 단계가 같은 자리에서 다시 읽으므로 제자리에 덮어쓴다
+                    ac=g.j['accessors'][pp['attributes'][key_]]; bv_=g.j['bufferViews'][ac['bufferView']]; assert not bv_.get('byteStride') or bv_['byteStride']==12; o_=bv_.get('byteOffset',0)+ac.get('byteOffset',0); d__=arr.astype('<f4').tobytes(); g.B[o_:o_+len(d__)]=d__
+                    if key_=='POSITION': ac['min']=arr.min(0).tolist(); ac['max']=arr.max(0).tolist()
         ct,cn=g.img(Image.fromarray((T_*255).astype('u1')),'cloth',88),g.img(Image.fromarray((Nn*255).astype('u1')),'cloth_n',85)
         for m in g.j['materials']:
             if m['name']=='linen': m['pbrMetallicRoughness'].update(baseColorTexture={'index':ct},baseColorFactor=[1,1,1,1],roughnessFactor=1.); m['normalTexture']={'index':cn,'scale':1.}
