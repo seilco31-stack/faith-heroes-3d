@@ -63,7 +63,9 @@ var VL=null;
     for(i=0;i<=n;i++){ a=i/n*2*Math.PI; h=.021+.021*Math.pow(Math.abs(Math.cos(a*4)),1.6)*(.72+.28*Math.cos(a)); [[R-.003,-.021],[R+.001,0],[R+.003,h]].forEach(function(q){ v.push(Math.sin(a)*q[0],y+q[1]*k,z+Math.cos(a)*q[0]); }); } for(i=0;i<n;i++) [0,1].forEach(function(j){ var q=i*3+j; ix.push(q,q+3,q+1,q+1,q+3,q+4); });
     var ge=new THREE.BufferGeometry(); ge.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); ge.setIndex(ix); ge.computeVertexNormals(); me(ge); [-.020,.008].forEach(function(o){ var t=me(new THREE.TorusGeometry(R+.0005,.0028*k,7,60),0,y+o*k,z); t.rotation.x=Math.PI/2; });
     for(i=0;i<8;i++){ a=i*Math.PI/4; var s=Math.sin(a), c=Math.cos(a); h=(.021+.021*(.72+.28*c)); me(new THREE.SphereGeometry(.0052*k,10,8),s*(R+.003),y+(h+.003)*k,z+c*(R+.003)); var d=me(new THREE.SphereGeometry(.0088*k,14,10),s*(R+.002),y-.006*k,z+c*(R+.002)); d.scale.z=.4; d.rotation.y=a; for(var j=0;j<6;j++){ var b=j*Math.PI/3, e=Math.cos(b)*.0115*k; me(new THREE.SphereGeometry(.0034*k,7,6),s*(R+.002)+c*e,y-.006*k+Math.sin(b)*.0115*k,z+c*(R+.002)-s*e); } } };
-  addCrown=function(g){ var c=new THREE.Group(); RW.crown(c,RW.gold({side:THREE.DoubleSide}),.138,-.012,.004); c.position.y=1.705; g.add(c); g.userData.crown=c; return c; };
+  addCrown=function(g){ var c=new THREE.Group(); RW.crown(c,RW.gold({side:THREE.DoubleSide}),.138,-.012,.004); c.position.y=1.705; g.add(c); g.userData.crown=c; var f=(makeFigure.all||[]).filter(function(q){ return q.g===g; })[0]; if(f&&f.real) crownFit(f,f.real.m); return c; };
+  /* 관을 그 사람 머리 둘레에 맞춰 머리뼈에 붙인다 (머리를 숙이거나 돌려도 따라간다) */
+  function crownFit(f,m){ var c=f.g.userData.crown, q=c&&c.userData.fit!==m&&ARMR.fitHead(m); if(!q) return; c.userData.fit=m; c.children.slice().forEach(function(o){ c.remove(o); }); var R=.121, n=new THREE.Group(); RW.crown(n,RW.gold({side:THREE.DoubleSide}),R,0,0); n.scale.set((q.rx+.004)/R,((q.rx+q.rz)/2+.004)/R,(q.rz+.004)/R); n.position.set(0,q.y,q.cz); n.rotation.x=-.07; m.add(n); m.updateMatrixWorld(true); q.B.attach(n); c.visible=false; f.crownM=n; }
   /* 머리에 쓰는 것: 관, 놋 투구, 애굽 두건 */
   function headGear(m,W,x){ var H=W.B.Head, top, g=new THREE.Group(), gold=RW.gold({side:THREE.DoubleSide}); if(!H||!(x.crown||x.helm||x.nemes)) return; function me(ge,mt,a,b,c){ var q=new THREE.Mesh(ge,mt); q.position.set(a||0,b||0,c||0); q.castShadow=true; g.add(q); return q; }
     m.updateMatrixWorld(true); top=m.worldToLocal(new THREE.Vector3().setFromMatrixPosition(H.matrixWorld));
@@ -107,6 +109,7 @@ var VL=null;
     if(k==='boy') W.B.Head.scale.setScalar(1.05); else if(!HR) W.B.Spine1.scale.x=1+((h>>3)%9-4)*.008;
     if(RW&&f!==player&&!f.staffM&&!f.arms&&o.carry===undefined&&!o.id&&k!=='boy'&&(fem?h%5<2:h%7===0)) o.carry=fem&&h%5===0?'jar':'basket';
     if(o.armor&&window.ARMR!==null){ f.armr=ARMR.wear(m,W,o.armor,HR?HI:k); if(f.staffM&&!f.staffM.userData.sp&&o.armor!=='king'){ var sp=ARMR.spear(false); f.staffM.userData.sp=1; f.staffM.geometry=new THREE.BufferGeometry(); sp.scale.y=1.02; f.staffM.add(sp); } }
+    if(f.g.userData.crown) crownFit(f,m);
     f.real={W:W,m:m,k:k,h:h,hy:0,sp:0,ph:h%6,t:h%17,x:f.g.position.x,z:f.g.position.z}; return true;
   }
   /* 이야기 단계에 as:'이름표' 가 있으면 그 단계 동안만 그 사람이 되어 걷는다 (예: 이삭 편의 아브라함의 종). 장면이 시작되면 본래 주인공으로 돌아온다 */

@@ -103,5 +103,11 @@ var ARMR=(function(){
   /* 창: 베틀 채처럼 굵은 자루와 큰 쇠 날 */
   function spear(big){ var g=new T.Group(), k=big?1:.62, wd=new T.MeshStandardMaterial({color:big?0x2c1c12:0x6a4a2c,roughness:.7}), ir=RW.metal(.46,.46,.48,.36), bz=RW.metal(.62,.42,.20,.4), L=big?2.2:1.95, s=new T.Mesh(new T.CylinderGeometry(.021*k,.023*k,L,10),wd), h=big?.34:.26, hw=big?.060:.038, v=[], ix=[], P=[[0,.014],[.10,.014],[.16,.55],[.30,1],[.62,.62],[1,.0]], i; g.add(s);
     P.forEach(function(p){ var y=L/2+p[0]*h, w=p[1]<.1?p[1]*hw*16*.8:p[1]*hw, d=p[0]<.12?.020*k:.014*(1-p[0])+.002; v.push(-w,y,0, 0,y,d, w,y,0, 0,y,-d); }); for(i=0;i<P.length-1;i++) for(var j=0;j<4;j++){ var a=i*4+j, b=i*4+(j+1)%4; ix.push(a,b,a+4,b,b+4,a+4); } var e=new T.BufferGeometry(); e.setAttribute('position',new T.Float32BufferAttribute(v,3)); e.setIndex(ix); e=e.toNonIndexed(); e.computeVertexNormals(); ir.side=T.DoubleSide; g.add(new T.Mesh(e,ir)); [L/2-.01,L/2-.10,-L/2+.02].forEach(function(y){ var r=new T.Mesh(new T.CylinderGeometry(.027*k,.027*k,.035,12),bz); r.position.y=y; g.add(r); }); g.traverse(function(o){ o.castShadow=true; }); return g; }
-  return {wear:wear,spear:spear};
+  /* 머리 둘레 재기: 눈 위 이마 높이에서 살과 머리카락·머릿수건의 바깥 둘레 (관을 머리에 맞추는 데 쓴다) */
+  function fitHead(m){ var fc=m.userData.fc, B=null, X=[], ZF=[], ZB=[], ey, hz=0, top=0; m.traverse(function(o){ if(!fc&&o.userData&&o.userData.fc) fc=o.userData.fc; if(o.isBone&&/Head$/.test(o.name)&&!B) B=o; }); if(!B) return null;
+    m.traverse(function(e){ if(!e.isSkinnedMesh||!e.visible||!/^(skin|hair|locks|cover)$/.test(e.material.name)) return; var sk=e.skeleton, hi=-1; sk.bones.forEach(function(b,i){ if(b===B||/Head$/.test(b.name)) hi=i; }); if(hi<0) return; if(ey==null){ var hp=new T.Vector3().setFromMatrixPosition(sk.boneInverses[hi].clone().invert()); ey=fc?168.6*fc[0]+fc[2]:hp.y+.10; hz=hp.z; }
+      var P=e.geometry.attributes.position, I=e.geometry.attributes.skinIndex, i, soft=e.material.name!=='skin'; for(i=0;i<P.count;i++){ if(I.getX(i)!==hi) continue; var y=P.getY(i), x=P.getX(i), z=P.getZ(i); if(!soft) top=Math.max(top,y); if(y<ey+.052||y>ey+.088) continue; if(Math.abs(z-hz)<.035) X.push(Math.abs(x)); if(Math.abs(x)<.035){ if(z>hz) ZF.push(z); else ZB.push(z); } } });
+    if(X.length<4||!ZF.length||!ZB.length) return null; function pc(a,k){ a.sort(function(p,q){ return p-q; }); return a[Math.min(a.length-1,Math.floor(a.length*k))]; } var zf=pc(ZF,.9), zb=pc(ZB,.1);
+    return {B:B,y:ey+.070,rx:pc(X,.88),rz:(zf-zb)/2,cz:(zf+zb)/2,top:top}; }
+  return {wear:wear,spear:spear,fitHead:fitHead};
 })();
