@@ -4,7 +4,7 @@
 var FACE=(function(){
   var KEY='bible3d-face', MY={}, G0=new WeakMap(), C0=new WeakMap(), TX={};
   try{ MY=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){}
-  var DEF={ adam:{bs:2,bt:-.1},isaac:{bs:5},jacob:{bs:1},joseph:{bs:1,bt:.2},joshua:{bs:2},gideon:{bs:4,bt:-.35},samson:{bs:4,bt:-.1},saul:{bs:2,bt:.15},solomon:{bs:0},elijah:{bs:3,bt:.5},elisha:{bs:5,bt:.1},jonah:{bs:3,ba:.35},hezekiah:{bs:1,bt:-.1},jeremiah:{bs:5,ba:.55,bt:-.2},daniel:{bs:1,bt:-.2},nehemiah:{bs:2},baptist:{bs:4,bt:-.15},jesus:{bs:0,bt:-.1,ba:.3},peter:{bs:3,bt:.3},paul:{bs:2,bg:-1},david:{bs:0,bt:.1},moses:{bs:3,bt:.45},noah:{bs:3,bt:.35,ba:.2},abraham:{bs:3,bt:.2},samuel:{bs:5,ba:.15},
+  var DEF={ goliath:{bs:4,bt:.55,ba:-.55,bh:-.35}, adam:{bs:2,bt:-.1},isaac:{bs:5},jacob:{bs:1},joseph:{bs:1,bt:.2},joshua:{bs:2},gideon:{bs:4,bt:-.35},samson:{bs:4,bt:-.1},saul:{bs:2,bt:.15},solomon:{bs:0},elijah:{bs:3,bt:.5},elisha:{bs:5,bt:.1},jonah:{bs:3,ba:.35},hezekiah:{bs:1,bt:-.1},jeremiah:{bs:5,ba:.55,bt:-.2},daniel:{bs:1,bt:-.2},nehemiah:{bs:2},baptist:{bs:4,bt:-.15},jesus:{bs:0,bt:-.1,ba:.3},peter:{bs:3,bt:.3},paul:{bs:2,bg:-1},david:{bs:0,bt:.1},moses:{bs:3,bt:.45},noah:{bs:3,bt:.35,ba:.2},abraham:{bs:3,bt:.2},samuel:{bs:5,ba:.15},
     deborah:{bs:7,bt:-.1},ruth:{bs:7},hannah:{bs:6,ba:.4},esther:{bs:7,bt:.1},mary:{bs:7,bt:-.25}, manA:{bs:0},manB:{bs:4,bt:-.2},old:{bs:3},womA:{bs:6},womB:{bs:7,bt:-.2},boy:{bs:1,bt:-.2} };
   var HAIR=['peter','daniel','isaac','joseph','gideon','adam','samson'], BEARD=['peter','saul','paul','moses'], WOMEN=/^(deborah|ruth|hannah|esther|mary)$/;
   function cfg(id){ return Object.assign({bh:.2,ba:.25},DEF[id],MY[id]); }

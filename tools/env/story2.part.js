@@ -192,8 +192,8 @@ if(CINE&&RW&&VL&&CHAR_ID==='daniel') (function(){
 /* ===== 다윗 ===== */
 if(CINE&&RW&&VL&&IS_DAVID) (function(){
   var S=CINE.S, K=CINE.K, PI=Math.PI, sh=K.sh, F=K.F, O=K.O, D=K.D, turn=K.turn;
-  function sol(i){ return K.guard(i,{tunic:[0x8a6a4a,0x6f7f55,0x7a5a3e][i%3],cover:0x5c3a2a}); }
-  function phil(i){ return K.guard(i,{name:'블레셋 병사 '+i,tunic:0x7a2f2a,cover:0x3a2a22,sash:0xc9973c}); }
+  function sol(i){ return K.guard(i,{tunic:[0x8a6a4a,0x6f7f55,0x7a5a3e][i%3],cover:null,armor:'isr'}); }
+  function phil(i){ return K.guard(i,{name:'블레셋 병사 '+i,tunic:0x7a2f2a,cover:null,armor:'phil',sash:0xc9973c}); }
   function bro(i){ return K.man(i,{name:'형 '+i,tunic:[0x7a5a3e,0x6f7f55,0x9a8a6a,0x54657a][i%4]}); }
   function inHall(c){ c.to('hall'); }
 
@@ -215,28 +215,28 @@ if(CINE&&RW&&VL&&IS_DAVID) (function(){
   ],end:function(){ c.act(p,null); }}; };
   /* 삼상 17:4-11 골리앗이 소리치다 */
   function lines(c,n){ var B=c.bag; B.is=[]; B.ph=[]; for(var i=0;i<(n||7);i++){ B.is.push(c.add(sol(i),-7+i*2.3,-13.4-(i%2)*1.1,0)); B.ph.push(c.add(phil(i),-7+i*2.3,21.5+(i%2)*1.2,PI)); } }
-  S.taunt=function(c){ var p=c.ps, B=c.bag; return {shots:[
+  S.taunt=function(c){ var p=c.ps, B=c.bag; c.hour(17.1); return {shots:[
     sh(4.6,[20,10,-22,0,1,8,16,8,-19,0,1,8],['','엘라 골짜기. 이스라엘은 이쪽 산에, 블레셋은 저쪽 산에 진을 치고 골짜기를 사이에 두고 마주 섰다.'],function(){ lines(c); B.g=K.giant(c,0,15,PI); K.chord(K.SAD,.18); },{title:['다윗과 골리앗','엘라 골짜기'],fi:.8,fov:50}),
-    sh(5.0,[1.9,.7,9.6,-.1,2.5,14.6,1.5,.6,9.9,-.1,2.6,14.6],['골리앗','이스라엘아! 너희 가운데 한 사람을 골라 내게 보내라. 그가 나를 이기면 우리가 너희 종이 되리라!'],function(){ c.act(B.g,'raise'); shake(.1,.5); sfx('roar'); }),
+    sh(5.0,[1.5,1.0,11.0,-.25,2.45,14.8,.9,.9,11.5,-.2,2.6,14.8],['골리앗','이스라엘아! 너희 가운데 한 사람을 골라 내게 보내라. 그가 나를 이기면 우리가 너희 종이 되리라!'],function(){ c.act(B.g,'raise'); shake(.1,.5); sfx('roar'); }),
     sh(4.0,[-3.4,1.6,-9.8,.4,1.2,-13.6,-2.6,1.55,-10.2,.4,1.2,-13.6],['','이스라엘 군사들은 그 말을 듣고 몹시 두려워 떨었다.'],function(){ B.is.forEach(function(a,i){ if(i%2) c.act(a,'cover'); else { a.back=true; a.way=[[a.x,a.z-1.2]]; a.v=.6; } }); })
   ],end:function(){}}; };
   /* 삼상 17:38-39 사울의 갑옷 */
   S.armour=function(c){ var p=c.ps, B=c.bag; return {shots:[
-    sh(4.4,[7.6,1.6,-14.2,5.3,1.2,-16.6,7.0,1.55,-14.5,5.3,1.2,-16.6],['사울 왕','내 갑옷과 놋 투구를 입고 가거라.'],function(){ B.s=K.cast(c,'saul2',5.5,-17.5,0); c.clear(5.4,-16.5,2.4); c.put(p,5.2,-16.1,PI); turn(p,B.s); turn(B.s,p); c.act(B.s,'give'); var m=K.M(0xb08a3a,{metalness:.7,roughness:.35}), h=c.prop(new THREE.Group()); var d=K.me(new THREE.SphereGeometry(.17,20,12,0,6.3,0,1.7),m,0,0,0,h); K.me(new THREE.ConeGeometry(.03,.14,8),m,0,.22,0,h); B.h=h; var q=c.prop(K.me(new THREE.CylinderGeometry(.215,.185,.40,22,3,true),K.M(0xa8894a,{metalness:.25,roughness:.45,side:THREE.DoubleSide}))); q.scale.z=.72; B.q=q; c.run.push(function(){ if(!B.on) return; var W=window.__david&&window.__david.W, n=W&&W.B.Head; h.position.set(p.x,groundY(p.x,p.z)+1.66,p.z); if(n){ n.getWorldPosition(h.position); h.position.y+=.075; } q.position.set(p.x,groundY(p.x,p.z)+1.17,p.z); q.rotation.y=p.face; }); h.position.y=q.position.y=-20; },{up:function(q,k){ if(k>.55){ B.on=1; c.act(p,'held'); } }}),
-    sh(4.6,F(p,{d:2.1}),['다윗','…이것을 입고는 걸을 수가 없습니다. 익숙하지 않습니다.'],function(){ p.face=p.ft=.5; },{up:function(q,k){ if(k>.45&&B.on){ B.on=0; B.h.position.set(p.x+.7,.12,p.z+.3); B.q.position.set(p.x+.8,.2,p.z-.3); B.q.rotation.x=1.5; sfx('hit'); c.act(p,'talk'); } }})
+    sh(4.4,[7.6,1.6,-14.2,5.3,1.2,-16.6,7.0,1.55,-14.5,5.3,1.2,-16.6],['사울 왕','내 갑옷과 놋 투구를 입고 가거라.'],function(){ B.s=K.cast(c,'saul2',5.5,-17.5,0); c.clear(5.4,-16.5,2.4); c.put(p,5.2,-16.1,PI); turn(p,B.s); turn(B.s,p); c.act(B.s,'give'); B.off=function(){ if(B.on){ B.on.off(); B.on=null; } }; c.undo.push(B.off); },{up:function(q,k){ if(k>.55&&!B.on&&window.__david){ B.on=ARMR.wear(window.__david.m,window.__david.W,'saul','david'); c.act(p,'held'); } }}),
+    sh(4.6,F(p,{d:2.1}),['다윗','…이것을 입고는 걸을 수가 없습니다. 익숙하지 않습니다.'],function(){ p.face=p.ft=.5; },{up:function(q,k){ if(k>.45&&B.on){ var ly=c.prop(B.on.lay()); B.off(); ly.rotation.set(-PI/2,0,1.1); ly.position.set(p.x+1.5,groundY(p.x+1.5,p.z)+.20,p.z+.5); sfx('hit'); c.act(p,'talk'); } }})
   ],end:function(){ c.act(p,null); }}; };
   /* 삼상 17:40-47 물매를 들고 나아가다 */
-  S.faceoff=function(c){ var p=c.ps, B=c.bag; return {shots:[
+  S.faceoff=function(c){ var p=c.ps, B=c.bag; c.hour(17.1); return {shots:[
     sh(4.2,[-3.4,1.0,-1.4,.3,2.0,10,-2.8,.9,-.8,.3,2.1,10],['골리앗','내가 개냐? 막대기를 들고 내게 나오다니!'],function(){ lines(c); B.g=K.giant(c,.6,11.6,PI); c.act(B.g,'point'); c.put(p,-.4,1.0,0); }),
     sh(5.0,F(p,{d:2.0,h:1.25,s:.7}),['다윗','너는 칼과 창과 단창으로 내게 오지만, 나는 네가 모욕한 이스라엘 군대의 하나님, 만군의 여호와의 이름으로 너에게 간다.'],function(){ c.act(B.g,null); c.act(p,'talk'); K.chord(K.WARM,.22); })
   ],end:function(){ c.act(p,null); c.put(p,0,-1.5,0); p.keep=1; }}; };
   /* 삼상 17:48-52 골리앗이 쓰러지다 */
-  S.d_goliath=function(c){ var p=c.ps, B=c.bag; return {shots:[
+  S.d_goliath=function(c){ var p=c.ps, B=c.bag; c.hour(17.1); c.bare=1; return {shots:[
     sh(2.6,F(p,{d:2.5,h:1.2,s:.8}),null,function(){ lines(c); B.g=K.giant(c,0,11,PI); c.put(p,0,0,0); c.act(p,'sling'); }),
     sh(1.7,[1.5,1.7,-3.1,-.1,1.75,10,1.3,1.7,-2.7,-.1,1.9,10],null,function(){ c.act(p,'throw'); B.s=c.prop(K.me(new THREE.DodecahedronGeometry(.075,1),K.M(0xd9d4c8))); },{up:function(q,k){ var u=Math.min(1,k*1.5); B.s.position.set(c.A.x+K.lerp(-.2,0,u),K.lerp(1.6,3.05,u)+Math.sin(u*PI)*.35,c.A.z+K.lerp(.5,10.8,u)); if(u>=1&&!B.h){ B.h=1; B.s.visible=false; sfx('hit'); shake(.14,.3); burst(c.A.x,3.05,c.A.z+10.7,0xe8dcc0,12,3); } }}),
-    sh(3.4,[5.6,1.3,6.4,0,1.7,10.4,5.0,1.0,5.8,0,.8,9.4],['','돌이 골리앗의 이마에 박히자, 거인이 얼굴을 땅에 대고 쓰러졌다.'],function(){ B.s.visible=false; c.act(B.g,'held'); },{fov:46,up:function(q,k){ var u=K.E((k-.18)/.42); u*=u; B.g.f.g.rotation.order='YXZ'; B.g.f.g.rotation.x=PI/2*u; B.g.y=.30*u; if(u>.97&&!B.d){ B.d=1; sfx('roar'); shake(.3,.6); for(var i=0;i<4;i++) burst(c.A.x+(i-1.5)*.8,.2,c.A.z+8+i*.6,0xcbb48c,14,3.4); } }}),
+    sh(4.2,[9.6,1.5,4.4,0,1.55,6.2,8.6,1.2,4.6,0,1.0,6.4],['','돌이 골리앗의 이마에 박히자, 거인이 얼굴을 땅에 대고 쓰러졌다.'],function(){ B.s.visible=false; c.clear(0,8.5,4.2); c.clear(5.5,5.2,4.4); c.put(p,0,1.6,0); c.act(p,null); c.act(B.g,'held'); },{fov:46,up:function(q,k){ var u=K.E((k-.18)/.42); u*=u; B.g.f.g.rotation.order='YXZ'; B.g.f.g.rotation.x=PI/2*u; B.g.y=.30*u; if(u>.5) c.act(B.g,'fallen'); if(u>.97&&!B.d){ B.d=1; sfx('roar'); shake(.3,.6); for(var i=0;i<4;i++) burst(c.A.x+(i-1.5)*.8,.2,c.A.z+8+i*.6,0xcbb48c,14,3.4); } }}),
     sh(4.4,[-6.4,2.0,-1.6,0,1.1,-9.5,-5.2,1.8,-.6,0,1.2,-7.0],['','블레셋 사람들은 자기들의 용사가 쓰러진 것을 보고 모두 달아났다.'],function(){ c.act(p,null); K.acts(B.is,'cheer'); B.is.forEach(function(a,i){ c.go(a,[[a.x-c.A.x,-6+(i%2)]],2.6); }); B.ph.forEach(function(a){ c.go(a,[[a.x-c.A.x,40]],4.4); }); }),
-    sh(4.8,[2.4,1.25,3.8,0,1.4,.2,1.9,1.15,3.4,0,1.45,.2],['다윗','칼과 창으로 구원하시는 것이 아니다. 전쟁은 여호와께 속한 것이다.'],function(){ B.is.forEach(function(a,i){ c.put(a,[-3.4,-2.2,-1.2,1.2,2.3,3.5,.2][i],[-3,-3.8,-4.4,-4.5,-3.7,-3,-5.2][i],0); a.act='cheer'; }); c.put(p,0,.2,0); c.act(p,'cheer'); K.chord([0,4,7,12,16,19],.26); },{fo:.7})
+    sh(5.4,[2.5,.95,3.5,-.55,1.05,6.9,2.2,.9,3.8,-.55,1.1,6.9],['다윗','칼과 창으로 구원하시는 것이 아니다. 전쟁은 여호와께 속한 것이다.'],function(){ B.is.forEach(function(a,i){ c.put(a,[-3.4,-2.2,-1.2,1.2,2.3,3.5,.2][i],[-3,-3.8,-4.4,-4.5,-3.7,-3,-5.2][i],0); a.act='cheer'; }); c.put(p,-1.35,5.9,2.5); c.act(p,'up'); K.glow(c,-1.35,3.4,5.9,6,0xffe2a0,.2); K.chord([0,4,7,12,16,19],.26); },{fo:.7})
   ],end:function(){ c.act(p,null); }}; };
 
   /* 다윗 이야기 진행과 잇기 */

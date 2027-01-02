@@ -1,0 +1,4 @@
+// dcut.js 출력 W H "땅 장면:프레임,프레임" … : 다윗 장면을 프레임 수(33ms)로 넘기며 찍는다
+const {execFileSync}=require('child_process');const [,,out,W,H,...L]=process.argv;const A=['sim:5',"(()=>{if(__dev.cine())__dev.CINE.stop();sim(3)})()"];
+for(const q of L){const [w,r]=q.split(' '),[n,f]=r.split(':');A.push(`(()=>{if(__dev.cine())__dev.CINE.stop();__dev.warp('${w}');sim(12);if(__dev.cine())__dev.CINE.stop();__dev.CINE.play('${n}',null,function(){});sim(2)})()`);if(process.env.WAIT)A.push("(async()=>{await new Promise(r=>setTimeout(r,2500))})()");let k=0;for(const x of f.split(',')){A.push(`(()=>{for(let i=0;i<${x-k};i++)sim(1);return __dev.cine()?1:'끝남'})()`,'shot');k=+x}}
+console.log(execFileSync('node',['g3.js',out,'?new',W,H,...A],{env:{...process.env,CHAR:'david',NOVO:'1'},timeout:110000}).toString().split('\n').filter(l=>l.trim()&&l!=='1').join('\n'));

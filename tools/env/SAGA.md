@@ -104,3 +104,9 @@
 - 새 글을 쓰면 `openDialog`뿐 아니라 `offer(...)`(부탁 말)와 `think`·`th:`(속마음)도 녹음이 있어야 한다. 속마음도 이제 소리가 난다. 확인: `lv1.js`(진짜 시간으로 다윗 마을), 녹음 도구는 meta/own/.
 - `audio/own.py`는 own.json을 이번 작업 줄로만 덮어쓴다. 반드시 옛 own.json과 합칠 것.
 - 새끼 양 소리(lamb)와 아이 웃음(kidlaugh)은 웃음소리처럼 들려 쓰지 않는다. 마을·들·진영 소리 바닥은 `mk/mkamb.py`로 만든다.
+
+## 갑옷과 골리앗 (2027-01-02)
+- `env/armor.part.js` ARMR.wear(m,W,종류,키): gol(골리앗) king(사울) isr(이스라엘 병사) phil(블레셋 병사) saul(다윗이 입어 본 사울 갑옷). 인물 자료에 `armor:'isr'`처럼 쓰면 입는다. 몸통 둘레를 재어 비늘을 한 장씩 붙이므로 어느 모델에나 맞는다.
+- 골리앗 모습의 기준은 2D 장면 영상(video/david_goliath.mp4). 얼굴은 mk/real.py 의 goliath → `python3 mk/real.py goliath; cd env; python3 pack_real.py goliath`. 다윗 편에서 7초 뒤 미리 받는다.
+- 확인: `gv.js`(세워 놓고 찍기), `dcut.js`(다윗 장면을 프레임으로), `fight.js`(싸움), `home.js a|b`(이긴 뒤 집으로 가는 길).
+- 먼 곳에서 임무를 마치면 결과 창에 "집으로 돌아가기"(goHome)가 나오고, 더 둘러보면 노란 길이 나가는 곳을 가리킨다. 이긴 뒤에는 이새에게 알리기(seen.told).

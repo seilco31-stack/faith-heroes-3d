@@ -9,7 +9,7 @@ open('rel/index.html','w').write(s)
 import glob,re
 ON=re.search(r'/\*C2\*/[\s\S]*?saga=/\^\(([a-z0-9|]*)\)',s).group(1).split('|')      # 지금 고를 수 있는 새 인물
 for f in glob.glob('rel/models/[hs]_*.js')+glob.glob('rel/models/real_*.js')+glob.glob('rel/models/zoo.js'): os.remove(f)
-for f in 'models lion meta nature people world vill david beast h_joseph h_moses h_joshua h_elijah h_daniel'.split()+['h_'+k for k in ON]+['s_'+k for k in ON]+[os.path.basename(x)[:-3] for x in sorted(glob.glob('game/models/real_*.js'))]: shutil.copy(f'game/models/{f}.js','rel/models/')
+for f in 'models lion meta nature people world vill david beast h_joseph h_moses h_joshua h_elijah h_daniel h_goliath'.split()+['h_'+k for k in ON]+['s_'+k for k in ON]+[os.path.basename(x)[:-3] for x in sorted(glob.glob('game/models/real_*.js'))]: shutil.copy(f'game/models/{f}.js','rel/models/')
 open('rel/models/CREDITS.txt','w').write('''Lion (black-maned lion, rigged and animated): 3D model by Animal Animator (https://animalanimator.com) - creative attribution required; reduced and recoloured for this game
 3D models by Quaternius (https://quaternius.com) - CC0 1.0: trees, rocks
 Animals below: Creative Commons Attribution 4.0 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). All were reduced, reshaped, recoloured and re-rigged for this game

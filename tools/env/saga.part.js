@@ -318,7 +318,8 @@ if(CINE&&RW&&VL) (function(){
     var h=HALL, i=INT; hide([[h.x,.25,h.z-4.7],[h.x,1.2,h.z-5.2],[h.x,.14,h.z+.6]]); put('throne',h.x,.12,h.z-4.28); rug(2.2,8.2,h.x,h.z+.9,4); var cu=put('curtain',h.x,.12,h.z-4.98,1); cu.scale.set(1.5,1.28,1);
     hide([[BED.x,.28,BED.z],[BED.x,.56,BED.z],[BED.x-.75,.7,BED.z],[BED.x+.42,.68,BED.z],[i.x+.2,.14,i.z+.3],[i.x+2.2,.25,i.z-.7],[i.x+2,.56,i.z-.6],[i.x+2.45,.56,i.z-.8],[i.x-.1,1.72,i.z-3.3],[i.x+.9,1.7,i.z-3.3],[i.x+3.1,.33,i.z+2.9]]);
     put('bed',BED.x,.12,BED.z,1.1,PI/2); rug(2.3,2.3,i.x+.2,i.z+.3,1); put('table',i.x+2.2,.12,i.z-.7,.62); put('breads',i.x+1.95,.62,i.z-.7,.62); put('jar',i.x+2.55,.62,i.z-.8,.5); put('jar',i.x-.1,1.535,i.z-3.3,.8); put('jar',i.x+.5,1.535,i.z-3.28,.62); put('jar',i.x+.95,1.535,i.z-3.3,.7); put('bigjar',i.x+3.0,.12,i.z+2.8,.75);
-    var mg=makeGiant; makeGiant=function(){ var G=mg(); G.g.traverse(function(e){ if(!e.isMesh||!e.material||!e.material.color||e.isSkinnedMesh) return; var k=e.material.color.getHex(), t=function(q){ return new TH.Color(q).convertSRGBToLinear().getHex()===k||q===k; }; if(t(0xb8893a)||t(0x9a7430)){ e.material=BRZ; if(t(0x9a7430)){ e.geometry=new TH.LatheGeometry([[0,.055],[.06,.05],[.07,.03],[.2,.022],[.33,.006],[.36,.012],[.36,-.006],[0,.01]].map(function(q){ return new TH.Vector2(q[0],q[1]); }),44); } } else if(t(0xa0a4a8)) e.material=IRON; }); return G; };
+    /* 골리앗: 2D 영상과 같은 모습(붉은 깃 놋 투구, 비늘 갑옷, 붉은 치마, 놋 각반, 큰 창). 옷은 armor.part.js, 얼굴은 models/h_goliath.js */
+    makeGiant=function(){ var f=makeFigure({name:'골리앗',hero:'goliath',armor:'gol',tunic:0x8a1620,sash:0x2a1a10,hair:0x0f0c0b,beard:true,skin:0xa8683f,scale:1.9,carry:''}), sp=ARMR.spear(true); sp.position.set(0,-.47,0); f.armR.add(sp); f.spear=sp; f.arms=1; f.gol=1; return {f:f,g:f.g,legs:[f.legL,f.legR,f.armL,f.armR],head:new TH.Group(),kind:'goliath',K:KIND.goliath,ph:0}; };
   })();
   if(!SG) return;
   SG.PR=PR;

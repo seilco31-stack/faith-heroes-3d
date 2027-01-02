@@ -29,6 +29,8 @@ for _b,_d in((_m,dict(
  # 머리 일곱 가닥, 삭도를 대지 않음(삿 16:13, 17): 땋은 머리와 덥수룩한 수염, 큰 몸
  samson=dict(src='Business_Male_05',sk='a96c42',hair='2b1a13',brow='20130e',part='back',crl=.25,len=.55,vol=.8,n=520,braid=1,ln=134,jw=1.0,wid=.06,br=.7,nw=.5,cb=.4,beard=(5.2,.85),nb=300,bc='2b1a13',frown=.16,bth=1.25),
  # 키가 어깨 위만큼 더 크고 준수함(삼상 9:2): 검은 머리를 뒤로, 각진 수염
+ # 블레셋의 싸움 돋우는 자(삼상 17:4-7): 2D 영상처럼 네모난 얼굴, 짙은 눈썹, 검고 풍성한 수염
+ goliath=dict(src=__import__('os').environ.get('GSRC','Male_Adult_21'),sk='a8683f',hair='0f0c0b',brow='0c0908',bc='0f0c0b',part='back',crl=.8,len=1.5,vol=1.5,n=420,jw=.95,wid=.06,br=1.0,nw=.7,nl=.4,nh=.3,cb=.6,eye=1.04,beard=(3.9,1.0),nb=640,bcl=1.25,bth=1.75,frown=.46,age_=.55,blush=.3),
  saul=dict(src='Medical_Male_01',sk='bb8258',hair='17110f',brow='17100d',part='back',crl=.30,soft=.7,len=.85,vol=1.0,n=380,jw=.55,cb=.6,cd=.35,ch=.35,br=.4,nl=.4,beard=(1.5,.42),bsq=1,nb=520,bcl=.8,frown=.17,bth=1.2,ba=.35,age_=.3),
  # 젊은 왕(왕상 3:7): 까마귀같이 검고 굽슬굽슬한 머리(아 5:11), 가는 수염
  solomon=dict(src='Male_Adult_16',sk='c79167',hair='15100f',brow='1a1210',crl=1.0,soft=.5,len=1.2,vol=2.0,n=340,wid=-.02,jw=-.2,lp=.5,nl=.2,et=.4,stub=.95,ba=.6,bth=.8,eye=1.16,iris='3f2413'),
