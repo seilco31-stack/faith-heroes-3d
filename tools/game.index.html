@@ -3284,8 +3284,11 @@ var WATERS=[], WTEX=canvasTex(256,function(g,s){
     var gp=o.geometry.parameters, w=gp.width||gp.radius*2, d=gp.height||gp.radius*2, long=Math.max(w,d), flowX=(w>=d);
     var wp=new THREE.Vector3(); o.getWorldPosition(wp);
     var still=(long<4), river=(long/Math.min(w,d)>3), tex=texClone(WTEX,Math.max(1,w/7),Math.max(1,d/7));
-    var op=o.material.transparent?Math.max(0.86,o.material.opacity):0.94, base=o.material.color.clone().lerp(new THREE.Color(0x9fd4f0),0.25);
-    o.material=new THREE.MeshLambertMaterial({color:base,map:tex,transparent:true,opacity:op,emissive:0x0a2a40,emissiveIntensity:0.35});
+    var op=o.material.transparent?Math.max(0.86,o.material.opacity):0.94, base=o.material.color.clone().multiplyScalar(0.62).lerp(new THREE.Color(0x2f6468),0.45);
+    o.material=new THREE.MeshStandardMaterial({color:base,map:tex,transparent:true,opacity:op,emissive:0x06222c,emissiveIntensity:0.25,roughness:0.16,metalness:0.0,envMapIntensity:0.85}); o.material.userData.rw=1;
+    /* 물가: 젖은 흙이 풀밭으로 스며들듯 옅어지는 띠 */
+    if(!still){ var bw=Math.min(1.6,Math.min(w,d)*0.28), bg=new THREE.PlaneGeometry(w+(flowX?0:bw*2),d+(flowX?bw*2:0)), bt=canvasTex(64,function(g,s2){ g.clearRect(0,0,s2,s2); var f=bw/(Math.min(w,d)+bw*2), gr=flowX?g.createLinearGradient(0,0,0,s2):g.createLinearGradient(0,0,s2,0); gr.addColorStop(0,'rgba(92,80,60,0)'); gr.addColorStop(f*0.75,'rgba(86,74,56,.85)'); gr.addColorStop(f,'rgba(70,62,50,1)'); gr.addColorStop(1-f,'rgba(70,62,50,1)'); gr.addColorStop(1-f*0.75,'rgba(86,74,56,.85)'); gr.addColorStop(1,'rgba(92,80,60,0)'); g.fillStyle=gr; g.fillRect(0,0,s2,s2); });
+      var bk=new THREE.Mesh(bg,new THREE.MeshLambertMaterial({map:bt,transparent:true,depthWrite:false})); bk.position.copy(o.position); bk.position.y-=0.012; bk.rotation.copy(o.rotation); bk.scale.copy(o.scale); bk.receiveShadow=true; bk.renderOrder=-1; (o.parent||scene).add(bk); o.userData.bank=bk; }
     var sh=new THREE.Mesh(o.geometry,new THREE.MeshBasicMaterial({map:texClone(STEX,Math.max(1,w/5),Math.max(1,d/5)),transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
     sh.position.copy(o.position); sh.position.y+=0.015; sh.rotation.copy(o.rotation); sh.scale.copy(o.scale); (o.parent||scene).add(sh);
     var sp=still?0.01:river?0.16:0.05;
